@@ -91,4 +91,4 @@ A missing `alt` is worse than an empty one, because screen readers fall back to 
 
 ## Video and audio
 
-Prerecorded video needs captions (1.2.2), and prerecorded audio needs a transcript (1.2.1). Never autoplay with sound (1.4.2), and always render controls.
+Prerecorded video needs captions (1.2.2), and prerecorded audio needs a transcript (1.2.1). Audio that autoplays for more than 3 seconds needs a pause, stop or volume control (1.4.2), and media always renders controls.

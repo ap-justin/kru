@@ -69,7 +69,7 @@ Correct `type` and `inputmode` pick the right mobile keyboard:
 
 Disable spellcheck on emails, codes and usernames: `spellcheck="false"`.
 
-Never block paste (no `onPaste` that prevents default, no `autocomplete="off"` on passwords): users paste passwords and one-time codes.
+Never block paste (no `onPaste` that prevents default, no `autocomplete="off"` on passwords): users paste passwords and one-time codes. A password or code field that blocks paste fails 3.3.8 Accessible Authentication (Minimum); elsewhere it is a recommendation.
 
 ## Submit behavior
 
