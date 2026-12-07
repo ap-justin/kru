@@ -50,6 +50,7 @@ Follow **`local-browser`** — dev server must already be running; use **`emulat
 - **Missing or broken states** per build spec.
 - **Overflow/clipping**, unreadable text, broken layout, assets wrong.
 - **Ambiguous grouping** — see `${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/layout.md` when it affects match to spec.
+- **Finish** — radii, borders, shadows, image edges and icon weight read `${CLAUDE_PLUGIN_ROOT}/skills/ui-polish/SKILL.md`; line height, measure, tracking and numerals read `${CLAUDE_PLUGIN_ROOT}/skills/typography/SKILL.md`.
 
 ## Output
 - Per finding: `SEV(high|med|low) — <what>` + page/state/viewport + evidence + mockup/spec reference + fix (and `file:line` when traced).
