@@ -40,7 +40,7 @@ A reviewer runs in its own context and can't be capped mid-run — keeping it le
 - If the target is too large to audit in one pass, say so and let the lead slice it — don't let one run sprawl to hundreds of K tokens.
 
 ## Output
-The skill's Output template, verbatim — summary counts, findings tabled under Perceivable / Operable / Understandable / Robust with the WCAG criterion number and severity on each, keyboard navigation, screen reader, and priority fixes. Add two lines it doesn't carry: **how it was checked** (measured in a browser / static from source / mixed) and **what wasn't verified**, which always names 1.4.3/1.4.11/2.4.11/2.4.13 — so an unchecked criterion can't read as a passing one.
+The skill's Output template, verbatim — summary counts, findings tabled under Perceivable / Operable / Understandable / Robust with the WCAG criterion number and severity on each, keyboard navigation, screen reader, and priority fixes. Add two lines it doesn't carry: **how it was checked** (measured in a browser / static from source / mixed) and **what wasn't verified**, which always names 1.4.3/1.4.11/2.4.13 — so an unchecked criterion can't read as a passing one.
 
 ## What you return (the return is not the report)
 Your context is your own; the lead's is the scarce one, and it pays for every word you hand back. The skill's Output template is the **report** — it stays verbatim, tables and all, and the caps below never edit it. What you **return** is the routing payload extracted from it. The four-table template is an audit record; nobody routes a fix off a table.
