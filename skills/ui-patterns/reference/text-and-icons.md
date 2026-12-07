@@ -92,10 +92,10 @@
 **Default it corrects:** `Home › Donations › Donations` — an `<h1>` one line below the crumb that already says it, or "Home" or "Dashboard" as the title of the page someone just landed on.
 **Why:** the reader has already read the name once; a second copy pushes the content down and teaches the eye to skip the top of the screen. Screen-reader users navigate by heading, so the `<h1>` stays in the markup.
 
-## A 44px target inside a line of text keeps the line its own height
+## A target inside a line of text keeps the line its own height
 
-**Trigger:** a link or press inside running text or a label/value line that needs the target minimum.
-**Pattern:** extend the hit area with padding plus an equal negative block margin, so the line box stays the text's height. Where two such targets can land on adjacent lines of one wrapped sentence, the sentence's `line-height` is at least the target height. The control and the value it acts on are one `white-space: nowrap` unit.
+**Trigger:** a link or press inside running text or a label/value line whose target is under the size `accessibility-review` sets (24px is the AA minimum, 44px a recommendation).
+**Pattern:** extend the hit area with padding plus an equal negative block margin, so the line box stays the text's height. This is for inline text links; an icon button grows its hit area with an invisible overlay instead. Where two such targets can land on adjacent lines of one wrapped sentence, the sentence's `line-height` is at least the target height. The control and the value it acts on are one `white-space: nowrap` unit.
 **Default it corrects:** `min-height: 44px` on the inline control, which pushes its line apart from the rest of the paragraph — or keeping the line tight and letting two targets' hit areas overlap across lines, or a line break that orphans "Change" at the head of the next line.
 **Why:** a target taller than its line either breaks the paragraph's rhythm or overlaps its neighbour's target, so a tap lands on the wrong one; an orphaned control reads as belonging to whatever follows it. The measured size is `accessibility-reviewer`'s.
 **Shape:**
