@@ -53,7 +53,7 @@ New copy uses the terms on that list. A synonym is a finding only where the same
 
 ### Where the team gets this instead of a connector
 
-There is no knowledge-base or Figma connector on this team. The equivalents:
+Context comes from the repo and the design, not a connector:
 
 - **Voice, terminology and existing patterns**: the repo's own strings, which the inventory above reads. A product's vocabulary is already in its components, and matching it beats inventing a better word for something users have already learned.
 - **Screen context and the full flow**: the approved design spec's screen inventory and flows, plus the route and component files.
