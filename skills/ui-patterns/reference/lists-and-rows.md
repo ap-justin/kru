@@ -154,7 +154,7 @@ The focus ring moves to the card, since the link's own box is just the title.
 **Pattern:** set the control against the group or value it acts on: beneath the group, or inline with the value it opens. Siblings in one row share a single gap token.
 **Default it corrects:** the action parked in a card corner far from its target, and a row whose gaps differ by control — one button tight to its neighbour, the next loose.
 **Why:** nearness says what acts on what. Unequal gaps read as unequal relationships.
-**Applies when:** always, except an Add that makes new items: it heads its collection instead (*A page that lists a collection leads with it; adding opens from one action*, below). Which step the gap takes is the token file's.
+**Applies when:** always. Which step the gap takes is the token file's.
 
 ## A rule between neighbours needs a reason spacing can't give
 
@@ -167,10 +167,10 @@ The focus ring moves to the card, since the link's own box is just the title.
 ## A page that lists a collection leads with it; adding opens from one action
 
 **Trigger:** a page whose subject is a collection (members, keys, addresses, projects) and which also lets the person add to it.
-**Pattern:** the collection is what the page shows first. Adding is one Add action in the collection's header, beside its heading, and it opens the add step in a dialog; the form is on screen only while the person is adding. Unlike a group action, which sits beneath its group, Add heads the collection, because it makes items instead of acting on the ones there. An empty collection still leads: its empty state is the page's content, and the one Add action moves into it from the header.
+**Pattern:** the collection is what the page shows first. Adding is one Add action directly beneath the list, ahead of any pager, and it opens the add step in a dialog; the form is on screen only while the person is adding. An empty collection still leads: its empty state is the page's content, and the one Add action moves into it.
 **Default it corrects:** the add form drawn open on the page, in front of or beside the list, so the page opens on a task most visits never start.
 **Why:** a page shows what it is for, and a secondary task answers a need only some visits have. An open form spends the first screen and the first tab stops on that task, pushes the list down, and gives a short list and a long one two different pages. One action costs the other visits a single control and shows the form at the moment of use.
-**Applies when:** the collection is the page's subject, including a step where the person picks one of the saved items (saved addresses at checkout). A page whose only job is the form (sign-up, a payment form) shows it, and so does a step with an empty collection that cannot continue without one: the form is the empty state there. When one field is the whole item (a tag, a domain, an email address), that field and its Add button may stay inline above the list, since the form is no bigger than the action. What the dialog asks is `forms-and-mutations.md` → *An add step asks only what the item can't exist without*. A design system that settles where the action sits in writing wins.
+**Applies when:** the collection is the page's subject, including a step where the person picks one of the saved items (saved addresses at checkout). A page whose only job is the form (sign-up, a payment form) shows it, and so does a step with an empty collection that cannot continue without one: the form is the empty state there. When one field is the whole item (a tag, a domain, an email address), that field and its Add button may stay inline after the list, since the form is no bigger than the action. What the dialog asks is `forms-and-mutations.md` → *An add step asks only what the item can't exist without*.
 
 ## A box is a plain panel
 
