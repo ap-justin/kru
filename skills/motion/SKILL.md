@@ -228,7 +228,7 @@ Speed hides flaws. Replay every animation you built or changed at a tenth of its
 | An exit with the same duration and distance as its enter | `150ms` and a fixed `12px` |
 | A stagger over `80ms` between items, or none on a staged entrance | `30ms`–`80ms` |
 | `opacity: 0` in a base rule that only an `animation` reveals | Hidden state in the `from` keyframe, `animation-fill-mode: both` |
-| `translate`, `filter`, `motion.*`, `m.*` or a `scale` with no `prefers-reduced-motion`, `motion-safe:`, `MotionConfig` or global guard | Gate it and cross-fade opacity under reduced motion |
+| `translate`, `filter`, `motion.*`, `m.*` or an entrance or exit `scale` with no `prefers-reduced-motion`, `motion-safe:`, `MotionConfig` or global guard | Gate it and cross-fade opacity under reduced motion |
 | A `motion.*` or `m.*` element whose only guard is a stylesheet reset | `MotionConfig reducedMotion="user"` |
 | `filter` animated by Motion with `MotionConfig reducedMotion` as its only guard | Branch on `useReducedMotion()` |
 | Color transitions plus a theme toggle with no `disableTransitionOnChange` or override | The theme-switch suppression recipe |
