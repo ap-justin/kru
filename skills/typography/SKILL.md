@@ -56,7 +56,7 @@ Map heading levels to descending steps of the scale, so a subordinate heading ne
 
 ## Line-height by role
 
-Display text `1.1`, headings `1.2`–`1.3`, body copy `1.5`–`1.6`. Use unitless values so line-height scales with the font size; a fixed `24px` does not. Line-height falling as size grows and opening as the measure widens is the relation `composition` → `reference/text.md` keeps; these are its values, a narrow column at the low end of the body range and a wide one at the high end.
+Display text `1.1`, headings `1.2`–`1.3`, body copy `1.5`–`1.6`. Use unitless values so line-height scales with the font size; a fixed `24px` does not. Line-height falling as size grows and opening as the measure widens is the relation `composition` → `reference/text.md` keeps; these are its values.
 
 Tight line-height is for short text. Anything that wraps to three or more lines needs at least `1.4`, even in a height-constrained row. See the [card description example](reference/spacing-and-sizing.md#line-height-for-wrapping-text).
 
