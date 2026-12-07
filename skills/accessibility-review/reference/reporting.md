@@ -2,7 +2,7 @@
 
 The severity ladder and the Output template for a review. The `accessibility-reviewer` seat copies the template verbatim.
 
-**Severity.** `HIGH` prevents a task, hides content from assistive technology or creates a systemic failure. `MEDIUM` makes an interaction meaningfully harder. `LOW` is isolated polish. These are `HIGH` on sight: a missing accessible name, a missing focus indicator and a pointer path with no keyboard path. So are motion ignoring reduced motion, loss at 320px or 200%, meaning carried by color alone, and text over an image, video, gradient or translucency with no scrim (reported as unreadable, never as a ratio). An AAA criterion, an APG convention or a 44px target is a recommendation and never `HIGH`.
+**Severity.** `HIGH` prevents a task, hides content from assistive technology or creates a systemic failure. `MEDIUM` makes an interaction meaningfully harder. `LOW` is isolated polish. These are the escalation triggers, `HIGH` on sight even where the criterion is a recommendation elsewhere: a missing accessible name, a missing focus indicator and a pointer path with no keyboard path. So are motion ignoring reduced motion, loss at 320px or 200%, meaning carried by color alone, and text over an image, video, gradient or translucency with no scrim (reported as unreadable, never as a ratio). An AAA criterion, an APG convention or a 44px target is a recommendation and never `HIGH`.
 
 ## Output template
 
@@ -13,6 +13,8 @@ The severity ladder and the Output template for a review. The `accessibility-rev
 ### Summary
 **Findings:** [X] | **HIGH:** [X] | **MEDIUM:** [X] | **LOW:** [X]
 **Verdict:** Block | Approve
+**How it was checked:** measured in a browser | static from source | mixed
+**What wasn't verified:** [every check not run; always 1.4.3, 1.4.11 and 2.4.13, which are the design's]
 ```
 
 Group findings under the principle each violates, ordered by severity, one row per root cause listing every location it appears in:

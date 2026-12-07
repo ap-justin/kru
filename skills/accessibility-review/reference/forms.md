@@ -69,6 +69,8 @@ Correct `type` and `inputmode` pick the right mobile keyboard:
 
 Disable spellcheck on emails, codes and usernames: `spellcheck="false"`.
 
+Never block paste (no `onPaste` that prevents default, no `autocomplete="off"` on passwords): users paste passwords and one-time codes.
+
 ## Submit behavior
 
 - Keep submit enabled until the request starts. A pending control is held with `aria-disabled`, never native `disabled`, and its label stays beside the spinner: `ui-patterns` → `reference/forms-and-mutations.md` → *The control that caused the mutation reports its outcome*.
