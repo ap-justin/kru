@@ -23,7 +23,7 @@ disable-model-invocation: true
 
 # Accessibility review
 
-This skill reviews and fixes semantics, keyboard and focus behavior, accessible names, forms, announcements, motion and zoom against **WCAG 2.2 Level AA**. It reports each failure against the WCAG criterion it breaks and writes the fix in the project's styling system. It is the team's a11y gate, the sibling of the `visual-review` (rendered states and cause) pass. Run it after a page or component is built and rendered.
+This skill reviews semantics, keyboard and focus behavior, accessible names, forms, announcements, motion and zoom against **WCAG 2.2 Level AA**. It reports each failure against the WCAG criterion it breaks and, when fixes are asked for, writes the fix in the project's styling system. It is the team's a11y gate, the sibling of the `visual-review` (rendered states and cause) pass. Run it after a page or component is built and rendered.
 
 Reviewing means two walks. Keyboard-only, where every flow completes without a mouse. Then screen-reader, where every control announces a name, a role and its state. When unsure, take the platform default over a custom rebuild, and remove ARIA rather than add it.
 
