@@ -8,7 +8,7 @@ disable-model-invocation: true
      copied into the repo so the team keeps the skill without the plugin's ~9 auth-gated MCP servers
      (slack, figma, linear, asana, atlassian, notion, intercom, google calendar, gmail) loaded.
      upstream ships this as the namespaced `design:accessibility-review`; this is the plain vendored copy.
-     TEAM-ADAPTED, not verbatim: color contrast and focus-appearance thresholds (1.4.3, 1.4.11, 2.4.11,
+     TEAM-ADAPTED, not verbatim: color contrast and focus-appearance thresholds (1.4.3, 1.4.11,
      2.4.13) removed from the criteria, the common issues, the testing approach, the output template
      and the tips — the design is authoritative on colour, so no
      review pass on this team computes or re-derives a ratio.
@@ -18,20 +18,21 @@ disable-model-invocation: true
 
 Audit a design or page for WCAG 2.1 AA accessibility compliance. This is the team's a11y gate — the sibling of the visual-review (rendered states + cause) pass. Run it after a page/component is built and rendered.
 
-**Contrast is the design's and ships as authored, focus indicators included — judged in APCA Lc where the design records it; no WCAG 2 threshold (4.5:1, 3:1, focus-appearance area or contrast) is a target or a finding, and no seat on this team computes a ratio**, so you audit everything else. What is still reportable is **breakage**: text over image, video, gradient or translucency with no scrim, reported as unreadable rather than as a number. Name 1.4.3/1.4.11/2.4.11/2.4.13 as unassessed in *what wasn't verified*: with them out, this audit is never a full-AA claim.
+**Contrast is the design's and ships as authored, focus indicators included — judged in APCA Lc where the design records it; no WCAG 2 threshold (4.5:1, 3:1, focus-appearance area or contrast) is a target or a finding, and no seat on this team computes a ratio**, so you audit everything else, 2.4.11 Focus Not Obscured included (it is about being hidden, not about contrast). What is still reportable is **breakage**: text over image, video, gradient or translucency with no scrim, reported as unreadable rather than as a number. Name 1.4.3/1.4.11/2.4.13 as unassessed in *what wasn't verified*: with them out, this audit is never a full-AA claim.
 
 ## WCAG 2.1 AA Quick Reference
 
 ### Perceivable
 - **1.1.1** Non-text content has alt text
 - **1.3.1** Info and structure conveyed semantically
-- *(1.4.3 / 1.4.11 contrast, 2.4.11 / 2.4.13 focus appearance — the design's call, **not assessed here or anywhere on this team**)*
+- *(1.4.3 / 1.4.11 contrast, 2.4.13 Focus Appearance (AAA) — the design's call, **not assessed here or anywhere on this team**)*
 
 ### Operable
 - **2.1.1** All functionality available via keyboard
 - **2.4.3** Logical focus order
 - **2.4.7** Visible focus indicator — judged present and visible in each state, with nothing suppressing, clipping or covering it
-- **2.5.5** Touch target >= 44x44 CSS pixels
+- **2.4.11** Focus Not Obscured (Minimum), AA in WCAG 2.2 — the focused element isn't entirely hidden by author content (a sticky header, a cookie bar); the fix is `modern-css` → `reference/defensive.md` → *A sticky header sets the page's scroll padding*
+- **2.5.8** Target Size (Minimum), AA in WCAG 2.2 — a target is at least 24×24 CSS px, or its 24px circle doesn't overlap another target's. 44×44 (2.5.5, AAA) is a recommendation, never a finding. A bare icon button passes by an invisible overlay (a pseudo-element) carrying the hit area, never by padding or a 44px box around the glyph
 
 ### Understandable
 - **3.2.1** Predictable on focus (no unexpected changes)

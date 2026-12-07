@@ -40,7 +40,7 @@ Write or review UX copy for any interface context.
 - *House rule:* a button that confirms an errand the person did is named for what they just did ("I've messaged them"), not for the next state (the exception to the verb-first and match-the-outcome lines above)
 
 ### Error Messages
-**A field error is read with its label, so it carries the fault alone**: `EIN` / `required`. The label already names the field, and the requirement is not what the operator is deciding at that moment.
+**A field's error** is a lowercase instruction in the operator's figures (`required`, `between $5 and $50,000`): `ui-patterns` → `reference/forms-and-mutations.md` → *A field's error is the predicate its label completes*.
 
 **A system-level error** stands alone, so it carries the structure: what happened + why + how to fix.
 - "Payment declined. Your card was declined by your bank. Try a different card or contact your bank."
