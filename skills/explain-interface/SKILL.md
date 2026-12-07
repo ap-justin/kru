@@ -88,9 +88,7 @@ Take `opacity: 0 → 0.85 at 20% → 1` over `1500ms`. That is the readout. The 
 
 ## Close on what transfers, not on a snippet
 
-Do not end with code that rebuilds the effect. Anything assembled from compiled output is a lookalike, tuned to a viewport, a token set and a typeface the reader does not have.
-
-Close on the recipe in words, not code: the layers, their order and the one or two values doing the perceptual work.
+Close on the recipe in words: the layers, their order and the one or two values doing the perceptual work. Code assembled from compiled output is a lookalike, tuned to a viewport, a token set and a typeface the reader does not have.
 
 Then name what would not survive being copied. A pre-rendered raster shadow, a licensed typeface, a brand hue and a blur radius tuned to an unseen width all stay behind. Also name what you could not read at all. A cross-origin stylesheet, a `canvas` or a WebGL shader is an honest stopping point.
 
