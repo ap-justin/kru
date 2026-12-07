@@ -138,7 +138,7 @@ Text must survive 200% resize (1.4.4), and the page must reflow at 320px width w
 
 ## Reporting
 
-**Verification.** The ladder, and where a run stands on it belongs in the report:
+**Verification.** Where the run stands on this ladder belongs in the report:
 
 - **A dev server is up** → drive the live app through the `local-browser` skill (`chrome-devtools` MCP) and read **real values** with `evaluate_script`: `getBoundingClientRect` for target size, focus events for tab order and keyboard traps, computed styles for whether the focus indicator is present and nothing suppresses, clips or covers it. Tab the flow in order, read computed names and roles from the accessibility tree, and confirm a visible focus indicator at every stop. `lighthouse_audit` (`mode: "snapshot"`, or `"navigation"` for a fresh load) sweeps the automatable criteria in one call; treat its output as a lead list, not the audit: it catches missing names and roles, and it cannot see focus order, keyboard traps, or whether a target is big enough to hit. **Every measured number on a rendered page is this pass's**; `skills/visual-review/SKILL.md` hands target sizes here rather than tabling its own.
 - **No dev server** → audit the source statically: accessible names on every interactive element, keyboard handlers on non-native controls, focus styles, `prefers-reduced-motion` guards and form labels bound to their inputs. Mark every rendered criterion **not verified** rather than passed.
