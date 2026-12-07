@@ -54,7 +54,7 @@ An icon's rendered stroke tracks the weight of the text beside it, from `1.5px` 
 
 ## One SVG, recolored per state
 
-Icons use `currentColor` and take hover, selected and disabled states from CSS color and opacity, never from separate assets. Outline is the default variant, and fill marks the active state. Under `dir="rtl"`, mirror only icons whose meaning follows reading direction. See [reference/icons.md](reference/icons.md#icons-in-rtl).
+Icons use `currentColor` and take hover, selected and disabled states from the design's color tokens, never from separate assets or an opacity. Outline is the default variant, and fill marks the active state. Under `dir="rtl"`, mirror only icons whose meaning follows reading direction. See [reference/icons.md](reference/icons.md#icons-in-rtl).
 
 ## Before you finish
 

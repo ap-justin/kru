@@ -12,7 +12,7 @@
 
 # Color
 
-This builds and audits color systems. It generates ramps, maps their steps to roles and token names, converts notation and judges contrast pairs. The ramp *shape* (how many steps, what each is for) is `design-system`'s; this is the values craft.
+This builds and audits color systems. It generates ramps, maps their steps to roles and token names, converts notation and states the contrast targets a pair is judged against. The ramp *shape* (how many steps, what each is for) is `design-system`'s; this is the values craft.
 
 Never estimate a color you could compute. Notation, a tinted neutral and a gradient's interpolation space are project choices, not findings. A broken role mapping, a failing pair and an out-of-gamut step are findings. Perceived lightness throughout means OKLCH `L`, from `0` to `1`.
 
