@@ -78,7 +78,7 @@ Hunt for: `@keyframes` on toasts/toggles/rapidly-triggered UI, gesture handlers 
 
 ## 5. Performance
 
-- **Animate `transform` and `opacity` only.** `width`/`height`/`margin`/`padding`/`top`/`left` trigger layout + paint + composite.
+- **Default to `transform` and `opacity` for movement.** `filter` (a short blur on exit or swap), `clip-path` reveals and one measured `height` are allowed, not findings. `width`/`margin`/`padding`/`top`/`left` trigger layout + paint + composite and are the finding.
 - **`transition: all`** animates unintended properties off-GPU — always a finding.
 - **Motion's `x`/`y`/`scale` shorthands are not a finding** — independent transforms are hardware accelerated, like `transform` (they run through WAAPI where eligible, [motion.dev/docs/performance](https://motion.dev/docs/performance)). Never plan a rewrite into a `transform` string.
 - **`will-change` on a transform property or `filter` makes the element the containing block of its `position: fixed` descendants.** Add it only after a stutter or a 1–2px shift is seen, naming the property, never `all`.
@@ -110,7 +110,7 @@ Hunt for: movement with no `prefers-reduced-motion` handling, blur left running 
 - Motion should match the product's personality — playful can be bouncier, a dashboard stays crisp. Mismatched personality across components is a finding.
 - Curves and durations should live as shared tokens. Five hand-typed cubic-beziers that almost match is a consolidation finding.
 - Everything-at-once group entrances where a **30–80ms stagger** belongs. Stagger is decorative — it must never block interaction.
-- A jarring crossfade that shows two overlapping states can be masked with subtle `filter: blur(2px)` during the transition.
+- A jarring crossfade that shows two overlapping states can be masked with subtle `filter: blur(2-4px)` during the transition.
 
 Hunt for: duplicated near-identical easings/durations, one bouncy component in a crisp app, list/grid entrances with no stagger, crossfades that visibly double-expose.
 

@@ -39,7 +39,7 @@ This skill decides whether an element should move and gives the values and recip
 
 The first question is whether to animate at all, and the answer is often no. Add motion where the request asks for it or a principle here calls for it. Removing an animation is a valid fix.
 
-The values come in two kinds. The press scale, the stagger range and the spring bounce are exact. The duration, scale and distance tables are starting points for desktop web. Adjust them by eye for the element's size and the distance it travels. Full-screen transitions on mobile run longer and travel farther.
+The values come in two kinds. The press scale for new work, the stagger range and the spring bounce are exact. The duration, scale and distance tables are starting points for desktop web. Adjust them by eye for the element's size and the distance it travels. Full-screen transitions on mobile run longer and travel farther.
 
 Keep the project's motion library, tokens and curves, and match its motion language wherever no principle here gives a value. A deliberate and consistent project convention is a preference and not a finding. That covers a value too, so a project that presses to `0.95` on every button keeps it. The same detail done two ways within the project is a finding.
 
@@ -129,7 +129,7 @@ A dropdown moves away from its trigger, a panel enters from the side it was open
 
 ## Press scales to 0.97
 
-A pressed button scales to `0.97` over `160ms` with `ease-out`, and a disabled one never scales. The range is `0.95` to `0.98`. Give the button an opt-out where the motion would distract, through the component's existing variant API or a `static` prop. See [recipes for CSS, Tailwind and Motion](reference/transitions.md#scale-on-press).
+A pressed button scales to `0.97` over `160ms` with `ease-out`, and a disabled one never scales. An existing project's value in `0.95` to `0.98` is left alone. Give the button an opt-out where the motion would distract, through the component's existing variant API or a `static` prop. See [recipes for CSS, Tailwind and Motion](reference/transitions.md#scale-on-press).
 
 ## Stagger infrequent entrances by 30ms to 80ms
 
@@ -187,7 +187,7 @@ Prefer Motion's gesture props over hand-wired pointer events. `whileTap` also fi
 
 ## Gate motion behind the reduced-motion preference
 
-`accessibility-review` owns the requirement. Where a recipe in the reference files shows only the full-motion form, add this gate when you use it. A global reduced-motion reset in the project's stylesheet counts as the gate for CSS transitions and animations. It never reaches a Motion component, which needs `MotionConfig` or `useReducedMotion()`. Run movement, blur and entrance or exit scale only under `prefers-reduced-motion: no-preference`. The press scale stays, because it is brief feedback and not travel. Under reduced motion, replace them with an opacity cross-fade rather than removing the element instantly: reduced motion means gentler, never zero. Recipes for CSS, Tailwind and Motion are in [transitions.md](reference/transitions.md#reduced-motion-fallback).
+`accessibility-review` owns the requirement. Where a recipe in the reference files shows only the full-motion form, add this gate when you use it. A global reduced-motion reset in the project's stylesheet counts as the gate for CSS transitions and animations, provided it leaves opacity running. It never reaches a Motion component, which needs `MotionConfig` or `useReducedMotion()`. Run movement, blur and entrance or exit scale only under `prefers-reduced-motion: no-preference`. Under reduced motion, replace them with an opacity cross-fade rather than removing the element instantly: reduced motion means gentler, never zero. A global reset such as `transition-duration: .01ms !important` is zero, and it kills that cross-fade, so gate the transform and blur parts in `@media (prefers-reduced-motion: reduce)` and leave opacity alone. `MotionConfig reducedMotion="user"` disables every Motion transform animation, the press scale included, and keeps opacity and color, so a Motion press gets an opacity or color change as its gentler feedback. Recipes for CSS, Tailwind and Motion are in [transitions.md](reference/transitions.md#reduced-motion-fallback).
 
 ## Suppress transitions on theme switch
 
@@ -228,7 +228,7 @@ Speed hides flaws. Replay every animation you built or changed at a tenth of its
 | An exit with the same duration and distance as its enter | `150ms` and a fixed `12px` |
 | A stagger over `80ms` between items, or none on a staged entrance | `30ms`–`80ms` |
 | `opacity: 0` in a base rule that only an `animation` reveals | Hidden state in the `from` keyframe, `animation-fill-mode: both` |
-| `translate`, `filter`, `motion.*`, `m.*` or a `scale` other than the press with no `prefers-reduced-motion`, `motion-safe:`, `MotionConfig` or global guard | Gate it and cross-fade opacity under reduced motion |
+| `translate`, `filter`, `motion.*`, `m.*` or a `scale` with no `prefers-reduced-motion`, `motion-safe:`, `MotionConfig` or global guard | Gate it and cross-fade opacity under reduced motion |
 | A `motion.*` or `m.*` element whose only guard is a stylesheet reset | `MotionConfig reducedMotion="user"` |
 | `filter` animated by Motion with `MotionConfig reducedMotion` as its only guard | Branch on `useReducedMotion()` |
 | Color transitions plus a theme toggle with no `disableTransitionOnChange` or override | The theme-switch suppression recipe |

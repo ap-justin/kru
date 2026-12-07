@@ -116,7 +116,7 @@ Slow where the user is deciding, fast where the system responds.
 
 ## Performance
 
-- **Only animate `transform` and `opacity`** — they skip layout/paint and run on the GPU. `padding`/`margin`/`height`/`width`/`top`/`left` trigger all three rendering steps.
+- **Default to `transform` and `opacity` for movement** — they skip layout/paint and run on the GPU. `filter` (a short blur on exit or swap), `clip-path` reveals and one measured `height` are allowed, not findings. `padding`/`margin`/`width`/`top`/`left` trigger all three rendering steps and are the finding.
 - **Don't drive child transforms via a CSS variable on the parent** — it recalcs styles for all children. Set `transform` directly on the element.
   ```js
   element.style.setProperty('--swipe-amount', `${d}px`); // bad: recalc on all children
@@ -157,7 +157,7 @@ Slow where the user is deciding, fast where the system responds.
 
 ## Masking imperfect crossfades
 
-When a crossfade shows two overlapping states despite tuning easing/duration, add subtle `filter: blur(2px)` during the transition to blend them into one perceived transformation. Keep blur < 20px (heavy blur is expensive, especially Safari).
+When a crossfade shows two overlapping states despite tuning easing/duration, add subtle `filter: blur(2-4px)` during the transition to blend them into one perceived transformation. Keep blur < 20px (heavy blur is expensive, especially Safari).
 
 ## Stagger
 

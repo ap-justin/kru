@@ -39,7 +39,7 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 6. **Interruptibility.** Rapidly-triggered or gesture-driven motion (toasts, toggles, drags) must be interruptible — CSS transitions or springs that retarget from current state, not keyframes that restart from zero.
 
-7. **GPU-only properties.** Animate `transform` and `opacity` only. Animating `width`/`height`/`margin`/`padding`/`top`/`left` is a performance finding. Motion's `x`/`y`/`scale` are not (independent transforms are hardware accelerated).
+7. **Compositor-friendly properties.** `transform` and `opacity` are the default for movement. `filter` (a short blur on exit or swap), `clip-path` reveals and one measured `height` are allowed, not findings. Animating `width`/`margin`/`padding`/`top`/`left`, or an unmeasured `height`, is a performance finding. Motion's `x`/`y`/`scale` are not (independent transforms are hardware accelerated).
 
 8. **Accessibility.** `prefers-reduced-motion` is honored (gentler, not zero — keep opacity/color, drop movement). Hover animations are gated behind `@media (hover: hover) and (pointer: fine)`.
 

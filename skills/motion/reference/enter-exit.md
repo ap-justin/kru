@@ -98,7 +98,7 @@ A popover, dialog or element toggled from `display: none` has no previous style 
 
 @media (prefers-reduced-motion: no-preference) {
   [popover] {
-    translate: 0 12px;
+    translate: 0 -12px;
     transition-property: opacity, translate, display, overlay;
   }
 
@@ -113,6 +113,8 @@ A popover, dialog or element toggled from `display: none` has no previous style 
   }
 }
 ```
+
+The closed state is the exit target, so it carries the `-12px` exit offset. A popover that opens upward flips both signs.
 
 `@starting-style` and discrete `display` transitions are Baseline 2024. `overlay` is Chromium only, and browsers without support show and hide instantly.
 

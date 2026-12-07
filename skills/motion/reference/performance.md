@@ -21,11 +21,12 @@ Recipes for transition specificity, compositing hints, performance notes and loa
 ```
 
 ```tsx
+// Tailwind's built-in `ease-out` is the weak `cubic-bezier(0,0,0.2,1)`, so these name the house curve
 // Good: explicit properties
-<button className="transition-[scale,background-color] duration-[160ms] ease-out">
+<button className="transition-[scale,background-color] duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)]">
 
 // Bad: transition all
-<button className="transition-all duration-[160ms] ease-out">
+<button className="transition-all duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)]">
 ```
 
 In Tailwind 4, `transition-transform` covers `transform, translate, scale, rotate`, and in Tailwind 3 only `transform`. Use it when animating transforms alone. Mixing transform and other properties takes the bracket syntax, as in `transition-[scale,opacity,filter]`.

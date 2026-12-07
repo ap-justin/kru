@@ -14,15 +14,24 @@ Recipes for interruptible transitions, press feedback, a shared spring, first-re
 /* Good: clicking again mid-animation reverses smoothly */
 .drawer {
   transform: translateX(-100%);
-  transition: transform 300ms var(--ease-drawer);
+  transition: opacity 150ms var(--ease-drawer);
+  opacity: 0;
 }
 .drawer.open {
   transform: translateX(0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawer {
+    transition-property: transform, opacity;
+    transition-duration: 280ms;
+  }
 }
 
 /* Bad: closing mid-animation snaps */
 .drawer.open {
-  animation: slideIn 300ms var(--ease-drawer) forwards;
+  animation: slideIn 280ms var(--ease-drawer) forwards;
 }
 ```
 
@@ -44,7 +53,7 @@ Recipes for interruptible transitions, press feedback, a shared spring, first-re
 
 ```tsx
 // Tailwind
-<button className="transition-transform duration-[160ms] ease-out enabled:active:scale-[0.97]">
+<button className="transition-transform duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)] enabled:active:scale-[0.97]">
   Click me
 </button>
 
@@ -57,6 +66,8 @@ Recipes for interruptible transitions, press feedback, a shared spring, first-re
   Click me
 </motion.button>
 ```
+
+Under `MotionConfig reducedMotion="user"` the `whileTap` scale is disabled, so pair it with an opacity or color change (`whileTap={{ scale: 0.97, opacity: 0.85 }}`) to keep the feedback.
 
 `:enabled` never matches a link. A button that can render as `<a>` uses `:not(:disabled):active`, or `not-disabled:active:` in Tailwind 4.
 
@@ -71,7 +82,7 @@ function Button({ static: isStatic, className, children, ...props }) {
   return (
     <button
       className={cn(
-        "transition-transform duration-[160ms] ease-out",
+        "transition-transform duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)]",
         !isStatic && tapScale,
         className,
       )}
