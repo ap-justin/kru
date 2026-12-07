@@ -45,7 +45,7 @@ Use native `disabled` when a control is genuinely unavailable. Reach for `aria-d
 
 ## Visible focus rings
 
-Style `:focus-visible`, not bare `:focus`. Keyboard users get a ring and mouse users usually don't. Prefer the browser's unmodified indicator.
+Style `:focus-visible`, not bare `:focus`. Keyboard users get a ring and mouse users usually don't. Where the design defines a ring, its focus token wins; otherwise prefer the browser's unmodified indicator.
 
 A custom ring is the project's focus token (the design's ring, Radix step 8), never a hard-coded colour. Judge it present and visible in every state, with nothing suppressing, clipping or covering it; whether its colours reach any ratio is the design's. Never use `outline: none` without a replacement, and preserve system colors in forced-colors mode.
 

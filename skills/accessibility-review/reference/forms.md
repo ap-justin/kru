@@ -39,7 +39,7 @@ When validation runs, where focus goes, and where the error sits are `ui-pattern
 - `aria-describedby` links the field to its inline error so screen readers announce it with the field. A hint is tied the same way (`ui-patterns` → *An explanation goes on screen; `aria-describedby` points the control at it*).
 - An error is text, never a red border alone, which is a color-only cue (1.4.1).
 - Put `novalidate` on the `<form>` when you render your own errors. Otherwise native validation blocks the submit event before they run.
-- Accept free text and validate after. Never block typing or filter characters as the user types. Trim values before validating, because autocomplete and text expansion add trailing spaces.
+- Accept free text and validate after. Never reject or strip keystrokes as the user types. A display mask that keeps the typed value (a thousands separator) is `ui-patterns`' (*A money field formats as it is typed*). Trim values before validating, because autocomplete and text expansion add trailing spaces.
 
 ## Autocomplete and input types
 
