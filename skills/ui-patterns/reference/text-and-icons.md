@@ -65,7 +65,7 @@
 ## A heading's box is its own line, never a target's floor
 
 **Trigger:** a control set beside a heading — an edit press next to a section title, a close button on a card's title row.
-**Pattern:** size the heading's box to its own text; the control beside it takes its hit area from its own padding, hanging past the line with a negative margin or an overlay pseudo-element.
+**Pattern:** size the heading's box to its own text; the control beside it takes its hit area from an invisible overlay (a pseudo-element) that hangs past the line; an icon button stays the bare glyph, with no padding, fill or border.
 **Default it corrects:** stretching the heading's row to the control's target height, so every heading with a button beside it grows to the target minimum — or trimming the control's target to the line to keep the row tight.
 **Why:** the type scale set the heading's line and a target minimum was never a typographic decision; padding the row breaks the vertical rhythm for a sibling's sake, while trimming the control breaks the target. A target that overhangs the line keeps both. The measured size is `accessibility-reviewer`'s.
 **Applies when:** the control's target is taller than the heading's line box. Equal heights need nothing.
@@ -92,10 +92,10 @@
 **Default it corrects:** `Home › Donations › Donations` — an `<h1>` one line below the crumb that already says it, or "Home" or "Dashboard" as the title of the page someone just landed on.
 **Why:** the reader has already read the name once; a second copy pushes the content down and teaches the eye to skip the top of the screen. Screen-reader users navigate by heading, so the `<h1>` stays in the markup.
 
-## A 44px target inside a line of text keeps the line its own height
+## A target inside a line of text keeps the line its own height
 
-**Trigger:** a link or press inside running text or a label/value line that needs the target minimum.
-**Pattern:** extend the hit area with padding plus an equal negative block margin, so the line box stays the text's height. Where two such targets can land on adjacent lines of one wrapped sentence, the sentence's `line-height` is at least the target height. The control and the value it acts on are one `white-space: nowrap` unit.
+**Trigger:** a link or press inside running text or a label/value line whose target is under the size `accessibility-review` sets (24px is the AA minimum, 44px a recommendation).
+**Pattern:** extend the hit area with padding plus an equal negative block margin, so the line box stays the text's height. This is for inline text links; an icon button grows its hit area with an invisible overlay instead. Where two such targets can land on adjacent lines of one wrapped sentence, the sentence's `line-height` is at least the target height. The control and the value it acts on are one `white-space: nowrap` unit.
 **Default it corrects:** `min-height: 44px` on the inline control, which pushes its line apart from the rest of the paragraph — or keeping the line tight and letting two targets' hit areas overlap across lines, or a line break that orphans "Change" at the head of the next line.
 **Why:** a target taller than its line either breaks the paragraph's rhythm or overlaps its neighbour's target, so a tap lands on the wrong one; an orphaned control reads as belonging to whatever follows it. The measured size is `accessibility-reviewer`'s.
 **Shape:**
