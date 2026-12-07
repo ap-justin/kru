@@ -51,7 +51,7 @@ Mockups on a doop canvas (a `/c/<id>` link): `${CLAUDE_PLUGIN_ROOT}/skills/doop/
 
 Where the repo names a library, the workflow above runs with these changes; the steps are in `${CLAUDE_PLUGIN_ROOT}/skills/doop/SKILL.md` → *A repo's component library*.
 
-- Screens are drawn in layers, and the part map ties each drawn element to a published component or lists it as an addition, and a published component the repo has moved past is an addition with the reason "library out of date".
+- Screens are drawn in layers, and the part map ties each drawn element to a published component or lists it as an addition. A published component the repo has moved past is an addition with the reason "library out of date".
 - The final message of a screen run adds a drift note naming each such component and what differs.
 - The build spec's component rows name the repo's code: the library is a copy, and the builder reads the repo.
 
