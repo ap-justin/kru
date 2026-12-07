@@ -44,7 +44,7 @@
 ## A link is as loud as its place on the path
 
 **Default it corrects:** every link in a link-dense UI (nav, tables, cards) drawn in the accent colour, until the page is a field of blue.
-**Rule:** a link inside running prose is marked as a link. Where nearly everything is clickable, a link takes weight or a darker ink instead of colour; an ancillary link off the main path can stay unmarked until hover.
+**Rule:** a link inside running prose is marked as a link. Where nearly everything is clickable, a link takes a darker ink, then weight, instead of colour; an ancillary link off the main path can stay unmarked until hover.
 
 ## Colour never carries meaning alone
 
