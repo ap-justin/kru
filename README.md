@@ -139,7 +139,7 @@ Slash commands still work in Claude Code; **the contract is the skill file** und
 **Screen and growth passes**
 - In-build Step 4: builder verification (tests, lint, typecheck, edge cases, data/backend — including in-process checks) and the lead's comment pass on inline edits. No `code-reviewer` or `architecture-reviewer` unless the task names them. Product-visible checks are **PM acceptance** in Step 5 unless the task names another pass explicitly.
 - `skills/review-animations`, `improve-animations` — motion craft review and codebase roadmap when the task names that pass (`disable-model-invocation`).
-- `skills/explain-interface` — how a site, effect or animation on someone else's page was built, from a URL or a screenshot; explains, never judges (`disable-model-invocation`).
+- `skills/explain-interface`: how a site, effect or animation on someone else's page was built, from a URL or a screenshot; explains, never judges (`disable-model-invocation`).
 
 ## Stack
 - **UI**: React, Svelte 5, Web Components.
