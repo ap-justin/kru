@@ -154,7 +154,7 @@ The focus ring moves to the card, since the link's own box is just the title.
 **Pattern:** set the control against the group or value it acts on: beneath the group, or inline with the value it opens. Siblings in one row share a single gap token.
 **Default it corrects:** the action parked in a card corner far from its target, and a row whose gaps differ by control — one button tight to its neighbour, the next loose.
 **Why:** nearness says what acts on what. Unequal gaps read as unequal relationships.
-**Applies when:** always. Which step the gap takes is the token file's.
+**Applies when:** always, except an Add that makes new items: it heads its collection instead (*A page that lists a collection leads with it; adding opens from one action*, below). Which step the gap takes is the token file's.
 
 ## A rule between neighbours needs a reason spacing can't give
 
