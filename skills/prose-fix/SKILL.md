@@ -4,7 +4,7 @@ description: Audit the strings a target renders to the user — labels, helper t
 disable-model-invocation: true
 ---
 
-The rendered string is the deliverable and the only thing that moves. The house standard, in one line: **copy says what the UI cannot show, and promises only what the code holds.** The rules behind it live in `ui-patterns` (the text-and-icons group) and `ux-copy`; load both before reading a hunk, and take the reasoning from there — this file carries the classes to look for, not the why.
+The rendered string is the deliverable and the only thing that moves. The house standard, in one line: **copy says what the UI cannot show, and promises only what the code holds.** The rules behind it live in `ux-copy` and `ui-patterns` (`reference/text-and-icons.md` and `reference/forms-and-mutations.md`); load both before reading a hunk, and take the reasoning from there — this file carries the classes to look for, not the why.
 
 **Every hunk in the resulting diff is a string the user reads or hears** — JSX text, `placeholder` / `aria-label` / `alt` / `title` values, i18n catalog entries, form-action error strings, toasts, email templates, and the test literal that pins one of those. That's the completion criterion, and it's checkable: read `git diff` at the end, and revert anything else the pass touched.
 
@@ -28,9 +28,16 @@ The rendered string is the deliverable and the only thing that moves. The house 
    - **Outcome claims** — copy promising the side of a number the product doesn't fix (*100% reaches the recipient* from a rule that only sets the sender's fee). Reword to the side the rule holds.
    - **A stored name leading a sentence** or in the possessive — `{name} removed this`, `{name}'s changes` → `removed by {name}`, `changes by {name}`.
    - **A vague action** — *Submit*, *OK*, *Are you sure?* → the verb and its object: *Create account*, *Delete 3 files?* / *Delete files* · *Keep files*.
-   - **A field error restating its label** — *Email is required* under Email → *required*. A system-level error missing what happened, why, or what to do next gets the missing part.
+   - **A field error restating its label** — *Email is required* under Email → *required*; a full sentence or a trailing full stop → the lowercase predicate (*at least 8 characters*). A system-level error missing what happened, why, or what to do next gets the missing part.
    - **A status word that only parses relative to its column** — *Ready*, *Not yet*, *None yet* → one that reads alone (*Configured* / *Incomplete*), spelled the same in every section.
    - **AI tells** — filler verbs (*elevate*, *seamless*, *unleash*, *effortless*) and fake-perfect numbers, from the `design-taste-frontend` skill's **AI Tells** catalog; and copy's own: exclamation cheer (*Great job!*, *You're all set!*) where a state word says it (*Saved*), *oops* / *uh-oh* / *whoops* leading an error, and mock-warm asides (*we're here to help*, *don't worry*) that carry no instruction.
+   - **A link that doesn't name its destination** — *Click here*, a link reading *here*, or two bare *Learn more* on one page → *Read the billing docs*, *Learn more about exports*.
+   - **Filler words** — *successfully* (*Changes saved*, not *Changes saved successfully*) and *Please* in a routine instruction or a label: cut.
+   - **A dialog button of `OK`, `Yes` or `No`** → the verb and its object (*Delete files*). A button confirming an errand the person did keeps the name of what they did (*I've messaged them*).
+   - **A negative toggle label** — *Don't send…*, *Disable…*, *Hide…* → what happens when it is on (*Send read receipts*).
+   - **An `aria-label` naming the icon** — `Trash`, `Close icon`, `X` → the action (*Delete project*, *Close dialog*). Whether the mark has a name at all stays `accessibility-reviewer`'s.
+   - **A date or number formatted without the user's locale** — `toLocaleDateString()` with no locale, a hand-built date from `getMonth()`, a joined list → `Intl` with the locale. Report it when the fix is code beyond the string; the pass cuts only what is a rendered string.
+   - **A string concatenated around a count** — `"You have " + n + " messages"`, `n === 1 ? "" : "s"` → one message with a plural rule. Same limit: the catalog entry moves, a code rewrite is reported with its `file:line`.
    - **Em-dashes** — binary, no *sparingly* allowance: no `—` survives, and no `–` used as a separator. Restructure instead — a period, a comma, a colon, or two strings; ranges take a hyphen (`Mon-Fri`, `$40-80`); a title-and-subtitle pair takes two elements. It's checkable: at the end, `grep -n '—\|–' <touched files>` hits nothing inside a rendered string. A hit inside a comment is `comment-fix`'s; leave it and say so.
 
 4. **Keep, always:**
