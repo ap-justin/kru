@@ -11,7 +11,8 @@ disable-model-invocation: true
      TEAM-ADAPTED, not verbatim: color contrast and focus-appearance thresholds (1.4.3, 1.4.11,
      2.4.13) removed from the criteria, the common issues, the testing approach, the output template
      and the tips — the design is authoritative on colour, so no
-     review pass on this team computes or re-derives a ratio.
+     review pass on this team computes or re-derives a ratio. Also ours: 2.4.11 Focus Not Obscured and
+     2.5.8 Target Size (Minimum), the two WCAG 2.2 AA criteria, replace upstream's 2.5.5 44px line.
      re-sync: diff against the plugin cache after a plugin update, then re-apply. -->
 
 # Accessibility review
@@ -20,7 +21,7 @@ Audit a design or page for WCAG 2.1 AA accessibility compliance. This is the tea
 
 **Contrast is the design's and ships as authored, focus indicators included — judged in APCA Lc where the design records it; no WCAG 2 threshold (4.5:1, 3:1, focus-appearance area or contrast) is a target or a finding, and no seat on this team computes a ratio**, so you audit everything else, 2.4.11 Focus Not Obscured included (it is about being hidden, not about contrast). What is still reportable is **breakage**: text over image, video, gradient or translucency with no scrim, reported as unreadable rather than as a number. Name 1.4.3/1.4.11/2.4.13 as unassessed in *what wasn't verified*: with them out, this audit is never a full-AA claim.
 
-## WCAG 2.1 AA Quick Reference
+## WCAG AA Quick Reference (2.1, plus the two 2.2 criteria marked)
 
 ### Perceivable
 - **1.1.1** Non-text content has alt text
