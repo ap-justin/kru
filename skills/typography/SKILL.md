@@ -99,7 +99,7 @@ Rendered text uses typographic characters, never their keyboard stand-ins. Curly
 
 Only links are underlined. For a link, set `text-underline-position: from-font` and `text-decoration-thickness: from-font`, or tune `text-underline-offset` and thickness by hand. See the [underline recipes](reference/details-and-accessibility.md#underlines).
 
-Color is the only part of a real underline that animates reliably. Any other underline animation needs a separate element, and its motion is `emil-design-eng`'s.
+Color is the only part of a real underline that animates reliably. Any other underline animation needs a separate element, and its motion is `motion`'s.
 
 ## Inputs at 16px on mobile
 

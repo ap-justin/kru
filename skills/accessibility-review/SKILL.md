@@ -15,7 +15,7 @@ disable-model-invocation: true
      - forms: `reference/forms.md` points at `ui-patterns` → `reference/forms-and-mutations.md` for every rule that entry owns,
        and keeps the `autocomplete` and `inputmode` tables, never blocking paste, `novalidate` and labels.
      - sibling routes: upstream's `better-*` skills are pointed at this team's owners (`ux-copy`, `composition`,
-       `design-system`, `review-animations` / `emil-design-eng`, `visual-review`) or dropped.
+       `design-system`, `review-animations` / `motion`, `visual-review`) or dropped.
      - kept from the earlier copy: measured evidence through `local-browser`, static audits marking rendered
        criteria not verified, the tracker wiring through `TRACKER.md`, and the builders carrying `ark-ui`.
      - `reference/reporting.md` is the Output template, which the `accessibility-reviewer` seat copies verbatim.
@@ -29,7 +29,7 @@ Reviewing means two walks. Keyboard-only, where every flow completes without a m
 
 **Contrast is the design's and ships as authored, focus indicators included, judged in APCA Lc where the design records it. No WCAG 2 contrast ratio (4.5:1, 3:1) and no focus-appearance area or contrast is a target or a finding here, and no seat on this team computes a ratio.** So this audit never makes a full-AA claim: name 1.4.3, 1.4.11 and 2.4.13 as unassessed in *what wasn't verified*. What is still reportable is **breakage**: text over an image, video, gradient or translucency with no scrim is reported as unreadable, never as a number. Focus visibility (2.4.7), Focus Not Obscured (2.4.11) and forced-colors handling stay assessed: present, not hidden, not clipped.
 
-Other owners on this team: wording of labels, errors and alt text is `ux-copy`'s. Layout, spacing and hierarchy are `composition`'s. Type sizes, colour and focus-ring tokens are `design-system`'s. Animation recipes are `review-animations` and `emil-design-eng`'s. Rendered-state breakage is `visual-review`'s.
+Other owners on this team: wording of labels, errors and alt text is `ux-copy`'s. Layout, spacing and hierarchy are `composition`'s. Type sizes, colour and focus-ring tokens are `design-system`'s. Animation recipes are `review-animations` and `motion`'s. Rendered-state breakage is `visual-review`'s.
 
 ## Criteria, not conventions
 
