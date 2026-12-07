@@ -10,6 +10,7 @@ user-invocable: false
      - contrast is APCA and the design's: upstream's non-text ratio on form inputs is the Lc the design records for UI (solid UI 30), never computed here.
      - borders sit on Radix steps 6 to 8 and the focus ring on step 8, as `design-system` states it; which separation a level takes (border, fill, shadow) is `design-system`'s elevation bundle, and the shadow recipes here are how a shadow ring is drawn.
      - optical padding applies to a button with a label and an icon, never to an icon-only button: that is the bare glyph with an invisible overlay (`accessibility-review` → `reference/hit-areas.md`).
+     - the disabled icon takes the design's token, never an opacity that shifts with the surface behind it.
      - `overscroll-behavior` on overlays is dropped to `modern-css` → `reference/defensive.md`; upstream's sibling `better-*` routes point at this team's owners or are dropped; `agents/openai.yaml` left out.
      - `reference/reporting.md` drops upstream's `better-interface` orchestrator line.
      re-sync: re-download the pinned folder from https://github.com/jakubkrehel/skills, diff against this copy, re-apply the adaptations above. -->
