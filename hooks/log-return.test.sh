@@ -104,6 +104,18 @@ ok=true
 tail -1 "$audit/e6.jsonl" 2>/dev/null | jq -e '.event == "return" and .return_pass == false' >/dev/null 2>&1 || ok=false
 report "array-shaped brief, and the hook's own block reason does not count as the line" "$ok" "exit $code, out: $out"
 
+# thinking and a file the seat wrote are not the line it returns
+lb3="$sandbox/lookback3.jsonl"
+jq -nc '{type:"user", message:{role:"user", content:"Look-back, read-only. End your return with Look-back: <read> · <sources> · <found>."}}' > "$lb3"
+jq -nc '{type:"assistant", message:{content:[{type:"thinking", thinking:"I owe a Look-back: line"}, {type:"tool_use", name:"Write", input:{content:"Look-back: in the report file"}}, {type:"text", text:"findings: none"}]}}' >> "$lb3"
+stop e7 "kru:test-writer" "findings: none" true "$lb3"
+ok=true
+[ "$code" -eq 0 ] && [ -z "$out" ] && [ "$(lines e7)" = 1 ] || ok=false
+report "look-back line only in thinking or a tool input is not the return" "$ok" "exit $code, out: $out"
+jq -nc '{type:"assistant", message:{content:[{type:"text", text:"Look-back: 2 files · testing · clean"}]}}' >> "$lb3"
+stop e8 "kru:test-writer" "" false "$lb3"
+quiet "look-back line in a text item of the seat's own turn lets go" e8
+
 # a build brief keeps today's behaviour: Block O seats owe the line, others do not
 bt="$sandbox/build.jsonl"
 jq -nc '{type:"user", message:{role:"user", content:"Build the form."}}' > "$bt"

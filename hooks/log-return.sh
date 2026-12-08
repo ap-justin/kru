@@ -47,8 +47,8 @@ printf '%s' "$input" | jq -r '.last_assistant_message // ""' 2>/dev/null | grep 
 if [ -n "$tpath" ] && [ -f "$tpath" ]; then
   if $lookback; then
     # the transcript also copies the brief, the system prompt and this hook's own
-    # block reason, all of which name the line; only the seat's turns count
-    tail -c 200000 "$tpath" 2>/dev/null | jq -Rr 'fromjson? | select(.type == "assistant") | .message.content | tojson' 2>/dev/null | grep -qE "$trace" && exit 0
+    # block reason, all of which name the line; only the text the seat said counts
+    tail -c 200000 "$tpath" 2>/dev/null | jq -Rr 'fromjson? | select(.type == "assistant") | .message.content | if type == "array" then map(select(.type == "text") | .text) | join("\n") else . end' 2>/dev/null | grep -qE "$trace" && exit 0
   else
     tail -c 200000 "$tpath" 2>/dev/null | grep -qE "$trace" && exit 0
   fi
