@@ -25,12 +25,13 @@ fi
 tpath=$(printf '%s' "$input" | jq -r '.agent_transcript_path // empty' 2>/dev/null)
 tpath="${tpath/#\~/$HOME}"
 
-# a look-back dispatch says so in its brief, the first user message of the seat's
-# own transcript; it owes `Look-back:` whatever else its definition carries
+# a look-back brief ends by asking for the `Look-back:` line (reflect step 5), in
+# the first user message of the seat's own transcript; a build brief that only
+# mentions a look-back does not. the seat owes the line whatever else it carries
 lookback=false
 if [ -n "$tpath" ] && [ -f "$tpath" ]; then
   brief=$(head -n 20 "$tpath" 2>/dev/null | jq -rs '[.[] | select(.type == "user")][0] | (.message.content // .content // "") | if type == "array" then map(.text? // "") | join(" ") else . end' 2>/dev/null)
-  printf '%s' "$brief" | grep -qi 'look-back' && lookback=true
+  printf '%s' "$brief" | grep -q 'Look-back:' && lookback=true
 fi
 if $lookback; then
   trace='Look-back:'
@@ -42,9 +43,16 @@ else
 fi
 printf '%s' "$input" | jq -r '.last_assistant_message // ""' 2>/dev/null | grep -qE "$trace" && exit 0
 # a seat that hands back through a tool leaves its report out of
-# last_assistant_message; its own transcript still carries it. the brief asks
-# for the look-back line by name, so the user turns stay out of that read
-[ -n "$tpath" ] && [ -f "$tpath" ] && tail -c 200000 "$tpath" 2>/dev/null | grep -v '"type":"user"' | grep -qE "$trace" && exit 0
+# last_assistant_message; its own transcript still carries it
+if [ -n "$tpath" ] && [ -f "$tpath" ]; then
+  if $lookback; then
+    # the transcript also copies the brief, the system prompt and this hook's own
+    # block reason, all of which name the line; only the seat's turns count
+    tail -c 200000 "$tpath" 2>/dev/null | jq -Rr 'fromjson? | select(.type == "assistant") | .message.content | tojson' 2>/dev/null | grep -qE "$trace" && exit 0
+  else
+    tail -c 200000 "$tpath" 2>/dev/null | grep -qE "$trace" && exit 0
+  fi
+fi
 
 active=$(printf '%s' "$input" | jq -r '.stop_hook_active // false' 2>/dev/null)
 if [ "$active" != "true" ]; then

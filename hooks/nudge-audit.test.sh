@@ -58,6 +58,7 @@ expect_block() {
     and (.reason | contains("kru:dispatch-auditor"))
     and (.reason | contains("end with your full final report restated"))
     and (.reason | contains("never replaces the report"))
+    and (.reason | contains("run_in_background false"))
     and ([.reason | scan("Dispatch the kru:dispatch-auditor subagent exactly once")] | length == 1)' >/dev/null 2>&1 || ok=false
   [ "$(cat "$ledger.nudged" 2>/dev/null)" = "$3" ] || ok=false
   report "$1" "$ok" "$code" "$out"
