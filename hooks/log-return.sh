@@ -22,20 +22,33 @@ if [ "$seat" = "dispatch-auditor" ]; then
   exit 0
 fi
 [ -f "$plugin_root/agents/${seat}.md" ] || exit 0
-grep -q '^## The return pass' "$plugin_root/agents/${seat}.md" 2>/dev/null || exit 0
-
-trace='Return pass:|Look-back:'
-printf '%s' "$input" | jq -r '.last_assistant_message // ""' 2>/dev/null | grep -qE "$trace" && exit 0
-# a seat that hands back through a tool leaves its report out of
-# last_assistant_message; its own transcript still carries it
 tpath=$(printf '%s' "$input" | jq -r '.agent_transcript_path // empty' 2>/dev/null)
 tpath="${tpath/#\~/$HOME}"
-[ -n "$tpath" ] && [ -f "$tpath" ] && tail -c 200000 "$tpath" 2>/dev/null | grep -qE "$trace" && exit 0
+
+# a look-back dispatch says so in its brief, the first user message of the seat's
+# own transcript; it owes `Look-back:` whatever else its definition carries
+lookback=false
+if [ -n "$tpath" ] && [ -f "$tpath" ]; then
+  brief=$(head -n 20 "$tpath" 2>/dev/null | jq -rs '[.[] | select(.type == "user")][0] | (.message.content // .content // "") | if type == "array" then map(.text? // "") | join(" ") else . end' 2>/dev/null)
+  printf '%s' "$brief" | grep -qi 'look-back' && lookback=true
+fi
+if $lookback; then
+  trace='Look-back:'
+  reason='kru: this is a look-back and your return states no `Look-back:` line. End your return with `Look-back: <what it read> · <sources loaded> · <found, or clean>`, naming the files you read, the sources you loaded and what you found.'
+else
+  grep -q '^## The return pass' "$plugin_root/agents/${seat}.md" 2>/dev/null || exit 0
+  trace='Return pass:|Look-back:'
+  reason='kru: your seat prompt carries `## The return pass` and this return states no `Return pass:` line. Run the pass over the slice as that section describes, then end your return with the line.'
+fi
+printf '%s' "$input" | jq -r '.last_assistant_message // ""' 2>/dev/null | grep -qE "$trace" && exit 0
+# a seat that hands back through a tool leaves its report out of
+# last_assistant_message; its own transcript still carries it. the brief asks
+# for the look-back line by name, so the user turns stay out of that read
+[ -n "$tpath" ] && [ -f "$tpath" ] && tail -c 200000 "$tpath" 2>/dev/null | grep -v '"type":"user"' | grep -qE "$trace" && exit 0
 
 active=$(printf '%s' "$input" | jq -r '.stop_hook_active // false' 2>/dev/null)
 if [ "$active" != "true" ]; then
-  jq -n '{ decision: "block",
-    reason: "kru: your seat prompt carries `## The return pass` and this return states no `Return pass:` line. Run the pass over the slice as that section describes, then end your return with the line." }'
+  jq -n --arg reason "$reason" '{ decision: "block", reason: $reason }'
   exit 0
 fi
 
