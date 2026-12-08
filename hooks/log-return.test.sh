@@ -116,7 +116,7 @@ jq -nc '{type:"assistant", message:{content:[{type:"text", text:"Look-back: 2 fi
 stop e8 "kru:test-writer" "" false "$lb3"
 quiet "look-back line in a text item of the seat's own turn lets go" e8
 
-# a build brief keeps today's behaviour: Block O seats owe the line, others do not
+# a build brief: Block O seats owe the Return pass line, others do not
 bt="$sandbox/build.jsonl"
 jq -nc '{type:"user", message:{role:"user", content:"Build the form."}}' > "$bt"
 stop f1 "kru:$blocko" "all done" false "$bt"

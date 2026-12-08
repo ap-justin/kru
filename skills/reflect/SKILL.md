@@ -108,7 +108,7 @@ What keeps the first phase affordable: **every seat runs in its own context**, s
    4. each seat's report path;
    5. then the `lead` Step 5 package above.
 
-   *Talk to a PM* still governs what a person is shown first; the full list rides below it. Nothing after the audit hook may drop it: when the stop is blocked for the dispatch audit, restate this whole message as the last one.
+   *Talk to a PM* still governs what a person is shown first; the full list rides below it. When the stop is blocked for the dispatch audit, restate this whole message as the last one.
 
 ## Don't
 
