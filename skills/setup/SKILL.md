@@ -67,7 +67,7 @@ bound on the file count.
 Prefer a **project seat** over a plugin seat wherever the two overlap: a repo that wrote its own skill
 for its own subsystem knows something the plugin does not.
 
-**`${CLAUDE_PLUGIN_ROOT}/skills/setup/references/upstream-and-todos.md`** holds the inbox line for a recipe the repo carries that a plugin skill lacks, and the todo lines for a package a major behind its skill's pin and for every other outdated dependency, with their fields. Open it when the derivation turns up either.
+**`${CLAUDE_PLUGIN_ROOT}/skills/setup/references/upstream-and-todos.md`** holds the lockfile-vs-pin comparison, the `pnpm outdated` run, and the inbox and todo lines with their fields. Open it when you run the derivation, before Completion.
 
 Completion: every field carries a value with its derivation, or is absent — because this repo has no
 answer for it, or because the repo's own docs already are the answer (step 2); every repo-held recipe a

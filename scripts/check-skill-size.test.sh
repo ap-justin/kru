@@ -1,6 +1,8 @@
 #!/bin/bash
 # Skill body size: a body over 24,000 bytes fails naming the skill and its size;
 # the frontmatter does not count toward the limit; a body at exactly the limit passes.
+# A body that can't be measured (no frontmatter, unclosed, CRLF, empty) fails naming the skill,
+# the limit is in bytes not characters, and a root with no skills fails.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 check="$here/check-skill-size.sh"
@@ -27,4 +29,28 @@ done
 
 rm -r "$sandbox/skills/huge"
 SKILL_SIZE_ROOT="$sandbox" bash "$check" >/dev/null 2>&1 || { echo "FAIL: all bodies within the limit should pass"; exit 1; }
+
+expect_fail() { # case name, text the output must contain; the case is the only skill under its own root
+  local rc=0 out
+  out=$(SKILL_SIZE_ROOT="$sandbox/$1" bash "$check" 2>&1) || rc=$?
+  [ "$rc" -ne 0 ] || { echo "FAIL: $1 should exit nonzero"; echo "$out"; exit 1; }
+  echo "$out" | grep -qF "$2" || { echo "FAIL: $1 should report '$2'"; echo "$out"; exit 1; }
+}
+lone() { # case name; writes stdin to its SKILL.md
+  mkdir -p "$sandbox/$1/skills/$1"
+  cat > "$sandbox/$1/skills/$1/SKILL.md"
+}
+
+printf 'no frontmatter here\nbody\n' | lone nofm
+expect_fail nofm 'nofm'
+printf -- '---\nname: unclosed\nbody\n' | lone unclosed
+expect_fail unclosed 'unclosed'
+printf -- '---\r\nname: crlf\r\n---\r\nbody\r\n' | lone crlf
+expect_fail crlf 'crlf'
+printf -- '---\nname: emptybody\n---\n' | lone emptybody
+expect_fail emptybody 'emptybody'
+{ printf -- '---\nname: multibyte\n---\n'; for _ in $(seq 12001); do printf '\303\251'; done; } | lone multibyte
+expect_fail multibyte 'multibyte is 24002'
+mkdir -p "$sandbox/emptyroot/skills"
+expect_fail emptyroot 'no skills'
 echo "check-skill-size.test: PASS"

@@ -194,7 +194,7 @@ When multiple packages need different task configurations, use **Package Configu
 - Single package needs a unique dependency (e.g., `"deploy": { "dependsOn": ["web#build"] }`)
 - Temporary override while migrating
 
-See `references/configuration/RULE.md#package-configurations` for full details.
+See `RULE.md#package-configurations` for full details.
 
 ### Repetitive Task Configuration
 

@@ -104,7 +104,7 @@ Find the row closest to the user's task. Products can appear in multiple rows, a
 | Store, resize, transform, and deliver images | Cloudflare Images | Use managed image processing and delivery | [Images](references/images/README.md) |
 | Encode, store, and deliver live or on-demand video | Stream | Use managed video infrastructure | [Stream](references/stream/README.md) |
 
-**`${CLAUDE_PLUGIN_ROOT}/skills/cloudflare/references/need-to-product-continued.md`** holds the rest of this table — live audio and video (RealtimeKit, SFU, TURN, MoQ), email, Zaraz, Wrangler and local tooling, testing, builds, previews and releases, Terraform and the REST API, logs, traces, profiling and analytics, Agent Lee. Open it when the need is in one of those areas and no row above fits.
+**`${CLAUDE_PLUGIN_ROOT}/skills/cloudflare/references/need-to-product-continued.md`** holds the rest of this table — live audio and video (RealtimeKit, SFU, TURN, MoQ), email, Zaraz, Wrangler and local tooling, testing, builds, previews and releases, Terraform and the REST API, logs, traces, profiling and analytics, Agent Lee. Open it for wrangler or local tooling, previews, versions and rollback, Workers Builds, logs and traces, email, or any other area it names.
 
 For example, a file-upload app can use Workers for its API, R2 for files, D1 for metadata, and Queues for processing. A document assistant can start with Workers and AI Search; use Vectorize and Workers AI when it needs custom retrieval. Recommend only the pieces the requested behavior needs.
 

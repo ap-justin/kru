@@ -114,14 +114,16 @@ Publish takes the PR title from `--title` on every publish, so a brief names the
 
 ## Checking a build in a preview
 
-On a repo without PR previews, check a run's work by using it: `sky agent preview <agent> --port=<n>` serves the agent's branch on the sprite and prints a private link. **`${CLAUDE_PLUGIN_ROOT}/skills/sky/references/previews.md`** holds the flags, `port_busy`, the 17-minute wait, the one-per-environment limit, the TTL and `--stop`. Open it before you start or stop a preview.
+On a repo without PR previews, check a run's work by using it: `sky agent preview <agent> --port=<n>` serves the agent's branch on the sprite and prints a private link. **`${CLAUDE_PLUGIN_ROOT}/skills/sky/references/previews.md`** has the flags and limits. Open it before you start or stop a preview.
 
 **The link holds a token.** Anyone who has it can use the app until the preview ends, so treat it like a password: keep it out of chat, PRs, briefs and the kru store, and open it yourself or hand it only to whoever checks the build. It is shown only when the preview starts (with `--json`, on stdout once ready or failed, or when the wait is interrupted); a lost link means starting a new preview, which rebuilds.
 
 
 ## When a run fails
 
-**`${CLAUDE_PLUGIN_ROOT}/skills/sky/references/run-failures.md`** holds what `sandbox_restarted`, `runner_killed` and `runner_lost` mean, the `runner.warning` to read first, and what to change before rerunning. Open it when `sky status` reports a failed run.
+**`${CLAUDE_PLUGIN_ROOT}/skills/sky/references/run-failures.md`** has what `sandbox_restarted`, `runner_killed` and `runner_lost` mean and what to change before rerunning. Open it when `sky status` reports a failed run.
+
+**Run one heavy job (a full test suite, a build) per environment at a time:** Sky doesn't serialize heavy work, and every agent in an environment shares the sandbox's memory.
 
 
 ## Usage limit
@@ -132,7 +134,7 @@ When every subscription the environment may use is limited and the key can't sta
 
 ## Codex runs
 
-An environment can run OpenAI's Codex CLI instead of Claude Code, with its model served by the Vercel AI Gateway. **`${CLAUDE_PLUGIN_ROOT}/skills/sky/references/codex-runs.md`** holds `sky env set-runtime` and its refusals, `SKY_RUNTIME` per run, `codex_unavailable:`, plugins, the gateway key, publishing and approvals, MCP servers, what doesn't carry over from Claude Code, and the switch back. Open it before you switch an environment's runtime, launch on Codex, or read a `codex_unavailable:` failure.
+An environment can run OpenAI's Codex CLI instead of Claude Code, with its model served by the Vercel AI Gateway. **`${CLAUDE_PLUGIN_ROOT}/skills/sky/references/codex-runs.md`** has `sky env set-runtime`, its refusals and what doesn't carry over from Claude Code. Open it before you switch an environment's runtime, launch on Codex, or read a `codex_unavailable:` failure.
 
 
 ## Known gaps

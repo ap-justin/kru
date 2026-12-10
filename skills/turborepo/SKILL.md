@@ -387,7 +387,7 @@ With `futureFlags.globalConfiguration`, this problem is reduced because `global.
 
 ### Repetitive Task Configuration
 
-**`${CLAUDE_PLUGIN_ROOT}/skills/turborepo/references/configuration/examples.md`** → *Repetitive Task Configuration* holds the wrong and better form of `env` and `inputs` repeated across tasks, and when `globalEnv` or task-level keys fit. Open it when several tasks repeat the same `env` or `inputs`.
+**`${CLAUDE_PLUGIN_ROOT}/skills/turborepo/references/configuration/examples.md`** → *Repetitive Task Configuration* has the fix. Open it when several tasks repeat the same `env` or `inputs`.
 
 ### NOT an Anti-Pattern: Large `env` Arrays
 
@@ -408,7 +408,7 @@ turbo run lint
 
 ### Package-Specific Task Overrides in Root turbo.json
 
-**`${CLAUDE_PLUGIN_ROOT}/skills/turborepo/references/configuration/examples.md`** holds the wrong and correct `turbo.json` for packages that need different task settings, and when a root `package#task` entry is still right. Open it when a root `turbo.json` carries several `package#task` overrides.
+**`${CLAUDE_PLUGIN_ROOT}/skills/turborepo/references/configuration/examples.md`** has the fix. Open it when a root `turbo.json` carries several `package#task` overrides.
 
 ### Using `../` to Traverse Out of Package in `inputs`
 
@@ -561,11 +561,11 @@ Turbo does NOT load `.env` files - your framework does. But Turbo needs to know 
 
 ### Layout anti-patterns
 
-**`${CLAUDE_PLUGIN_ROOT}/skills/turborepo/references/best-practices/anti-patterns.md`** holds the wrong and correct forms for a root `.env`, CI variables that strict mode drops, shared code inside an app, imports across package boundaries and app dependencies in the root `package.json`. Open it when reviewing a layout or a CI variable is missing.
+**`${CLAUDE_PLUGIN_ROOT}/skills/turborepo/references/best-practices/anti-patterns.md`** has the wrong and correct forms. Open it when reviewing a layout or a CI variable is missing.
 
 ## Common Task Configurations
 
-**`${CLAUDE_PLUGIN_ROOT}/skills/turborepo/references/configuration/examples.md`** holds worked `turbo.json` files: the standard build pipeline, the `^dev` pattern for `turbo watch`, transit nodes, and environment variables with `futureFlags.globalConfiguration`. Open it when writing a task or fixing a `dev`, parallel or env setup.
+**`${CLAUDE_PLUGIN_ROOT}/skills/turborepo/references/configuration/examples.md`** holds worked `turbo.json` files. A `dev` task with `dependsOn: ["^dev"]` and `persistent: false` is correct for `turbo watch`; don't flag it. Open it when writing a task or fixing a `dev`, parallel or env setup.
 
 ## Reference Index
 
@@ -577,6 +577,7 @@ Turbo does NOT load `.env` files - your framework does. But Turbo needs to know 
 | [configuration/tasks.md](./references/configuration/tasks.md)                   | dependsOn, outputs, inputs, env, cache, persistent                        |
 | [configuration/global-options.md](./references/configuration/global-options.md) | globalEnv, globalDependencies, global key, futureFlags, cacheDir, envMode |
 | [configuration/gotchas.md](./references/configuration/gotchas.md)               | Common configuration mistakes                                             |
+| [configuration/examples.md](./references/configuration/examples.md)             | Worked turbo.json files: build pipeline, `^dev`, transit nodes, env       |
 
 ### Caching
 
@@ -625,6 +626,7 @@ Turbo does NOT load `.env` files - your framework does. But Turbo needs to know 
 | [best-practices/structure.md](./references/best-practices/structure.md)       | Repository structure, workspace config, TypeScript/ESLint setup |
 | [best-practices/packages.md](./references/best-practices/packages.md)         | Creating internal packages, JIT vs Compiled, exports            |
 | [best-practices/dependencies.md](./references/best-practices/dependencies.md) | Dependency management, installing, version sync                 |
+| [best-practices/anti-patterns.md](./references/best-practices/anti-patterns.md) | Layout anti-patterns: root .env, strict-mode CI vars, shared code |
 
 ### Watch Mode
 
