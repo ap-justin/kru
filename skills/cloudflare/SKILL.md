@@ -8,7 +8,7 @@ user-invocable: false
      the first-party Cloudflare product-discovery skill: SKILL.md maps a need to a product, `references/*`
      route per product to developers.cloudflare.com rather than restating it. backs the `cloudflare-builder`
      seat alongside the connected Cloudflare MCP + Context7, and names its sibling skills
-     (`wrangler`, `durable-objects`, `agents-sdk`, `workers-best-practices`, `nextjs-on-cloudflare`) — all vendored here.
+     (`cf`, `durable-objects`, `agents-sdk`, `workers-best-practices`, `nextjs-on-cloudflare`) — all vendored here.
      re-sync: re-download skills/cloudflare/ (SKILL.md + references/) from the cloudflare/skills repo.
      four deviations, re-applied on re-sync: upstream's `## Skill feedback` section and `references/skill-feedback.md` left out (a seat can't get the user's approval for the public issue it drafts);
      the MCP row's `references/mcp.md` written repo-rooted for the path check;
