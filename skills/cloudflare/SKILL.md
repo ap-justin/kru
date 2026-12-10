@@ -13,7 +13,7 @@ user-invocable: false
      four deviations, re-applied on re-sync: upstream's `## Skill feedback` section and `references/skill-feedback.md` left out (a seat can't get the user's approval for the public issue it drafts);
      the MCP row's `references/mcp.md` written repo-rooted for the path check;
      the table's last 28 rows (RealtimeKit through Agent Lee) moved to `references/need-to-product-continued.md` to keep the body under Antigravity's 24,000-byte limit (KRU-129);
-     the `cf` CLI is 1.0 GA (2026-12-10), so upstream's `## Choose the CLI` section is kept and every skill pointer that named `wrangler` names `cf` (the retired `skills/wrangler`). -->
+     the `cf` CLI is 1.0 GA (2026-12-08), so upstream's `## Choose the CLI` section is kept and every skill pointer that named `wrangler` names `cf` (the retired `skills/wrangler`). -->
 
 # Discover and build with Cloudflare
 
@@ -26,7 +26,7 @@ Default to [Vite+](https://developers.cloudflare.com/workers/vite-plugin/vite-pl
 Use the Cloudflare CLI (`cf`) and Vite+ for a Cloudflare-deployed product. Wrangler stays supported for projects that already use it; new work uses `cf`.
 
 - **No `cloudflare.config.ts` (new project, or no Cloudflare config):** use `cf`. Start with `cf init`, which generates the Vite+ toolchain and keeps `cf dev`/`cf build`/`cf deploy`. Do not install Wrangler or add a Wrangler configuration file.
-- **`wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` and no `cloudflare.config.ts`:** mid-migration, not wrong. Keep its Wrangler `dev`/`build`/`deploy` working, then move it with `cf migrate --dry-run`, `cf migrate`, and the follow-up `TODO(@cloudflare)` items. Do not run `cf dev`/`build`/`deploy` there before migrating.
+- **`wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` and no `cloudflare.config.ts`:** mid-migration, not wrong. Keep its Wrangler `dev`/`build`/`deploy` working. When the user asks to move it, use `cf migrate --dry-run`, `cf migrate`, and the follow-up `TODO(@cloudflare)` items. Do not run `cf dev`/`build`/`deploy` there before migrating: they offer to run `cf migrate`, and accepting migrates the project unasked.
 
 Many docs pages show only Wrangler commands and config. In a `cf` project, translate them: find the equivalent with `cf cli search` or the [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/index.md), never from memory. Load the `cf` skill for commands, config, and migration.
 

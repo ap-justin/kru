@@ -10,7 +10,7 @@ user-invocable: false
      two deviations, re-applied on re-sync: upstream's `## Skill feedback` section and `references/skill-feedback.md`
      left out (a seat can't get the user's approval for the public issue it drafts); config, types and secrets lead
      with `cf` + `cloudflare.config.ts` and keep the Wrangler form only for a project still on Wrangler
-     (`cf` 1.0 GA, 2026-12-10; the old `cf` Decline is lifted). -->
+     (`cf` 1.0 GA, 2026-12-08; the old `cf` Decline is lifted). -->
 
 Your knowledge of Cloudflare Workers APIs, types, and configuration may be outdated. **Prefer retrieval over pre-training** when writing or reviewing Workers code.
 
@@ -51,7 +51,7 @@ For Workers that make multiple sequential queries to one regional database, conf
 | Module-level mutable request state | Leaks data across requests and can cause I/O ownership errors; pass request state explicitly. |
 | Cloudflare REST API calls for operations available through Worker bindings | Adds network and authentication overhead; use the available binding. |
 | `ctx.passThroughOnException()` used as general error handling | Can conceal Worker failures by forwarding to the origin; use explicit error handling and structured error responses. |
-| Hand-written `Env` that duplicates configured bindings | Can drift from configuration; infer types from `cloudflare.config.ts` (`cf-worker` entrypoint), or run `wrangler types` in a Wrangler project. |
+| Hand-written `Env` that duplicates configured bindings | Can drift from configuration; use the types `cf` generates (`cf workers types` outside Vite), or run `wrangler types` in a Wrangler project. |
 | Direct string comparison of secret values | Can expose timing differences; use the [Web Crypto comparison pattern](references/runtime-patterns.md#use-web-crypto-for-secure-token-generation). |
 | Destructuring `ctx` methods, such as `const { waitUntil } = ctx` | Loses the receiver; call `ctx.waitUntil(...)`. |
 | `any` on `Env` or handler parameters | Hides binding and handler contract errors; use the project's generated and platform types. |

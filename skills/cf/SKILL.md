@@ -6,10 +6,12 @@ user-invocable: false
 
 <!-- vendored from `cloudflare/skills` main:skills/cf-cli @ a1a43d2 (Apache-2.0; LICENSE kept; `user-invocable: false` added to frontmatter).
      the Cloudflare CLI skill: backs the `cloudflare-builder` seat's CLI/config surface. `cf` 1.0.0 is GA
-     (npm `cf@1.0.0`, 2026-12-08), so upstream's beta wording is updated; the rest is verbatim upstream.
+     (npm `cf@1.0.0`, 2026-12-08), so upstream's beta wording is updated.
      deviations, re-applied on re-sync: the `## Skill feedback` section and `references/skill-feedback.md`
-     left out (a seat can't get the user's approval for the public issue it drafts); the Wrangler project
-     case is stated as mid-migration with `cf migrate`, not as a permanent Wrangler lane.
+     left out (a seat can't get the user's approval for the public issue it drafts); `## Choose the CLI for
+     this project` rewritten (a Wrangler project is mid-migration with `cf migrate`, not a permanent Wrangler
+     lane); `### Command and config map` and `## A command cf does not cover` added; the description rewritten.
+     the rest is verbatim upstream.
      renamed from `skills/wrangler` on 2026-12-10 (Justin: Cloudflare-deployed products use Vite+ and `cf`).
      re-sync: re-download skills/cf-cli/ (SKILL.md + references/) from the cloudflare/skills repo. -->
 
@@ -82,7 +84,7 @@ A Cloudflare-deployed product uses `cf` and Vite+ for new work. Wrangler stays s
 
 - **`cloudflare.config.ts` exists:** use `cf`.
 - **No Cloudflare configuration file:** use `cf`. Run `cf init` for a new Worker (it generates the Vite+ toolchain: `vp` scripts for checks, formatting, and tests alongside `cf dev`, `cf build`, and `cf deploy`). Do not install Wrangler or create a Wrangler configuration file.
-- **`wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` exists, and no `cloudflare.config.ts`:** the project is mid-migration, which is not a defect. Keep its Wrangler `dev`/`build`/`deploy` working while the move lands, and plan the move with the [migration guide](https://developers.cloudflare.com/cf/wrangler/migrate/index.md): `cf migrate --dry-run`, then `cf migrate`, then resolve the `TODO(@cloudflare)` comments in the generated `cloudflare.config.ts`. Do not run `cf dev`, `cf build`, or `cf deploy` there before migrating — they can generate a new configuration that ignores the Wrangler file, or fail. `cf` resource commands (DNS, zones, storage) are fine alongside it. Never add Wrangler to a new project.
+- **`wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` exists, and no `cloudflare.config.ts`:** the project is mid-migration, which is not a defect. Keep its Wrangler `dev`/`build`/`deploy` working. Run `cf migrate` only when the user asks to move the project; then follow the [migration guide](https://developers.cloudflare.com/cf/wrangler/migrate/index.md): `cf migrate --dry-run`, then `cf migrate`, then resolve the `TODO(@cloudflare)` comments in the generated `cloudflare.config.ts`. Do not run `cf dev`, `cf build`, or `cf deploy` there before migrating: they offer to run `cf migrate` or stop without changing files, and accepting that prompt migrates the project unasked. `cf` resource commands (DNS, zones, storage) are fine alongside it. Never add Wrangler to a new project.
 - **A legacy project the user is not ready to migrate:** use the project's installed Wrangler version for its commands, and find the `cf` equivalent for anything new through the [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/index.md). Do not present Wrangler as the default for new work.
 
 Product documentation often shows only Wrangler commands and `wrangler.jsonc` configuration. In a `cf` project, treat those as tasks to translate, not commands to run, and do not add a Wrangler configuration file. Use one CLI per project; the only exceptions are the one-off commands covered under [A command `cf` does not cover](#a-command-cf-does-not-cover). For Wrangler equivalents, use the [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/index.md) or `cf cli search`. Do not translate Wrangler commands from memory.

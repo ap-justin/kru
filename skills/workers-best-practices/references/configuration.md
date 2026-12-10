@@ -38,7 +38,7 @@ The `nodejs_compat` flag enables Node.js built-in modules (`node:crypto`, `node:
 
 ### Generate binding types from config
 
-Never hand-write the `Env` interface. In a `cf` project, import the entrypoint with the `cf-worker` attribute in `cloudflare.config.ts`; TypeScript infers `Env`, binding types, and exported classes, so re-check after adding or renaming a binding. In a Wrangler project, run `wrangler types` to generate it from the Wrangler config.
+Never hand-write the `Env` interface. In a `cf` project, the Vite plugin writes `.cloudflare/types/index.d.ts` during dev and build (outside Vite, `cf workers types` writes it; run it before the typecheck), and the `cf-worker` import attribute lets TypeScript infer the Worker module, binding types, and exported classes. Include `.cloudflare` in `tsconfig.json` explicitly, since wildcard patterns skip dot-prefixed directories, and regenerate after adding or renaming a binding. In a Wrangler project, run `wrangler types` to generate it from the Wrangler config.
 
 **Check**: no manually defined `Env` or `interface Env` that duplicates the configured bindings. Look for `satisfies ExportedHandler<Env>` pattern on the default export.
 
