@@ -1,8 +1,6 @@
 # Wiring MCP servers and plugins — three that fail with no error
 
-Step 1c of `${CLAUDE_PLUGIN_ROOT}/skills/setup/SKILL.md`, after the scope rule: the name is the namespace, the allowlist coupling, the language server that is not its compiler, and which transport to take.
-
-Three that fail with no error:
+Step 1c of `${CLAUDE_PLUGIN_ROOT}/skills/setup/SKILL.md`, after the scope rule.
 
 - **The name is the namespace.** Several seats name `mcp__context7__resolve-library-id` /
   `query-docs` in their own tool lists, so Context7 has to be registered under the bare name

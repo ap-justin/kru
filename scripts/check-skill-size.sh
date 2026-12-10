@@ -1,6 +1,6 @@
 #!/bin/bash
 # Antigravity loads at most 24,000 bytes of a skill body and drops the rest with no message.
-# Body = the file minus its YAML frontmatter. Fail naming each skill over the limit.
+# Body = the file minus its YAML frontmatter.
 # SKILL_SIZE_ROOT points at a directory holding skills/*/SKILL.md (tests use a fixture).
 set -u
 root=${SKILL_SIZE_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}

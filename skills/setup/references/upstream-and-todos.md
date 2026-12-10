@@ -1,6 +1,6 @@
 # Filing what step 1 finds — inbox lines and todos
 
-Step 1 of `${CLAUDE_PLUGIN_ROOT}/skills/setup/SKILL.md`, after the field table: what the repo knows that a plugin skill lacks, the packages a major behind a skill's pin, and every other outdated dependency. The step's completion criterion stays in `SKILL.md`.
+Step 1 of `${CLAUDE_PLUGIN_ROOT}/skills/setup/SKILL.md`, after the field table.
 
 **What the repo knows that a skill lacks goes upstream.** The derivation reads the repo's own testing
 docs, configs and `.claude/skills/*`; where one carries a recipe a plugin skill would need in the next

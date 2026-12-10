@@ -1,9 +1,8 @@
 # Grants — what the team does on every run
 
-Step 1d of `${CLAUDE_PLUGIN_ROOT}/skills/setup/SKILL.md`: the store grants, the repo's gates, the `verify` skill and the ignored memory path. The step's completion criterion stays in `SKILL.md`.
+Step 1d of `${CLAUDE_PLUGIN_ROOT}/skills/setup/SKILL.md`.
 
-**The store, once, at user scope.** The cross-project root is reached from every engagement — the
-case the scope rule above reserves, not an instance of the habit it warns about. Run
+**The store, once, at user scope.** Every engagement reaches the cross-project root, so it takes a user-scope grant. Run
 `bash "${CLAUDE_PLUGIN_ROOT}/scripts/kru-store.sh" home` and write the grants against **what it prints**. In `~/.claude/settings.json`:
 
 The rows spell the default root; substitute what `home` printed when it differs.
@@ -14,15 +13,15 @@ The rows spell the default root; substitute what `home` printed when it differs.
 | `Read(~/.kru/**)` · `Edit(~/.kru/**)` (covers Write too) | a todo appended, a defect file written, a brief rewritten |
 | `Bash(rm <home>/.kru/management/*/issues/*)` | the deletion the contract *mandates* — the defect file a landed fix closes (`skills/lead/references/reconcile.md`) |
 
-Two things decide whether those last rules ever fire:
+Three things decide whether those last rules ever fire:
 
 - **A Bash rule matches the command text, not the file it resolves to.** `planner` and
   `dispatch-auditor` carry no `Write` tool, so every store write of theirs is a shell command — and
   the rule has to be written in the form the seat actually types. Expand `<home>`: `~` in a Bash rule
   matches a literal tilde, and a seat writing an absolute path walks straight past it.
-- **Write the rules against the root the resolver prints** — a grant against a path the files left
-  silently covers nothing. `TRACKER.md` carries why that path and no other, and
-  `${CLAUDE_PLUGIN_ROOT}/references/store.md` carries the surfaces that move it.
+- **A grant against a path the files left silently covers nothing.** `TRACKER.md` carries why the
+  resolver's path and no other, and `${CLAUDE_PLUGIN_ROOT}/references/store.md` carries the
+  surfaces that move it.
 - **A cloud session reads none of this.** User settings stay on the machine, so on that surface the
   same grants go in the repo's own `.claude/settings.json` — and the project half needs none of
   them, because the resolver puts it inside the clone, where the working-dir grant already reaches.
@@ -71,7 +70,6 @@ A re-run rewrites the body when the sheet's `verify` line changed and the file s
 description; an edited description means the repo owns it now.
 
 **The seats' repo memory, ignored.** The seats carrying `memory: local` write what they learn
-about this repo to `.claude/agent-memory-local/<seat>/` — the scope the harness defines as
-per-machine and kept out of version control, and the repo's `.gitignore` is what keeps it out. Add
+about this repo to `.claude/agent-memory-local/<seat>/`, and the repo's `.gitignore` is what keeps it out of version control. Add
 `.claude/agent-memory-local/` to it when no line already covers the path (`git check-ignore -q
 .claude/agent-memory-local/x` answers that), so the first `git add -A` after a build leaves it behind.

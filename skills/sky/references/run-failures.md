@@ -1,7 +1,5 @@
 # When a run fails
 
-The failure codes `sky status` names, what to read first, and how to change the step before rerunning it.
-
 `sky status` names the failure:
 - `sandbox_restarted`: the sandbox rebooted, or its first process restarted, while the runner was up, usually from memory use. The error gives the restart time, the load and the last Bash command.
 - `runner_killed`: the kernel killed the runner, or the sprite had less free memory than Sky's floor (`SPRITE_MIN_FREE_MB`).

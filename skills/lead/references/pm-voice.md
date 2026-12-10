@@ -1,6 +1,6 @@
 # Talking to the PM — how a message is worded and shaped
 
-`${CLAUDE_PLUGIN_ROOT}/skills/lead/SKILL.md` → *Talk to a PM, not to an engineer* names what reaches the user: a product call or a one-way door. This file is how every message to them is worded and shaped.
+`${CLAUDE_PLUGIN_ROOT}/skills/lead/SKILL.md` → *Talk to a PM, not to an engineer* names what reaches the user: a product call or a one-way door. This file is the wording and shape.
 
 1. If it can be said without jargon at no loss of precision, say it that way. Lead with the effect —
    what's different for someone using the thing — not the mechanism.

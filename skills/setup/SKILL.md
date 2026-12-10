@@ -119,7 +119,7 @@ told which one it can't and what enabling it would cost.
 Two sets of actions repeat in every project, and each prompts until something grants it — with no
 error and no log line, so the gap survives by being answered rather than noticed.
 
-**`${CLAUDE_PLUGIN_ROOT}/skills/setup/references/grants.md`** holds the store grants at user scope (`additionalDirectories`, `Read`/`Edit`, the Bash `rm` rule), the cloud-session and `KRU_STORE_REPO` halves, the repo's gate commands in `.claude/settings.local.json`, the project `verify` skill's template, and the `.gitignore` line for `.claude/agent-memory-local/`. Open it to write the grants.
+**`${CLAUDE_PLUGIN_ROOT}/skills/setup/references/grants.md`** holds the store grants at user scope (`additionalDirectories`, `Read`/`Edit`, the Bash `rm` rule), the cloud-session and `KRU_STORE_REPO` halves, the repo's gate commands in `.claude/settings.local.json`, the project `verify` skill's template, and the `.gitignore` line for `.claude/agent-memory-local/`. Open it before you write a grant, the `verify` skill or the `.gitignore` line.
 
 Completion: every grant traces to evidence the derivation already produced, the `verify` skill
 matches the sheet's line, is the repo's own or is named as a gap for step 6, the memory path is
