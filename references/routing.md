@@ -12,7 +12,7 @@ A row added or changed in a release ends with `since vX.Y.Z`, which a `setup` re
 | Detected / needed | Specialist |
 |---|---|
 | Svelte, `@sveltejs/kit` — routes, `load`, form actions, hooks, endpoints (network boundary) | `sveltekit-builder` |
-| React Router, `@react-router/*` / `react-router` — route modules, loaders, actions, fetchers (network boundary) | `react-router-builder` |
+| React Router, `@react-router/*` / `react-router` — route modules, loaders, actions, middleware and typed context, fetchers (network boundary); v8, a repo on v7 stays on v7 | `react-router-builder` · since v0.273.0 |
 | Next.js, `next` (App Router) — pages/layouts as fetch+compose, Server Actions, route handlers, caching, middleware (network boundary) | `nextjs-builder` |
 | TanStack Start, `@tanstack/react-start` — file routes, `createServerFn`, server routes, middleware, loaders/`beforeLoad`, SSR/RSC (network boundary); also `@tanstack/react-router` routing in a Start-less SPA | `tanstack-start-builder` |
 | Python — `pyproject.toml` / `.py`: an MCP server (the official `mcp` SDK), a library's public API, a CLI, packaging, or a red `ruff`/`mypy`/`pytest` gate | `python-developer` |
@@ -57,7 +57,7 @@ A row added or changed in a release ends with `since vX.Y.Z`, which a `setup` re
 | coverage sweep or fan-out across many files; repair a red/flaky suite; an exempt seat's logic-dense output; a repo with no testing conventions captured yet | `test-writer` |
 | a **test or spec file** the slice's own red-green build writes | the behavior seat (Block D) |
 | a standalone sweep, browser or harness **test file** the sheet gives its own lane | the sheet's lane owner, or `test-writer` when the sheet names none |
-| repo tooling: pnpm workspaces/catalogs/lockfile · Vite+ (`vite-plus`, `vp`, the `lint`/`fmt`/`run`/`staged` blocks of `vite.config.ts`) · `turbo.json` monorepo task graph + caching · Biome/ESLint/Prettier lint+format · moving a repo onto Vite+ · wiring a new package into the graph · a custom loader or plugin kept in the repo, consumed only by the repo's own bundle (one shipped as its own package is `extension-builder`'s) | `toolchain-engineer` · since v0.195.0 |
+| repo tooling: pnpm workspaces/catalogs/lockfile · Vite+ (`vite-plus`, `vp`, the `lint`/`fmt`/`check`/`run`/`staged`/`test` blocks of `vite.config.ts`) · `turbo.json` monorepo task graph + caching · Biome/ESLint/Prettier lint+format · moving a repo onto Vite+ · wiring a new package into the graph · a custom loader or plugin kept in the repo, consumed only by the repo's own bundle (one shipped as its own package is `extension-builder`'s) | `toolchain-engineer` · since v0.273.0 |
 | repo-wide TypeScript infrastructure: strict migration, monorepo project references, type-perf profiling | a general agent with the `typescript` skill loaded |
 | a half-formed idea the PM wants grilled without committing to a record | **`skills/brainstorm/SKILL.md`** — grill like `brief`, write nothing until the task approves persist |
 | ambiguous or high-blast-radius change the PM wants stress-tested and written down before building | **`skills/brief/SKILL.md`** — load and run; not a seat you spawn |

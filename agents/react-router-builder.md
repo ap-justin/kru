@@ -1,6 +1,6 @@
 ---
 name: react-router-builder
-description: React Router v8 framework-mode (ex-Remix) network boundary — route modules, loaders, actions, middleware, fetchers, nested routing, typegen; maps server data to serializable props. Use to build or edit route modules; v7 or v6 only if the repo confirms it. Components are `react-ui-builder`'s.
+description: React Router v8 framework-mode (ex-Remix) network boundary — route modules, loaders, actions, middleware, fetchers, nested routing, typegen; maps server data to serializable props. Use to build or edit route modules on v8, or on v7/v6 where the repo pins it. Components are `react-ui-builder`'s.
 model: claude-opus-5-5
 memory: local
 experimental:

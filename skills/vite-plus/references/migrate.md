@@ -53,7 +53,7 @@ Read `vp run` against `turbo.json` task by task, and prove each with `vp run --d
 | `cache: false` | `cache: false` on the task |
 | `turbo run build --filter=…` | `vp run -r build`, `vp run --filter '…' build` (pnpm filter syntax) |
 
-A cached task runs in a clean environment, so a variable the turbo task listed in `env` or passed through that does not reach `cache.env` or `cache.untrackedEnv` goes missing. Remote caching: Vite+ has an experimental self-hosted remote cache (a Cloudflare Worker with D1 and R2, or a custom HTTP server; the default Worker deployment allows public cache reads and caches terminal logs with outputs, so set `cache: { remote: false }` on a sensitive task) and a GitHub Actions cache; neither shares entries with developer machines yet. The docs name no equivalent for turbo's `boundaries`; check `vp run --help` before promising one.
+A cached task runs in a clean environment, so a variable the turbo task listed in `env` or passed through that does not reach `cache.env` or `cache.untrackedEnv` goes missing. Remote caching: Vite+ has an experimental self-hosted remote cache (a Cloudflare Worker with D1 and R2, or a custom HTTP server) and a GitHub Actions cache; neither shares entries with developer machines yet. The default Worker deployment allows public cache reads and caches terminal logs with outputs; set `cache: { remote: false }` on a sensitive task. The docs name no equivalent for turbo's `boundaries`; check `vp run --help` before promising one.
 
 ### Biome, by hand
 
