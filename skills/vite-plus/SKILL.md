@@ -29,7 +29,7 @@ Every tool reads `vite.config.ts`. Import `defineConfig` from `vite-plus`, and V
 
 - The docs recommend against `oxlint.config.ts`, `.oxlintrc.json`, `.oxfmtrc.json` and `vitest.config.ts` beside it. `cf init` writes a `vitest.config.ts` for its Workers-runtime test; leave that one.
 - Lint and format settings live in the **workspace-root** config. A package-level `lint`/`fmt` block is not recommended, and `vp check` ignores it. File- and package-specific rules go in `lint.overrides` and `fmt.overrides` (`fmt` options sit under `options`), with globs resolved from the root.
-- A heavy plugin imported at the top of `vite.config.ts` loads on every command, `vp lint` included. Wrap it: `plugins: lazyPlugins(() => [plugin()])` (`lazyPlugins` comes from `vite-plus`), with the import inside the callback. A dynamic import of a local module (`./vite.plugins.ts`) does not avoid the cost.
+- A heavy plugin imported at the top of `vite.config.ts` loads on every command, `vp lint` included. Wrap it: `plugins: lazyPlugins(() => [plugin()])` (`lazyPlugins` comes from `vite-plus`), with the import inside the callback. The plugins still load whenever Vite actually runs. A dynamic import of a local module (`./vite.plugins.ts`) does not avoid the cost.
 
 ## Commands
 
@@ -62,17 +62,17 @@ Without the global CLI, run through the package manager (`pnpm exec vp check`) o
 ## Tasks and cache (`vp run`)
 
 - **Tasks in `vite.config.ts` are cached; `package.json` scripts are not.** `vp run --cache <script>` or `run.cache.scripts: true` caches scripts. A task name and a script name cannot overlap.
-- A cached run gets a clean environment: only `PATH`, `HOME`, `CI` and a few more pass through; `GITHUB_*`, `*_TOKEN`, `NEXT_*` and color variables such as `FORCE_COLOR` do not. Declare variables the task reads in `cache.env` (they key the cache) or `cache.untrackedEnv` (visible, not keyed). A missing one makes the task behave differently from what you tested, and `package.json` scripts cannot declare either.
+- A cached run gets a clean environment: only `PATH`, `HOME`, `CI` and a few more pass through; `GITHUB_*`, `*_TOKEN`, `NEXT_*` and color variables such as `FORCE_COLOR` do not. Declare variables the task reads in `cache.env` (they key the cache) or `cache.untrackedEnv` (visible, not keyed). `vp build` and `vp test` report `VITE_*` and `NODE_ENV` themselves, so a standard build task needs neither. A missing one makes the task behave differently from what you tested, and `package.json` scripts cannot declare either.
 - `cache.input` and `cache.output` override the automatic file tracking: `input: [{ auto: true }, '!dist/**']`.
 - Order: `dependsOn: ['build']`, `['@my/core#build']`, or `[{ task: 'build', from: 'dependencies' }]` for the same task in each workspace dependency.
 - Selection: `-r` every package, `-t` a package and its dependencies, `--filter` (pnpm syntax, unions, `!` excludes), `-w` root. Runner flags precede the task name; arguments after it go to the task, with no `--` needed.
-- Read a miss with `-v`; plan a run without running it with `--dry-run` (add `--json` for the plan). Concurrency is 4; `--concurrency-limit`, `--parallel`.
+- Read a miss with `-v`; plan a run without running it with `--dry-run` (add `--json` for the plan; it shows the graph, not why a task missed). Concurrency is 4; `--concurrency-limit`, `--parallel`.
 - At a workspace root `vp dev`/`build`/`preview`/`pack` ask which package; `vp -C apps/web build` names it, or set `defaultPackage` in the root config.
-- CI cache reuse across runs (GitHub Actions cache, a self-hosted remote cache on Workers) is experimental, and the Workers one allows public cache reads by default with terminal logs cached beside outputs; set `cache: { remote: false }` on a sensitive task.
+- CI cache reuse across runs (GitHub Actions cache, a self-hosted remote cache on Workers) is experimental, and the Workers reference deployment supports public GitHub repos only, allows public cache reads by default and caches terminal logs beside outputs (a private repo uses the GitHub Actions cache or a custom HTTP server); set `cache: { remote: false }` on a sensitive task.
 
 ## Hooks
 
-`vp config` (run from `prepare`) installs the hook dispatcher; the project owns `.vite-hooks/pre-commit`, which runs `vp staged`; rules live in the `staged` block: `staged: { '*': 'vp check --fix' }`. `vp hooks status` shows whether the dispatcher is live. `VP_GIT_HOOKS=0` skips every hook for one command. `vp staged` needs Node 22.22.1+ (or 24.11+) and Git 2.32+.
+`vp config` (run from `prepare`) installs the hook dispatcher; the project owns `.vite-hooks/pre-commit`, which runs `vp staged`; rules live in the `staged` block: `staged: { '*': 'vp check --fix' }`. `vp hooks status` shows whether the dispatcher is live. `VP_GIT_HOOKS=0` skips every hook for one command and stops `prepare`, `vp config` and `vp hooks enable` from reinstalling them. `vp staged` needs Node 22.22.1+ (or 24.11+) and Git 2.32+.
 
 ## Beside `cf` and `cloudflare.config.ts`
 

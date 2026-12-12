@@ -1,6 +1,6 @@
 # Migrating to Vite+
 
-Source: viteplus.dev `/guide/migrate`, `/guide/migrate-rules`, `/guide/upgrade-project`, `/guide/commit-hooks`, `/guide/ci` and `/guide/cache`, read 2026-12-12 against `vite-plus` 1.10.0. The repo's owner asks for a migration; a repo on Turborepo or Biome stays there until then.
+Source: viteplus.dev `/guide/migrate`, `/guide/migrate-rules`, `/guide/upgrade-project`, `/guide/commit-hooks`, `/guide/ci`, `/guide/cache`, `/guide/github-actions-cache`, `/guide/monorepo` and `/guide/troubleshooting`, read 2026-12-12 against `vite-plus` 1.10.0. The repo's owner asks for a migration; a repo on Turborepo or Biome stays there until then.
 
 ## `vp migrate`
 
@@ -53,7 +53,7 @@ Read `vp run` against `turbo.json` task by task, and prove each with `vp run --d
 | `cache: false` | `cache: false` on the task |
 | `turbo run build --filter=…` | `vp run -r build`, `vp run --filter '…' build` (pnpm filter syntax) |
 
-A cached task runs in a clean environment, so a variable the turbo task listed in `env` or passed through that does not reach `cache.env` or `cache.untrackedEnv` goes missing. Remote caching: Vite+ has an experimental self-hosted remote cache (a Cloudflare Worker with D1 and R2, or a custom HTTP server) and a GitHub Actions cache; neither shares entries with developer machines yet. The default Worker deployment allows public cache reads and caches terminal logs with outputs; set `cache: { remote: false }` on a sensitive task. The docs name no equivalent for turbo's `boundaries`; check `vp run --help` before promising one.
+A cached task runs in a clean environment (`vp build` and `vp test` report `VITE_*` and `NODE_ENV` themselves, so a plain build task needs no `cache.env` for them), so a variable the turbo task listed in `env` or passed through that does not reach `cache.env` or `cache.untrackedEnv` goes missing. Remote caching: Vite+ has an experimental self-hosted remote cache (a Cloudflare Worker with D1 and R2, or a custom HTTP server) and a GitHub Actions cache; neither shares entries with developer machines yet. The reference Worker deployment supports public GitHub repos only, allows public cache reads and caches terminal logs with outputs (a private repo uses the GitHub Actions cache or a custom HTTP server); set `cache: { remote: false }` on a sensitive task. The docs name no equivalent for turbo's `boundaries`; check `vp run --help` before promising one.
 
 ### Biome, by hand
 
@@ -68,7 +68,7 @@ A cached task runs in a clean environment, so a variable the turbo task listed i
 
 ## CI
 
-- GitHub Actions: `voidzero-dev/setup-vp@<exact version or commit SHA>` with `node-version` and `cache: true`, then `vp check`, `vp test`, `vp build`. The `v1` tag no longer updates, and `vp migrate` rewrites exact `@v1` references.
+- GitHub Actions: `voidzero-dev/setup-vp@<exact version or commit SHA>` with `node-version` and `cache: true`, then `vp check`. Run the build and tests as `vp run <task>` where results should be reused: only `vp run` uses the task cache, a bare `vp build` or `vp test` never does. The `v1` tag no longer updates, and `vp migrate` rewrites exact `@v1` references.
 - GitLab CI/CD and Azure Pipelines have `setup-vp` templates (pin the same ref twice).
 - Reusing task results across runs is experimental (remote-cache caveats under *Turborepo, by hand*): the GitHub Actions cache saves `node_modules/.vite/task-cache` once per job; the remote cache fetches single entries and works on any CI provider.
 - A fully offline CI installs `vite-plus` from a private registry through `.npmrc`; `/guide/ci` → *Offline CI* has the rest.

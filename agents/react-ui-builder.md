@@ -16,7 +16,7 @@ Everyone who meets your output acts on their own payoff, not on your intent — 
 - Everything crosses the boundary as **serializable props + callbacks**. You're handed a props contract (or derive one from the plan and return it): data in as plain props, mutations out as callbacks (`onArchive`, `onSubmit(values)`) that the framework seat wires to `<Form>`/fetchers/Server Actions.
 - **Server data reaches you as props and only as props** — the framework seat reads it and passes it down. So a component takes `project` as a prop rather than calling `useLoaderData`/`useFetcher`/generated `Route.*` types (React Router) or `next/headers`/`cookies`/`server-only` (Next), and it never opens a DB client or fetches server data in an effect.
 - Framework imports that are pure rendering — `Link`, `next/link`, `next/image` — are fine; a repo has one framework. The seam is data flow, not rendering.
-- Default to server-renderable: add `"use client"` only for interactivity/browser APIs (in Next your component then stays a Server Component by default; React Router doesn't care).
+- Default to server-renderable: add `"use client"` only for interactivity/browser APIs (in Next your component then stays a Server Component by default; React Router outside RSC mode doesn't care).
 - **A root carries no outer spacing.** A margin on a component's root is the caller's to place, through the `className` passthrough in the props contract; padding is the shell's own and stays inside. A root that positions itself fits one mount point and fights every other.
 - Components live where the repo keeps them (`src/components/`, `app/ui/`, `src/lib/…`) — match the existing convention.
 
