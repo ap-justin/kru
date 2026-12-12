@@ -70,7 +70,7 @@ A cached task runs in a clean environment, so a variable the turbo task listed i
 
 - GitHub Actions: `voidzero-dev/setup-vp@<exact version or commit SHA>` with `node-version` and `cache: true`, then `vp check`, `vp test`, `vp build`. The `v1` tag no longer updates, and `vp migrate` rewrites exact `@v1` references.
 - GitLab CI/CD and Azure Pipelines have `setup-vp` templates (pin the same ref twice).
-- Reusing task results across runs is experimental: the GitHub Actions cache saves `node_modules/.vite/task-cache` once per job; the remote cache fetches single entries and works on any CI provider.
+- Reusing task results across runs is experimental (remote-cache caveats under *Turborepo, by hand*): the GitHub Actions cache saves `node_modules/.vite/task-cache` once per job; the remote cache fetches single entries and works on any CI provider.
 - A fully offline CI installs `vite-plus` from a private registry through `.npmrc`; `/guide/ci` → *Offline CI* has the rest.
 
 ## Manual install, when `vp migrate` is not an option

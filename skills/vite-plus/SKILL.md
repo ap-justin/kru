@@ -4,7 +4,7 @@ description: Vite+ (`vite-plus`, the `vp` CLI) — one `vite.config.ts` for dev,
 user-invocable: false
 ---
 
-Written 2026-12-12 from viteplus.dev (`/llms-full.txt`), the `voidzero-dev/vite-plus` README, npm `vite-plus` **1.10.0** (latest, MIT, released 2026-12-09) and Cloudflare's `workers/vite-plugin/vite-plus` and `cf` pages. The package bundles Vite 8 with Rolldown, Vitest 5.1.2, Oxlint, Oxfmt, tsdown and Vite Task; it needs Node `^22.18.0 || ^24.11.0 || >=26.0.0`. The upstream repo ships no agent skill of its own, so this one is Kru's. A command, flag or field this file does not show: `vp --help` or `vp <cmd> --help`, never a guess.
+Written 2026-12-12 from viteplus.dev (`/llms-full.txt`), the `voidzero-dev/vite-plus` README, npm `vite-plus` **1.10.0** (latest, MIT, released 2026-12-09) and Cloudflare's `workers/vite-plugin/vite-plus` and `cf` pages. The package bundles Vite 8 with Rolldown, Vitest 5.1.2, Oxlint, Oxfmt, tsdown and Vite Task; it needs Node `^22.18.0 || ^24.11.0 || >=26.0.0`. A command, flag or field this file does not show: `vp --help` or `vp <cmd> --help`, never a guess.
 
 ## Which toolchain is this repo on?
 
@@ -68,7 +68,7 @@ Without the global CLI, run through the package manager (`pnpm exec vp check`) o
 - Selection: `-r` every package, `-t` a package and its dependencies, `--filter` (pnpm syntax, unions, `!` excludes), `-w` root. Runner flags precede the task name; arguments after it go to the task, with no `--` needed.
 - Read a miss with `-v`; plan a run without running it with `--dry-run` (add `--json` for the plan). Concurrency is 4; `--concurrency-limit`, `--parallel`.
 - At a workspace root `vp dev`/`build`/`preview`/`pack` ask which package; `vp -C apps/web build` names it, or set `defaultPackage` in the root config.
-- CI cache reuse across runs (GitHub Actions cache, a self-hosted remote cache on Workers) is experimental, and the Workers one allows public cache reads by default with terminal logs cached beside outputs; set `cache: { remote: false }` on a sensitive task. The remote-cache warning is in `references/migrate.md` → *Turborepo, by hand*.
+- CI cache reuse across runs (GitHub Actions cache, a self-hosted remote cache on Workers) is experimental, and the Workers one allows public cache reads by default with terminal logs cached beside outputs; set `cache: { remote: false }` on a sensitive task.
 
 ## Hooks
 
@@ -94,4 +94,4 @@ A repo's migration is its owner's call. `vp migrate`, per tool, and the by-hand 
 - **Deploy and Cloudflare config**: `cf deploy` and `cloudflare.config.ts`.
 - **Vite plugins and framework config**: `reactRouter()`, `cloudflare()` and the rest stay in `plugins`.
 - **`typescript` itself**: code and tools that import it (declaration builds with `generator: 'tsc'`, `knip`, TypeDoc) keep it as a dependency.
-- **Turborepo and Biome**: the docs show no migration command for either and no comparison. `vp run` covers task graphs and caching, and Oxlint and Oxfmt cover lint and format; moving off them is hand work, in `references/migrate.md`.
+- **Turborepo and Biome**: `vp run` covers task graphs and caching, and Oxlint and Oxfmt cover lint and format; moving off them is hand work, in `references/migrate.md`.
