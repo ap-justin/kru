@@ -94,7 +94,8 @@ Previous: 2.1.310 — 2026-10-24, read back to 2.1.296. 2.1.295 — 2026-10-10, 
 | `turso-db` · `turso-cloud` | 34ced52 | 34ced52 (path heads b6fc4c4 / 95577ab are its ancestors) | **Current.** |
 | `turborepo` | vercel/turborepo · 53629a0 (2.11.3) | b19f6a5 | **Decline.** b19f6a5 cuts the skill to a pointer at `node_modules/turbo/docs/README.md` (turbo ≥ 2.11.5) and deletes `command/` + `references/`. The pointer reads only after install on turbo ≥ 2.11.5; `toolchain-engineer` sets monorepos up before install and on older turbo, so the offline guide stays. Mark → b19f6a5. |
 | `shadcn` | shadcn-ui/ui path · 4233ed1 | 4233ed1 | **Current.** Last re-synced 2026-10-24: `SKILL.md` *Assistant activity uses `Trace`* rule, `Trace` in the Chat row and `rules/chat.md` index line; `rules/chat.md` *Assistant activity uses Trace* + *Code and tool output use CodeBlock*, install line gains `trace code-block`. Re-applied: provenance, description, Workflow step 3 blocks line, `--chart-*` Charts row. |
-| `webgpu-threejs-tsl` · `algorithmic-art` · `react-router` | af2319b · b9e19e6 · 8f364c8 | same | **Current.** |
+| `webgpu-threejs-tsl` · `algorithmic-art` | af2319b · b9e19e6 | same | **Current.** |
+| `react-router` | remix-run/react-router path · 8f364c8 (2026-06-16) | 8f364c8 | **Current, v8 added 2026-12-12.** Upstream has not moved and has no v8 coverage (`rg v8` over its `SKILL.md` and four references: no hit), so `skills/react-router/references/v8.md` is Kru-authored from `react-router@8.5.4` (`CHANGELOG.md`, `docs/upgrading/v7.md`, `docs/how-to/middleware.md`, `server.js`). The comment now carries the sha and two deviations (`user-invocable: false`, the `skills/react-router/references/v8.md` row). Re-check on a refresh: `skills/react-router/references/v8.md` → *Cloudflare* against Cloudflare's React Router guide (its `workers/app.ts` still passes a plain object, which 8.5.4 rejects) and against the next 8.x minor; drop the file when upstream ships its own. |
 | `local-browser` | locally authored | — | Not applicable. |
 
 ### Declined — siblings not carried (2026-10-25; 2026-10-29 additions marked)
@@ -110,7 +111,7 @@ Each costs always-on context on every session; none fills a lane a seat lacks.
 - `shadcn`'s exclusion stays `assets/*.png` only; `assets/showcase/` is code.
 - `agents-sdk`, `workers-best-practices`, `nextjs-on-cloudflare` provenance comments name no re-apply deviations; b052c32 history is only in `SOURCES.md`.
 - `user-invocable: false` (and `disable-model-invocation: true` on `improve-animations`) isn't listed as a re-apply deviation in most comments.
-- `turborepo`, `algorithmic-art` and `react-router` have no sha in their comments.
+- `turborepo` and `algorithmic-art` have no sha in their comments.
 
 ## Libraries
 
@@ -137,6 +138,7 @@ Each costs always-on context on every session; none fills a lane a seat lacks.
 | `go` | go1.27.1 | go1.27.3 (10-19) | patch | **Current.** |
 | `postgres` · `sql` | PostgreSQL 18.3 (+ SQLite 3.43.2) | 18.6 · 3.54.1 | patch | **Current.** |
 | `neon` · `tui-design` · `ark-ui` · `valibot` · `xstate-react` · `tailwind` | as 2026-10-10 | no move | none | **Current.** |
+| `vite-plus` | 1.10.0 (npm `latest`, 2026-12-09; Vite 8, Vitest 5.1.2, Node `^22.18.0 \|\| ^24.11.0 \|\| >=26.0.0`) | 1.10.0 | none | **Adopted 2026-12-12**, repo-authored (upstream `voidzero-dev/vite-plus` ships no user-facing agent skill, only repo-internal `.agents/skills/{pr-writer,triage}`). Read from viteplus.dev `llms-full.txt`, not run: no `vp` command was executed, so every claim is a docs claim. On the next sweep, run in a scratch project: the built-in-vs-script rule (`vp build` ignores a `build` script), `vp check`'s fail-fast on formatting, the `baseUrl` fallback, cached tasks' clean environment, `vp migrate` leaving Husky, lefthook and Turborepo untouched, and `cf init`'s script set. Not in the docs and worded as "check `--help`": any Turborepo or Biome migration command, a `tsc-files` replacement, a turbo `boundaries` counterpart. |
 
 ### Decided 2026-10-25
 
