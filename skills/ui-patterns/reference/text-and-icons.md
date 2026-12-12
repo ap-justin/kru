@@ -44,7 +44,7 @@
 **Pattern:** use the mark the brand's owner published, in the owner's colours, taken from the brand's press or brand page, or from a logo search that returns that asset. The variant a brand publishes for a dark or single-colour ground is still its own mark; one recoloured or desaturated here is not. Where no variant suits the ground, set the unaltered mark on the brand's own light tile. A brand with no published mark is named in text, never given an invented one. This product's own mark is `brand-marks`'.
 **Default it corrects:** a redraw, a generic icon set's lookalike recoloured to the palette, a logo washed to grey to sit quietly beside the others.
 **Why:** the reader recognises a brand by its mark and colour at a glance; a redraw or a wash is a different mark, and most brands' guidelines forbid it.
-**Applies when:** always. A candidate from a search is picked by this rule: the brand's own asset, in its colours, at a size it was published for. A single-colour icon-set vector or a small favicon raster is the lookalike or the wash.
+**Applies when:** always. A search candidate is the brand's own asset, in its colours, at a size it was published for. A single-colour icon-set vector or a small favicon raster is the lookalike or the wash.
 
 ## Copy states what the system guarantees, not the outcome downstream of it
 
