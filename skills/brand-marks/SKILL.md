@@ -4,7 +4,7 @@ description: Logo and identity craft from *Identify*, Wheeler and Airey — the 
 user-invocable: false
 ---
 
-This skill draws the product's own mark. A third-party brand's mark is never drawn with it; use the owner's published mark (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/text-and-icons.md` → *A third-party brand appears as its owner's published mark*).
+This skill draws the product's own mark. A third-party brand's mark is the owner's published one (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/text-and-icons.md` → *A third-party brand appears as its owner's published mark*).
 
 A mark's job is to **identify** — it cannot say everything, and one that tries says nothing (Identify, Conservation International). Cites are to printed pages; *Identify* is cited by case, and its rules on form come from the case drawings as much as the captions.
 
