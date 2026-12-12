@@ -29,7 +29,7 @@ Every tool reads `vite.config.ts`. Import `defineConfig` from `vite-plus`, and V
 
 - The docs recommend against `oxlint.config.ts`, `.oxlintrc.json`, `.oxfmtrc.json` and `vitest.config.ts` beside it. `cf init` writes a `vitest.config.ts` for its Workers-runtime test; leave that one.
 - Lint and format settings live in the **workspace-root** config. A package-level `lint`/`fmt` block is not recommended, and `vp check` ignores it. File- and package-specific rules go in `lint.overrides` and `fmt.overrides` (`fmt` options sit under `options`), with globs resolved from the root.
-- A heavy plugin imported at the top of `vite.config.ts` loads on every command, `vp lint` included. Wrap it: `plugins: lazyPlugins(() => [plugin()])`, with the import inside the callback.
+- A heavy plugin imported at the top of `vite.config.ts` loads on every command, `vp lint` included. Wrap it: `plugins: lazyPlugins(() => [plugin()])` (`lazyPlugins` comes from `vite-plus`), with the import inside the callback. A dynamic import of a local module (`./vite.plugins.ts`) does not avoid the cost.
 
 ## Commands
 
@@ -38,7 +38,7 @@ Every tool reads `vite.config.ts`. Import `defineConfig` from `vite-plus`, and V
 | `vp dev` · `vp build` · `vp preview` | Vite dev server, production build (Vite 8 + Rolldown), preview of the build |
 | `vp test` | Vitest, one run. `vp test watch` watches; `vp test run --coverage` |
 | `vp check` | format, lint, type-check in one pass |
-| `vp lint` · `vp fmt` | Oxlint (`--fix`, `--type-aware`) · Oxfmt (`--check`, `. --write`) |
+| `vp lint` · `vp fmt` | Oxlint (`--fix`, `--type-aware`; `vp lint src --fix`) · Oxfmt (`--check`; `vp fmt <paths>` formats those paths, `vp fmt . --write` the whole tree) |
 | `vp pack` | library or standalone-executable build (tsdown). An app uses `vp build` |
 | `vp run <task>` · `vpr` | `package.json` scripts and `run.tasks`, with caching and ordering |
 | `vp staged` · `vp config` · `vp hooks` | staged-file checks; hook dispatcher setup |
@@ -54,7 +54,7 @@ Without the global CLI, run through the package manager (`pnpm exec vp check`) o
 
 ## `vp check`
 
-- Set both `lint.options.typeAware: true` and `typeCheck: true`; `vp create` and `vp migrate` do. Type-aware rules and type checks then run through tsrs, a Rust port of the TypeScript 7 compiler. A `tsconfig` with `compilerOptions.baseUrl` is unsupported there; `vp migrate` tries a fix (`@andrewbranch/ts5to6 --fixBaseUrl`) and skips both options when it fails.
+- Set both `lint.options.typeAware: true` and `typeCheck: true`; `vp create` and `vp migrate` do. Type-aware rules and type checks then run through tsrs. A `tsconfig` with `compilerOptions.baseUrl` is unsupported there; `vp migrate` tries a fix (`@andrewbranch/ts5to6 --fixBaseUrl`) and skips both options when it fails.
 - Formatting fails first and stops the run. `vp check --fix` formats and applies lint fixes; `--continue-on-error` reports all three; `--no-fmt`, `--no-lint`, `--deny-warnings`, `--quiet` are the other switches.
 - Flags go **before** file paths: `vp check --fix src/index.ts`.
 - Config not picked up: `VP_SKIP_STATIC_CONFIG=1 vp check` makes it load the config through Vite.
@@ -62,13 +62,13 @@ Without the global CLI, run through the package manager (`pnpm exec vp check`) o
 ## Tasks and cache (`vp run`)
 
 - **Tasks in `vite.config.ts` are cached; `package.json` scripts are not.** `vp run --cache <script>` or `run.cache.scripts: true` caches scripts. A task name and a script name cannot overlap.
-- A cached run gets a clean environment: only `PATH`, `HOME`, `CI` and a few more pass through. Declare variables the task reads in `cache.env` (they key the cache) or `cache.untrackedEnv` (visible, not keyed). A missing one makes the task behave differently from what you tested, and `package.json` scripts cannot declare either.
+- A cached run gets a clean environment: only `PATH`, `HOME`, `CI` and a few more pass through; `GITHUB_*`, `*_TOKEN`, `NEXT_*` and color variables such as `FORCE_COLOR` do not. Declare variables the task reads in `cache.env` (they key the cache) or `cache.untrackedEnv` (visible, not keyed). A missing one makes the task behave differently from what you tested, and `package.json` scripts cannot declare either.
 - `cache.input` and `cache.output` override the automatic file tracking: `input: [{ auto: true }, '!dist/**']`.
 - Order: `dependsOn: ['build']`, `['@my/core#build']`, or `[{ task: 'build', from: 'dependencies' }]` for the same task in each workspace dependency.
 - Selection: `-r` every package, `-t` a package and its dependencies, `--filter` (pnpm syntax, unions, `!` excludes), `-w` root. Runner flags precede the task name; arguments after it go to the task, with no `--` needed.
 - Read a miss with `-v`; plan a run without running it with `--dry-run` (add `--json` for the plan). Concurrency is 4; `--concurrency-limit`, `--parallel`.
 - At a workspace root `vp dev`/`build`/`preview`/`pack` ask which package; `vp -C apps/web build` names it, or set `defaultPackage` in the root config.
-- CI cache reuse across runs (GitHub Actions cache, a self-hosted remote cache on Workers) is experimental: `references/migrate.md` → *CI*.
+- CI cache reuse across runs (GitHub Actions cache, a self-hosted remote cache on Workers) is experimental, and the Workers one allows public cache reads by default with terminal logs cached beside outputs; set `cache: { remote: false }` on a sensitive task. See `references/migrate.md` → *CI*.
 
 ## Hooks
 
@@ -80,7 +80,7 @@ Source: Cloudflare's `workers/vite-plugin/vite-plus`, `cf/get-started/first-work
 
 - `cf init` makes a Vite+ project: `cloudflare.config.ts` (the Worker), `vite.config.ts` with the Cloudflare Vite plugin 2.0, `vitest.config.ts`, and `package.json` scripts `dev`, `build`, `deploy` (the matching `cf` commands) and `check`, `format`, `test`, `typecheck` (Vite+). `typecheck` runs `cf workers types` first, then the Vite+ type check.
 - `cf dev` and `cf build` hand the work to `vite` or `vp` when the project uses Vite or Vite+. `cf build` and `cf deploy` run that build command, **not** the `build` script in `package.json`; a script with extra steps chains them itself: `"build": "tsc -b && cf build"`.
-- Adopting Vite+ in an existing Workers project changes neither `cloudflare.config.ts` nor the deploy command. Keep the repo's framework scripts, use `defineConfig` from `vite-plus`, and keep the `vite` alias and `vitest` override matched to the Vite+ release.
+- Adopting Vite+ in an existing Workers project changes neither the Cloudflare config format nor the deploy command: the existing config (`cloudflare.config.ts` or `wrangler.*`) stays, though `@cloudflare/vite-plugin` 2.x reads only `cloudflare.config.ts`. Keep the repo's framework scripts, use `defineConfig` from `vite-plus`, and keep the `vite` alias and `vitest` override matched to the Vite+ release.
 - Bindings, routes and compatibility settings stay in `cloudflare.config.ts` (`cloudflare-builder`'s); build settings (`resolve.alias`, `build.minify`) stay in `vite.config.ts`.
 
 ## Migrating

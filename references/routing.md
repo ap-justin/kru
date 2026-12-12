@@ -108,7 +108,7 @@ TanStack Table). So adding a skill here is a row plus the skill, and the seat fi
 |---|---|
 | `drizzle-orm` | `drizzle` |
 | `@neondatabase/serverless` | `neon` — the driver seam beneath whatever ORM sits on it, so a Drizzle-on-Neon repo answers yes twice and the brief names both |
-| `vite-plus` | `vite-plus` — carried by `toolchain-engineer`; `cloudflare-builder` loads it where a `cf` project builds on Vite+, and a repo whose `package.json` has `turbo.json`/`biome.json` and no `vite-plus` answers no |
+| `vite-plus` | `vite-plus` — carried by `toolchain-engineer`; `cloudflare-builder` loads it where a `cf` project builds on Vite+, and a repo with `turbo.json`/`biome.json` and no `vite-plus` answers no |
 | `zod` | `zod` |
 | `valibot` | `valibot` |
 | `@conform-to/react` | `conform` |

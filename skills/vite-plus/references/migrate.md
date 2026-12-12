@@ -53,7 +53,7 @@ Read `vp run` against `turbo.json` task by task, and prove each with `vp run --d
 | `cache: false` | `cache: false` on the task |
 | `turbo run build --filter=…` | `vp run -r build`, `vp run --filter '…' build` (pnpm filter syntax) |
 
-A cached task runs in a clean environment, so a variable the turbo task listed in `env` or passed through that does not reach `cache.env` or `cache.untrackedEnv` goes missing. Remote caching: Vite+ has an experimental self-hosted remote cache (a Cloudflare Worker with D1 and R2, or a custom HTTP server) and a GitHub Actions cache; neither shares entries with developer machines yet. The docs name no equivalent for turbo's `boundaries`; check `vp run --help` before promising one.
+A cached task runs in a clean environment, so a variable the turbo task listed in `env` or passed through that does not reach `cache.env` or `cache.untrackedEnv` goes missing. Remote caching: Vite+ has an experimental self-hosted remote cache (a Cloudflare Worker with D1 and R2, or a custom HTTP server; the default Worker deployment allows public cache reads and caches terminal logs with outputs, so set `cache: { remote: false }` on a sensitive task) and a GitHub Actions cache; neither shares entries with developer machines yet. The docs name no equivalent for turbo's `boundaries`; check `vp run --help` before promising one.
 
 ### Biome, by hand
 
@@ -64,7 +64,7 @@ A cached task runs in a clean environment, so a variable the turbo task listed i
 
 ## Upgrading `vite-plus`
 
-`vp migrate` re-pins `vite-plus`, the `vite` alias and the `vitest` pin together. A manual bump reads the alias with `npm view vite-plus@<version> dependencies.vite`. The global CLI updates with `vp upgrade`; a local-only install updates through the package manager. Vite+ 0.3 → 1.0 carries the Vitest 5 breaking changes (`/guide/vitest-v5`) and tsdown 0.23 option renames; read both before bumping.
+`vp migrate` re-pins `vite-plus`, the `vite` alias and the `vitest` pin together. A manual bump reads the alias with `npm view vite-plus@<version> dependencies.vite`. The global CLI updates with `vp upgrade`; a local-only install updates through the package manager. The Vitest 5 breaking changes are in `/guide/vitest-v5`; read it before a bump that changes the bundled Vitest major.
 
 ## CI
 
