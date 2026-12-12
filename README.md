@@ -143,12 +143,12 @@ Slash commands still work in Claude Code; **the contract is the skill file** und
 
 ## Stack
 - **UI**: React, Svelte 5, Web Components.
-- **Framework**: React Router 7, Next.js App Router, TanStack Start, SvelteKit, Go-served React, Python.
+- **Framework**: React Router 8, Next.js App Router, TanStack Start, SvelteKit, Go-served React, Python.
 - **Data**: Postgres, SQLite, Sanity.
 - **Auth, payments and accounting**: Better Auth, Stripe, PayPal, Chariot (DAF grants), NOWPayments (crypto), QuickBooks Online.
 - **Integrations**: Zapier.
 - **Platform**: Vercel, Cloudflare, Fly.io.
-- **Tooling**: pnpm, Turborepo, Biome.
+- **Tooling**: Vite+ (`vp`), pnpm, Turborepo, Biome.
 - **Packages**: Vite plugins, MCP servers, small Node libraries.
 
 Design (flows, mockups, brand, assets) is done by a **separate designer** outside this roster. Engineering builds from the PM's approved spec and reviews after (correctness, structure, rendered UI, accessibility, UX). The seats behind each layer, and how to spawn one directly: `ROSTER.md`.

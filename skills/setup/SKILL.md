@@ -53,7 +53,7 @@ before this step writes anything: step 4 overwrites the stamp, and step 6's repo
 | `screens` | whether this repo renders UI, and what starts its dev server | the screen passes and the PM's design-spec gate |
 | `uncovered` | the source tree read against the seats the rows above named — every stack and path none of them owns | a nearby seat pressed into a stack it doesn't own |
 | `test` | the runner, its command, and **what a run costs** | rediscovering the repo's testing conventions |
-| `verify` | typecheck and lint commands | the behavior gate's generic form |
+| `verify` | typecheck and lint commands (`vp check` in a `vite-plus` repo, whose `vite.config.ts` `lint`/`fmt`/`staged` blocks and `.vite-hooks/` are then its config and hooks) | the behavior gate's generic form |
 | `mcp` | `claude mcp list` and `claude plugin list`, against the seats the rows above named and their **`${CLAUDE_PLUGIN_ROOT}/SOURCES.md`** rows | a seat reaching mid-run for a server this repo never enabled, and a dispatch spent finding that out |
 
 **Cost is a field.** A runner that spawns a browser per test file, a suite that takes ten minutes, a
@@ -127,8 +127,8 @@ ignored or named as a gap for step 6, and the report names what the team may now
 
 ### 1e. Encode what the seats would otherwise be told — *full run*
 **`${CLAUDE_PLUGIN_ROOT}/references/lint-rules.md`** is the catalog of seat rules a check can hold. Take the rows whose stack
-step 1 found, diff each against the repo's own config (`biome.json` rules and `plugins`, the
-`tsconfig`, `pyproject.toml`'s `[tool.ruff]`/`[tool.mypy]`, `.golangci.yml`, `vite.config.ts`'s `sveltekit({...})`),
+step 1 found, diff each against the repo's own config (`biome.json` rules and `plugins`, or the `lint`
+block of a Vite+ `vite.config.ts`, the `tsconfig`, `pyproject.toml`'s `[tool.ruff]`/`[tool.mypy]`, `.golangci.yml`, `vite.config.ts`'s `sveltekit({...})`),
 and file each unwired row as a slice for its owner — a lint rule is the team's call, not the
 user's, and setup's part ends at the filing. The report counts them in one clause.
 
