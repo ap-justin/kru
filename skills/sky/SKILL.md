@@ -43,7 +43,7 @@ Check them: `curl -fsS -H "Authorization: Bearer $SKY_API_KEY" "$SKY_URL/v1/envi
 5. Secrets, the checklist:
    - [ ] `GITHUB_CONNECTOR`, with step 7's `--connector` command.
    - [ ] Every other secret the build reads: `sky secret set <env> <NAME>`, with the value on stdin. Whoever holds that platform's credentials supplies it.
-   - [ ] Settings the build reads that aren't credentials (a slug, an app name, a stage, a URL with no credential in it): `sky secret set <env> <NAME> --plain`. Sky hides every other stored value wherever it appears in a run's output, so a short common word stored that way blanks it from every sentence; a plain one reaches the run the same way and stays readable. Never `--plain` a key, token or password; Sky refuses it on the credentials it reads itself and on any secret a base profile's MCP server reads.
+   - [ ] Settings the build reads that aren't credentials (a slug, an app name, a stage, a URL with no credential in it): `sky secret set <env> <NAME> --plain`. Sky hides every other stored value in a run's output, so a short common word stored that way blanks out of every sentence; a plain one reaches the run the same way and stays readable. A key, token or password stays an ordinary secret: Sky refuses `--plain` on the credentials it reads itself and on any secret a base profile's MCP server reads.
 
    A value never goes into the repo, `env.yaml`, a commit or a brief.
 6. The Kru checks below need the repo's `.claude/settings.json` to enable the kru plugin (`enabledPlugins`, with its marketplace in `extraKnownMarketplaces`). Sky installs those plugins only while it provisions the sprite, so a repo that enables kru later needs the sprite rebuilt (archive every agent, then change `setup`).
