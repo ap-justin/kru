@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Testing craft every seat that writes a test loads — this repo's conventions first, what makes a test worth keeping, the run→fix loop. Use when adding coverage for behavior you're building, running the suite over it, or deciding what a test should assert. The red → green loop itself is `tdd`.
+description: Testing craft every seat that writes a test loads — this repo's conventions first, what makes a test worth keeping, the run→fix loop. Use when adding coverage for behavior you're building, running the suite over it, deciding what a test should assert, or pruning a suite's tests that guard nothing. The red → green loop itself is `tdd`.
 user-invocable: false
 ---
 
@@ -73,8 +73,12 @@ Behavior-over-implementation, public-interface-only assertions, boundary-only mo
 
 Done when the scoped suite is green, or you've named what's blocking and why.
 
+## Pruning a suite
+
+A test that guards nothing costs every run and hides the ones that do. Deleting one is a claim that nothing is lost, so it needs a break-it behind it, on the unpruned tree and again on the pruned one. **`reference/pruning.md`** is the method: scope, baseline, classify, break-it, prune, verify, and a report that fits a PR body. Read it before deleting a test you did not write.
+
 ## Not this skill's job
 
 - **The red → green loop** — one failing test → the minimal code that passes it → the next; where the seams under test are agreed; and the anti-patterns (never batch the tests, never let the expected value restate the implementation): `tdd`. Refactoring is not in that loop — it belongs to review.
-- **Coverage sweeps, fan-out across many files, repairing a suite that was already red, and writing the discovered conventions down** for next time: the `test-writer` seat, which runs this skill in its own context.
+- **Coverage sweeps, fan-out across many files, repairing a suite that was already red, and writing the discovered conventions down** for next time: the `test-writer` seat, which runs this skill in its own context. That includes a whole-package prune, run with `reference/pruning.md`.
 - **Standing up a runner** where none exists — config, scripts, CI wiring: `toolchain-engineer`. If discovery finds no harness at all, say so and stop; don't scaffold one mid-feature.

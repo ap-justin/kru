@@ -22,6 +22,7 @@ copies deviate from upstream — is in `SOURCES.md` → *Vendored resources*.
 | `honojs/skills` | MIT (`skills/hono/LICENSE`) | `skills/hono/` |
 | `tursodatabase/agent-skills` | MIT (`LICENSE` per directory) | `skills/turso-db/`, `skills/turso-cloud/` |
 | `Leonxlnx/taste-skill`, `Leonxlnx/taste-skill-classics` | MIT | `references/ai-tells-design.md` (adapted, not verbatim) |
+| `henkisdabro/wookstar-claude-plugins` | MIT (Copyright (c) 2026 henkisdabro) | `skills/testing/reference/pruning.md` (team-adapted, not verbatim) |
 | `dgreenheck/webgpu-claude-skill` | MIT per the upstream README; no license file upstream | `skills/webgpu-threejs-tsl/` |
 
 Everything else in this repository is original work under the MIT license above:
