@@ -75,7 +75,7 @@ Done when the scoped suite is green, or you've named what's blocking and why.
 
 ## Pruning a suite
 
-A test that guards nothing costs every run and hides the ones that do. Deleting one is a claim that nothing is lost, so it needs a break-it behind it, on the unpruned tree and again on the pruned one. **`reference/pruning.md`** is the method: scope, baseline, classify, break-it, prune, verify, and a report that fits a PR body. Read it before deleting a test you did not write.
+A test that guards nothing costs every run. **`reference/pruning.md`** is the method (break-it evidence behind every deletion); read it before deleting a test you did not write.
 
 ## Not this skill's job
 
