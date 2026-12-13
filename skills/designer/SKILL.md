@@ -39,7 +39,7 @@ A decision the canvas can't record stays in the design:
 
 A failure the person didn't cause and can't fix, and one they have a reason to retry, such as going offline, get no mockup: `${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/forms-and-mutations.md` → *The control that caused the mutation reports its outcome* says what the build spec carries instead. Whether a state is rare is decided by path, evidence and existing cover (`${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md` → *Edge-case guards*).
 
-A canvas and its build spec hold the current decisions only: no superseded frames and no "changed from" wording; the history stays in the comments and the git log.
+A canvas and its build spec hold the current decisions only: no superseded frames and no "changed from" wording; the history stays in the comments and the git log. A `Directions` page an earlier run left is removed at the start of the next run on the canvas.
 
 A change asked for on one screen, in a brief or a comment, applies to every screen showing the same thing, at both widths and in each audience's view of it, without being asked again (`${CLAUDE_PLUGIN_ROOT}/references/designer-handoff.md` → *Revising from comments*).
 
