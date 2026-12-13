@@ -38,8 +38,8 @@
 ## A section heading reads as a heading
 
 **Default it corrects:** a section heading drawn as a small grey label at the size and ink of the metadata, so the sections run together and the screen has one size for everything.
-**Rule:** the screen uses four or five type sizes with a clear step between each (as a start: page title, section heading, item main text, secondary, meta; `typography` → `reference/spacing-and-sizing.md` holds a starting scale). A section heading that stays on screen sits a size step above its items' main text, or at that size with a weight and ink step, and it may still sit below the figure the section exists to show.
-**Check:** list the sizes the artboard uses by role; more than five, two roles a pixel or two apart, or a section heading at the meta size and ink is the defect.
+**Rule:** the screen uses the sizes of the repo's own scale, with a clear step between each; a repo with no scale gets four or five (as a start: page title, section heading, item main text, secondary, meta; `typography` → `reference/spacing-and-sizing.md` holds a starting scale). A section heading that stays on screen sits a size step above its items' main text, or at that size with a weight and ink step, and it may still sit below the figure the section exists to show.
+**Check:** list the sizes the artboard uses by role; a size off the repo's scale (or, with no scale, more than five), two roles a pixel or two apart, or a section heading at the meta size and ink is the defect.
 
 ## Every group has one main item
 

@@ -19,7 +19,7 @@
 
 **Default it corrects:** dividers removed for being too many, with nothing in their place, so the groups lose their edges and the screen reads as lines of text scattered on one ground.
 **Rule:** a reader can draw a box around every group by eye. When a line goes, the group's edge comes from a surface or tint one step off the page, or from a gap around it at least twice the gaps inside it. A heading alone does not bound a group.
-**Check:** on the grayscale screenshot, trace each node of the pass's tree; every group's edge is visible, and each traced box matches one node.
+**Check:** on the grayscale screenshot, trace each group on the frame; every group's edge is visible, and each traced box matches one group.
 
 ## A row's parts sit within a reading width
 
