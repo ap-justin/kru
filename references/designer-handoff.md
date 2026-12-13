@@ -26,7 +26,7 @@ Sweep every frame for these before the final message:
 - **Slop** — a label that repeats what the control or picture already says, duplicated information, decoration that carries nothing, a span drawn as a control, a stray or empty element, invented placeholder wording.
 - **The generic AI look** — the visual, type, layout and content defaults a model draws to "look designed", and a canvas that could be any product's: `${CLAUDE_PLUGIN_ROOT}/references/ai-tells-design.md`.
 - **The parts people notice** — stats, footers, graphics — get the best reference you can find and the real thing built: grouped, complete, illustrated. For a new screen, look before the first frame at how two or three strong products show the same job (on doop, `search_inspiration`) and note what each puts first; they inform the layout comparison below, and nothing is copied.
-- **Real data** — the main frames are drawn on the product's real records, and a list's rows together show every shape in the why list's data range, each designed to read as what it is (`${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md` → *What and why, before anything*). Rows that all carry every field at a middle value are a finding.
+- **Real data** — the main frames are drawn on the product's real records, and a list's rows together show every shape in the why list's data range, each designed to read as what it is (`${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md` → *What and why, before anything*).
 - **First read** — run `${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 1's first-read test on each main frame before you call it drawn, not only in the final pass.
 - **Composition on every artboard** — run `composition` on every artboard before publish, on any canvas; load its values files only when choosing a palette, type or depth (bootstrap or system change).
 - **Only what the product renders** — a frame shows an element only in the state where the product renders it; each element's condition and the per-state tests go in the build spec (`${CLAUDE_PLUGIN_ROOT}/references/design-spec.md`).
@@ -41,7 +41,7 @@ A single layout, refined, is never compared with anything, so its first weakness
 
 - Before any detail, draw 2 or 3 genuinely different layouts of the screen's main state at 1440, on the real data. Different means a different structure (table against cards against a split view), not a different spacing.
 - Compare them by first read (`${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 1) and by how each holds the data range. Pick one with a reason from the why list, and finish only that one.
-- The others stay on a `Directions` page, one line each on why not, until the PM's approval; the next run on the canvas removes the page. A pick that turns on a product call goes to the open questions with a recommendation.
+- The others stay on a `Directions` page, one line each on why not, until the PM's approval. A pick that turns on a product call goes to the open questions with a recommendation.
 
 ## Canvas and the bundled Claude Code `design` skill (designer loads)
 
