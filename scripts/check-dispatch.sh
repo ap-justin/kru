@@ -1,0 +1,79 @@
+#!/bin/bash
+# the handoff gate (hooks/check-handoff.sh) as a check a runner calls on its own,
+# before it holds a dispatch for a person to approve. the gate is a pretooluse hook,
+# the earliest hook on the dispatch tool, and a runner that holds the call releases it
+# before any hook runs — so a refusal lands after the one moment a person read that
+# brief, and the approval and the turn that followed it buy nothing. this runs the same
+# scans on the same payload, so the refusal can reach the agent instead.
+#
+# the gate itself is the one that refuses a real dispatch; this never replaces it. a
+# clean brief here still meets the hook, which is what supplies the learnings channel
+# and the report path (the gate's tail) — those are additions this check cannot make.
+#
+# usage: printf '%s' "$payload" | bash scripts/check-dispatch.sh [plugin root]
+#   stdin   the pretooluse payload for the dispatch tool: an object whose tool_input
+#           holds subagent_type and prompt. cwd and session_id are read when present.
+#   stdout  nothing, on every path.
+#   stderr  the gate's refusal line on 2; what stopped the check on 3; nothing on 0.
+#   exit 0  the gate would not refuse this brief.
+#   exit 2  refused. stderr holds the gate's own reason, the text its seat reads.
+#   exit 3  the check could not run. not a pass: a caller that fails open on a clean
+#           brief must still never read a 3 as one. the plugin root defaults to this
+#           script's own parent, so no caller has to know the gate's path or arguments.
+#
+# the scans are the gate's, so a refusal here is a refusal there, with one exception
+# held on purpose: the gate logs a refusal to the refusal log and the session ledger
+# (skills/roster/learn.md sweeps the first for misfires, dispatch-auditor grades the
+# second), and a check that logged would count one brief twice and age the ledger's
+# cap. so this points KRU_HOME at a scratch directory and drops it on the way out —
+# which is also why a caller needs no hygiene rule of its own.
+root=${1:-}
+[ -n "$root" ] || root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd)
+hook="$root/hooks/check-handoff.sh"
+
+# every precondition the gate itself fails open on (exit 0, dispatch allowed) is a 3
+# here instead: fail-open is right for a gate in the call's path and wrong for a check
+# whose 0 a runner reads as a verdict.
+stop() { printf 'check-dispatch: %s\n' "$1" >&2; exit 3; }
+
+command -v jq >/dev/null 2>&1 || stop "jq is not on PATH, so the gate cannot read a brief"
+[ -n "$root" ] && [ -d "$root/agents" ] || stop "no agents directory under '${root:-.}': not a kru plugin root"
+[ -r "$hook" ] || stop "no readable gate at $hook"
+[ -r "$root/scripts/kru-store.sh" ] || stop "no readable store helper at $root/scripts/kru-store.sh"
+# the gate reads this as "allow everything", so the brief went unchecked.
+[ -z "${KRU_NO_GATE:-}" ] || stop "KRU_NO_GATE is set, so the gate refuses nothing here"
+
+input=$(cat) || stop "could not read the payload on stdin"
+[ -n "$input" ] || stop "no payload on stdin"
+printf '%s' "$input" | jq -e . >/dev/null 2>&1 || stop "the payload on stdin is not valid JSON"
+# a payload whose shape drifted would otherwise read as a clean brief, the one verdict
+# this check must never give by accident — so both fields the scans read are required
+# here, where the gate treats either as nothing to check.
+read_field() { printf '%s' "$input" | jq -r "if (.tool_input | type) == \"object\" then (.tool_input.$1 // \"\") else \"\" end" 2>/dev/null; }
+seat=$(read_field subagent_type)
+[ -n "$seat" ] || stop "the payload names no .tool_input.subagent_type"
+[ -n "$(read_field prompt)" ] || stop "the payload carries no .tool_input.prompt"
+
+scratch=$(mktemp -d 2>/dev/null) || stop "could not make a scratch directory for the gate's log"
+trap 'rm -rf "$scratch"' EXIT INT TERM
+# a brief this size greps in well under a second; the cap is for a pathological one,
+# since a check that hangs holds the dispatch it was meant to speed up.
+limit=()
+command -v timeout >/dev/null 2>&1 && limit=(timeout 20)
+
+# the gate's stdout is its updatedInput for the real dispatch, which a pre-check has
+# nothing to apply it to: dropped here, and the hook writes it again on the real call.
+reason=$(
+  export KRU_HOME="$scratch"
+  # the three that would send the gate's log somewhere the scratch root does not cover
+  unset KRU_STORE_REPO KRU_STORE_URL KRU_PROJECT_STORE
+  printf '%s' "$input" | "${limit[@]}" bash "$hook" "$root" 2>&1 >/dev/null
+)
+status=$?
+
+case $status in
+  0) exit 0 ;;
+  2) printf '%s\n' "${reason:-kru handoff gate refused the dispatch to $seat}" >&2; exit 2 ;;
+  124) stop "the gate did not finish within 20 seconds" ;;
+  *) stop "the gate exited $status: ${reason:-no output}" ;;
+esac
