@@ -11,6 +11,8 @@
 # and the report path (the gate's tail) — those are additions this check cannot make.
 #
 # usage: printf '%s' "$payload" | bash scripts/check-dispatch.sh [plugin root]
+#   the plugin root defaults to the directory above this script's own, so no caller
+#   has to know the gate's path or arguments.
 #   stdin   the pretooluse payload for the dispatch tool: an object whose tool_input
 #           holds subagent_type and prompt, and a cwd naming an existing directory.
 #           session_id is read when present.
@@ -18,16 +20,15 @@
 #   stderr  the gate's refusal line on 2; what stopped the check on 3; nothing on 0.
 #   exit 0  the gate would not refuse this brief.
 #   exit 2  refused. stderr holds the gate's own reason, the text its seat reads.
-#   exit 3  the check could not run. not a pass: a caller that fails open on a clean
-#           brief must still never read a 3 as one. the plugin root defaults to this
-#           script's own parent, so no caller has to know the gate's path or arguments.
+#   exit 3  the check could not run. not a pass: a caller may still let the dispatch
+#           through, but never as a brief the gate cleared.
 #
 # the scans are the gate's, so a refusal here is a refusal there, with one exception
 # held on purpose: the gate logs a refusal to the refusal log and the session ledger
 # (skills/roster/learn.md sweeps the first for misfires, dispatch-auditor grades the
-# second), and a check that logged would count one brief twice and age the ledger's
-# cap. so this points KRU_HOME at a scratch directory and drops it on the way out —
-# which is also why a caller needs no hygiene rule of its own.
+# second), and a check that logged would count one brief twice and push older lines
+# out of the refusal log's cap. so this points KRU_HOME at a scratch directory and
+# drops it on the way out — which is also why a caller needs no hygiene rule of its own.
 root=${1:-}
 [ -n "$root" ] || root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd)
 hook="$root/hooks/check-handoff.sh"
@@ -62,8 +63,8 @@ cwd=$(printf '%s' "$input" | jq -r 'if (.cwd | type) == "string" then .cwd else 
 
 scratch=$(mktemp -d 2>/dev/null) || stop "could not make a scratch directory for the gate's log"
 trap 'rm -rf "$scratch"' EXIT INT TERM
-# a brief this size greps in well under a second; the cap is for a pathological one,
-# since a check that hangs holds the dispatch it was meant to speed up.
+# an ordinary brief scans in well under a second; the cap is for a pathological one,
+# since a check that hangs stalls the very dispatch it is checking.
 limit=()
 command -v timeout >/dev/null 2>&1 && limit=(timeout 20)
 

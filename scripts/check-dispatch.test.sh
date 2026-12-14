@@ -32,7 +32,7 @@ run() { # payload, optional plugin-root argument; envs holds extra VAR=value pai
   envs=()
 }
 
-ok() { # condition result already evaluated by the caller, name, wanted (optional)
+ok() { # "true" when the case held, name, wanted (optional)
   if [ "$1" = true ]; then pass=$((pass + 1)); else
     fail=$((fail + 1))
     printf 'FAIL: %s (exit %s)\n  wanted: %s\n  out: %s\n  err: %s\n' "$2" "$code" "${3:-see the case}" "$out" "$err"; fi
@@ -43,8 +43,8 @@ brief() { # seat, prompt
     '{session_id:"test", cwd:$c, tool_input:{subagent_type:$s, prompt:$p, description:"t"}}'
 }
 
-# a brief the scans have nothing to say about: anchors by name, no hedge, and both the
-# items the gate supplies rather than refuses over already in it
+# a brief the scans have nothing to say about: anchors by name, no hedge, and the
+# learnings channel and report path, which the gate would otherwise add, already in it
 clean="Make SiteHeader stick: it positions its nav absolutely, so the nav leaves the flow on scroll. Use the layout token's top offset. Journal preferences to inbox.md. Report: write your return to reports/header.md"
 
 case_is() { # name, want code, payload, needle in stderr (optional), plugin root (optional)
@@ -122,13 +122,13 @@ case_is "a scratch root whose gate allows the brief passes" 0 "$(brief $ui "$cle
   "$(mkroot allows 'cat >/dev/null; exit 0')"
 case_is "a gate that times out stops the check" 3 "$(brief $ui "$clean")" "within 20 seconds" \
   "$(mkroot timeout 'cat >/dev/null; exit 124')"
-case_is "a gate that exits any other status stops the check, with its words" 3 "$(brief $ui "$clean")" \
+case_is "a gate that exits any other status stops the check, quoting its stderr" 3 "$(brief $ui "$clean")" \
   "the gate exited 7: boom" "$(mkroot crash 'cat >/dev/null; echo boom >&2; exit 7')"
 case_is "a gate that exits 1 with no output stops the check" 3 "$(brief $ui "$clean")" \
   "the gate exited 1: no output" "$(mkroot silent 'cat >/dev/null; exit 1')"
 # bash exits 2 on a syntax error, the same status as a refusal: only the gate's own
 # line makes a 2, so a gate that stopped parsing never reads as a verdict on the brief
-case_is "a gate that exits 2 in words of its own stops the check" 3 "$(brief $ui "$clean")" \
+case_is "a gate that exits 2 without its refusal line stops the check" 3 "$(brief $ui "$clean")" \
   "exited 2 without a refusal line" \
   "$(mkroot broken 'cat >/dev/null; echo "check-handoff.sh: line 9: syntax error" >&2; exit 2')"
 case_is "a gate that exits 2 with its refusal line refuses" 2 "$(brief $ui "$clean")" \
@@ -152,9 +152,10 @@ envs=(PATH="$sandbox/bin")
 case_is "a PATH with no jq stops the check" 3 "$nojq_payload" "jq is not on PATH"
 
 # a refusal logs to the refusal log and the session ledger on a real dispatch; a check
-# that logged would count one brief twice and age the ledger's cap. the direct gate run
-# is the positive control: it does write both under the same payload, so the absence
-# checks below prove the check's scratch store, not a gate that logs nothing
+# that logged would count one brief twice and push older lines out of the refusal log's
+# cap. the direct gate run is the positive control: it does write both under the same
+# payload, so the absence checks below prove the check's scratch store, not a gate that
+# logs nothing
 refusal=$(brief $ui "Fix the sticky header in src/components/Header.tsx:42. inbox.md")
 hook_err=$(printf '%s' "$refusal" |
   env "${strip[@]}" HOME="$sandbox/home" KRU_HOME="$sandbox/hook" \
