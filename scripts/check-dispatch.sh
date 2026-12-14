@@ -1,8 +1,8 @@
 #!/bin/bash
 # the handoff gate (hooks/check-handoff.sh) as a check a runner calls on its own,
 # before it holds a dispatch for a person to approve. the gate is a pretooluse hook,
-# the earliest hook on the dispatch tool, and a runner that holds the call releases it
-# before any hook runs — so a refusal lands after the one moment a person read that
+# the earliest hook on the dispatch tool — but a runner can hold the call for a person
+# ahead of that, and then the refusal lands after the one moment a person read that
 # brief, and the approval and the turn that followed it buy nothing. this runs the same
 # scans on the same payload, so the refusal can reach the agent instead.
 #
@@ -65,9 +65,11 @@ cwd=$(printf '%s' "$input" | jq -r 'if (.cwd | type) == "string" then .cwd else 
 scratch=$(mktemp -d 2>/dev/null) || stop "could not make a scratch directory for the gate's log"
 trap 'rm -rf "$scratch"' EXIT INT TERM
 # an ordinary brief scans in well under a second; the cap is for a pathological one,
-# since a check that hangs stalls the very dispatch it is checking.
+# since a check that hangs stalls the very dispatch it is checking. it matches the
+# timeout hooks.json gives the real hook, so a brief that outlasts one outlasts both.
+cap=10
 limit=()
-command -v timeout >/dev/null 2>&1 && limit=(timeout 20)
+command -v timeout >/dev/null 2>&1 && limit=(timeout "$cap")
 
 # the gate's stdout is its updatedInput for the real dispatch, which a pre-check has
 # nothing to apply it to: dropped here, and the hook writes it again on the real call.
@@ -81,15 +83,19 @@ reason=$(
 status=$?
 
 # bash exits 2 on a syntax error too, so a gate that no longer parses would otherwise
-# read as a refusal in words of its own. a 2 counts only with the gate's own line.
+# read as a refusal in words of its own. a 2 counts only with the gate's own line, and
+# only where that line starts one: bash quotes the offending line in a syntax error,
+# so an unanchored match would read a broken gate's quote of the refusal as a refusal.
+refusal="kru handoff gate refused the dispatch"
 case $status in
   0) exit 0 ;;
   2)
     case $reason in
-      *"kru handoff gate refused the dispatch"*) printf '%s\n' "$reason" >&2; exit 2 ;;
+      "$refusal"* | *"
+$refusal"*) printf '%s\n' "$reason" >&2; exit 2 ;;
       *) stop "the gate exited 2 without a refusal line: ${reason:-no output}" ;;
     esac
     ;;
-  124) stop "the gate did not finish within 20 seconds" ;;
+  124) stop "the gate did not finish within $cap seconds" ;;
   *) stop "the gate exited $status: ${reason:-no output}" ;;
 esac

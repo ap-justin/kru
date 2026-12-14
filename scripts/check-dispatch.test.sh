@@ -120,7 +120,7 @@ case_is "a root with no readable store helper stops the check" 3 "$(brief $ui "$
 # gate that passes shows the root is sound
 case_is "a scratch root whose gate allows the brief passes" 0 "$(brief $ui "$clean")" "" \
   "$(mkroot allows 'cat >/dev/null; exit 0')"
-case_is "a gate that times out stops the check" 3 "$(brief $ui "$clean")" "within 20 seconds" \
+case_is "a gate that times out stops the check" 3 "$(brief $ui "$clean")" "within 10 seconds" \
   "$(mkroot timeout 'cat >/dev/null; exit 124')"
 case_is "a gate that exits any other status stops the check, quoting its stderr" 3 "$(brief $ui "$clean")" \
   "the gate exited 7: boom" "$(mkroot crash 'cat >/dev/null; echo boom >&2; exit 7')"
@@ -131,6 +131,14 @@ case_is "a gate that exits 1 with no output stops the check" 3 "$(brief $ui "$cl
 case_is "a gate that exits 2 without its refusal line stops the check" 3 "$(brief $ui "$clean")" \
   "exited 2 without a refusal line" \
   "$(mkroot broken 'cat >/dev/null; echo "check-handoff.sh: line 9: syntax error" >&2; exit 2')"
+# bash quotes the offending line, so a syntax error on the gate's own refusal line
+# carries that text: it is a refusal only where it starts a line, not where bash quotes it
+case_is "a gate whose syntax error quotes the refusal line stops the check" 3 "$(brief $ui "$clean")" \
+  "exited 2 without a refusal line" \
+  "$(mkroot quoted 'cat >/dev/null; echo "check-handoff.sh: line 9: syntax error near \`kru handoff gate refused the dispatch to x\`" >&2; exit 2')"
+case_is "a gate that warns before its refusal line still refuses" 2 "$(brief $ui "$clean")" \
+  "kru handoff gate refused the dispatch to $ui" \
+  "$(mkroot warns 'cat >/dev/null; echo "warning: no learnings channel" >&2; echo "kru handoff gate refused the dispatch to '"$ui"' — stub." >&2; exit 2')"
 case_is "a gate that exits 2 with its refusal line refuses" 2 "$(brief $ui "$clean")" \
   "kru handoff gate refused the dispatch to $ui" \
   "$(mkroot refuses 'cat >/dev/null; echo "kru handoff gate refused the dispatch to '"$ui"' — stub." >&2; exit 2')"
