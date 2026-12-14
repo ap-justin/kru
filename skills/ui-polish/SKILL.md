@@ -45,6 +45,14 @@ Forced-colors mode removes every `box-shadow`. Keep `border: 1px solid transpare
 
 Give content images a `1px` outline inset by `1px`. Use `oklch(0 0 0 / 0.1)` in light mode and `oklch(1 0 0 / 0.1)` in dark. Never use a palette near-black, a tinted neutral or the accent color, because the tint shows as a colored fringe on the image edge. Skip transparent artwork such as logos and illustrations. User uploads sitting in a fixed frame are `composition` → `reference/media.md`'s; this is the edge that frame takes. The recipe is in [reference/surfaces.md](reference/surfaces.md#image-outlines).
 
+## A mark that carries its own ground fills its box
+
+Decide this per mark, never once for a row. A mark that arrives with its own ground — a filled disc, a ring, a tile, any artwork already carrying its own silhouette and the space inside it — is complete, so a container drawn around it is a second shape with a moat between: give it the container's full size, no border and no inset. A mark that arrives as a bare glyph — a stroke icon, a single-colour path, nothing behind it — has no presence at that size, so it keeps the container and the inset (`composition` → `reference/media.md`, a small icon in a large slot). One row can hold both treatments. That a row must read as one row is no reason to box a mark that needs no box, and neither is the asset's format nor whose brand it is.
+
+Fill the box by scaling the mark's own ground to it, never by clipping the mark to the container's shape, because a brand's square tile cropped into a circle breaks most brand guidelines. A platform icon mask the artwork was drawn for is `brand-marks`', not this. Where the asset ships clearspace of its own, its ground is what meets the box edge, not the file's bounding box. A photograph is not a mark: a user upload in a fixed frame stays `composition` → `reference/media.md`'s, cover-cropped and ringed.
+
+A container usually carries the hover, press and focus states. A mark left standing without one takes those cues itself, in the same family as the neighbours that kept their containers, or the row stops reacting as one row.
+
 ## Hover effects only on hover-capable pointers
 
 Put hover-only styling behind `@media (hover: hover)`. On touch, `:hover` latches after a tap and reads as a stuck selected state. Tailwind 4's `hover:` variant already compiles under that query, and Tailwind 3's does not. Where a control draws its own pressed state, set `-webkit-tap-highlight-color: transparent` so the default gray flash does not double it.
@@ -67,6 +75,9 @@ Icons use `currentColor` and take hover, selected and disabled states from the d
 | `fill="#..."` or `stroke="#..."` inside an icon SVG | `currentColor` |
 | Plain-CSS `:hover` or Tailwind 3 `hover:` outside `@media (hover: hover)` | Wrap it in the query |
 | Icon-only button given `padding-inline` or a fill to look balanced | Bare glyph, no optical padding |
+| A mark with its own disc, ring or tile inside a bordered, inset container | Drop the border and the inset, and scale its ground to the box |
+| Every mark in a row drawn at one inset, grounds and bare glyphs alike | Decide per mark; keep the container only where the glyph is bare |
+| A self-contained mark clipped to the container's shape to make it fill | Scale its own silhouette to the box instead |
 
 ## Reporting
 
