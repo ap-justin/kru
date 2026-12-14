@@ -12,7 +12,8 @@
 #
 # usage: printf '%s' "$payload" | bash scripts/check-dispatch.sh [plugin root]
 #   stdin   the pretooluse payload for the dispatch tool: an object whose tool_input
-#           holds subagent_type and prompt. cwd and session_id are read when present.
+#           holds subagent_type and prompt, and a cwd naming an existing directory.
+#           session_id is read when present.
 #   stdout  nothing, on every path.
 #   stderr  the gate's refusal line on 2; what stopped the check on 3; nothing on 0.
 #   exit 0  the gate would not refuse this brief.
@@ -40,19 +41,24 @@ command -v jq >/dev/null 2>&1 || stop "jq is not on PATH, so the gate cannot rea
 [ -n "$root" ] && [ -d "$root/agents" ] || stop "no agents directory under '${root:-.}': not a kru plugin root"
 [ -r "$hook" ] || stop "no readable gate at $hook"
 [ -r "$root/scripts/kru-store.sh" ] || stop "no readable store helper at $root/scripts/kru-store.sh"
-# the gate reads this as "allow everything", so the brief went unchecked.
-[ -z "${KRU_NO_GATE:-}" ] || stop "KRU_NO_GATE is set, so the gate refuses nothing here"
+# the gate reads KRU_NO_GATE as "allow everything", so the brief would go unchecked.
+# the store helper fills it from the /plugin option, so it is read after sourcing that.
+( . "$root/scripts/kru-store.sh" >/dev/null 2>&1; [ -z "${KRU_NO_GATE:-}" ] ) ||
+  stop "the gate is switched off (KRU_NO_GATE, or CLAUDE_PLUGIN_OPTION_KRU_NO_GATE from /plugin), so it refuses nothing here"
 
 input=$(cat) || stop "could not read the payload on stdin"
 [ -n "$input" ] || stop "no payload on stdin"
 printf '%s' "$input" | jq -e . >/dev/null 2>&1 || stop "the payload on stdin is not valid JSON"
 # a payload whose shape drifted would otherwise read as a clean brief, the one verdict
-# this check must never give by accident — so both fields the scans read are required
-# here, where the gate treats either as nothing to check.
+# this check must never give by accident — so every field the scans read is required
+# here, where the gate treats a missing one as nothing to check.
 read_field() { printf '%s' "$input" | jq -r "if (.tool_input | type) == \"object\" then (.tool_input.$1 // \"\") else \"\" end" 2>/dev/null; }
 seat=$(read_field subagent_type)
 [ -n "$seat" ] || stop "the payload names no .tool_input.subagent_type"
 [ -n "$(read_field prompt)" ] || stop "the payload carries no .tool_input.prompt"
+# without a cwd it can enter, the gate skips every scan of the repo's own files
+cwd=$(printf '%s' "$input" | jq -r 'if (.cwd | type) == "string" then .cwd else "" end' 2>/dev/null)
+[ -n "$cwd" ] && [ -d "$cwd" ] || stop "the payload names no .cwd that is an existing directory, so the gate would skip its scans of the repo"
 
 scratch=$(mktemp -d 2>/dev/null) || stop "could not make a scratch directory for the gate's log"
 trap 'rm -rf "$scratch"' EXIT INT TERM

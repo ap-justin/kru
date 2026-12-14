@@ -91,9 +91,9 @@ lead gate, the handoff check and the audit, by the matching option in `/plugin` 
 The handoff check is a pre-tool hook, so it fires after a runner that holds a dispatch for someone
 to approve has released the call — and the refusal lands on a brief a person just approved. Such a
 runner gets the same verdict before the hold from `scripts/check-dispatch.sh`, which takes the hook's
-own payload on stdin: exit 0 when the gate would let the brief through, 2 with the gate's refusal
-on stderr, and 3 when the check itself could not run, which is not a pass. It writes nothing to the
-store, so a brief it reads is never counted twice.
+own payload on stdin, `cwd` included: exit 0 when the gate would let the brief through, 2 with the
+gate's refusal on stderr, and 3 when the check itself could not run, which is not a pass. It writes
+nothing to the store, so a brief it reads is never counted twice.
 
 On your own machine it writes outside your repo. Two things land inside it: `skills/setup/SKILL.md`, which edits
 that repo's `.claude/CLAUDE.md`, and, in a cloud session only, the plan store, which has nowhere

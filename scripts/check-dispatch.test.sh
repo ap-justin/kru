@@ -10,7 +10,12 @@ script="$here/check-dispatch.sh"
 # a home of its own, so a stray write to the real store shows up as a failure here
 sandbox=$(mktemp -d)
 trap 'rm -rf "$sandbox"' EXIT
-mkdir -p "$sandbox/home" "$sandbox/plain"
+mkdir -p "$sandbox/home" "$sandbox/plain" "$sandbox/repo"
+
+# the /plugin options reach the gate through the store helper, so a developer's own
+# would switch it in every case below; a case that wants one passes it in envs
+strip=(-u KRU_HOME -u KRU_PROJECT -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_STORE_REPO -u KRU_NO_GATE -u CLAUDE_PLUGIN_ROOT)
+for var in $(compgen -e | grep '^CLAUDE_PLUGIN_OPTION_'); do strip+=(-u "$var"); done
 
 pass=0 fail=0
 out=""; err=""; code=0
@@ -20,8 +25,7 @@ run() { # payload, optional plugin-root argument; envs holds extra VAR=value pai
   local -a cmd=(bash "$script")
   [ -n "$arg" ] && cmd+=("$arg")
   out=$(printf '%s' "$payload" |
-    env -u KRU_HOME -u KRU_PROJECT -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_STORE_REPO \
-      -u KRU_NO_GATE -u CLAUDE_PLUGIN_ROOT HOME="$sandbox/home" ${envs[@]+"${envs[@]}"} \
+    env "${strip[@]}" HOME="$sandbox/home" ${envs[@]+"${envs[@]}"} \
       "${cmd[@]}" 2> "$sandbox/err")
   code=$?
   err=$(cat "$sandbox/err")
@@ -34,8 +38,8 @@ ok() { # name, condition result already evaluated by the caller
 }
 
 brief() { # seat, prompt
-  jq -nc --arg s "$1" --arg p "$2" \
-    '{session_id:"test", cwd:"/x", tool_input:{subagent_type:$s, prompt:$p, description:"t"}}'
+  jq -nc --arg s "$1" --arg p "$2" --arg c "$sandbox/repo" \
+    '{session_id:"test", cwd:$c, tool_input:{subagent_type:$s, prompt:$p, description:"t"}}'
 }
 
 # a brief the scans have nothing to say about: anchors by name, no hedge, and both the
@@ -78,6 +82,11 @@ case_is "a payload with no seat stops the check" 3 \
   '{"tool_input":{"prompt":"Make SiteHeader stick. inbox.md"}}' "subagent_type"
 case_is "a payload with no brief stops the check" 3 \
   '{"tool_input":{"subagent_type":"react-ui-builder"}}' "no .tool_input.prompt"
+# without a cwd it can enter, the gate skips its scans of the repo's own files
+case_is "a payload with no cwd stops the check" 3 \
+  "$(brief $ui "$clean" | jq -c 'del(.cwd)')" "no .cwd"
+case_is "a payload whose cwd does not exist stops the check" 3 \
+  "$(brief $ui "$clean" | jq -c --arg c "$sandbox/missing" '.cwd = $c')" "no .cwd"
 case_is "a tool_input that is not an object stops the check" 3 \
   '{"tool_input":"react-ui-builder"}' "subagent_type"
 case_is "a root that holds no plugin stops the check" 3 "$(brief $ui "$clean")" \
@@ -87,6 +96,10 @@ case_is "a root that holds no plugin stops the check" 3 "$(brief $ui "$clean")" 
 # there would tell a caller the gate had passed a brief it never read
 envs=(KRU_NO_GATE=1)
 case_is "a disabled gate stops the check instead of passing" 3 "$(brief $ui "$clean")" "KRU_NO_GATE"
+# the /plugin switch reaches the gate as KRU_NO_GATE through scripts/kru-store.sh
+envs=(CLAUDE_PLUGIN_OPTION_KRU_NO_GATE=true)
+case_is "a gate switched off in /plugin stops the check instead of passing" 3 "$(brief $ui "$clean")" \
+  "CLAUDE_PLUGIN_OPTION_KRU_NO_GATE"
 
 # a refusal logs to the refusal log and the session ledger on a real dispatch; a check
 # that logged would count one brief twice and age the ledger's cap
@@ -107,8 +120,7 @@ ok "$good" "a caller's own KRU_HOME is not written to either"
 
 # the reason a seat reads is the gate's text, not this script's paraphrase
 hook_err=$(printf '%s' "$refusal" |
-  env -u KRU_PROJECT -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_STORE_REPO -u KRU_NO_GATE \
-    -u CLAUDE_PLUGIN_ROOT HOME="$sandbox/home" KRU_HOME="$sandbox/hook" \
+  env "${strip[@]}" HOME="$sandbox/home" KRU_HOME="$sandbox/hook" \
     bash "$root/hooks/check-handoff.sh" "$root" 2>&1 > /dev/null)
 run "$refusal"
 good=true
