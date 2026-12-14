@@ -47,11 +47,13 @@ Give content images a `1px` outline inset by `1px`. Use `oklch(0 0 0 / 0.1)` in 
 
 ## A mark that carries its own ground fills its box
 
-Decide this per mark, never once for a row. A mark that arrives with its own ground — a filled disc, a ring, a tile, any artwork already carrying its own silhouette and the space inside it — is complete, so a container drawn around it is a second shape with a moat between: give it the container's full size, no border and no inset. A mark that arrives as a bare glyph — a stroke icon, a single-colour path, nothing behind it — has no presence at that size, so it keeps the container and the inset (`composition` → `reference/media.md`, a small icon in a large slot). One row can hold both treatments. That a row must read as one row is no reason to box a mark that needs no box, and neither is the asset's format nor whose brand it is.
+This applies where the design draws a container for each mark in a slot: a row of round presses, a grid of app or provider tiles. The **box** is the slot's layout size, and the **container** is the shape drawn in it. A toolbar's icon-only button draws no container and stays the bare glyph of *Align optically* above.
 
-Fill the box by scaling the mark's own ground to it, never by clipping the mark to the container's shape, because a brand's square tile cropped into a circle breaks most brand guidelines. A platform icon mask the artwork was drawn for is `brand-marks`', not this. Where the asset ships clearspace of its own, its ground is what meets the box edge, not the file's bounding box. A photograph is not a mark: a user upload in a fixed frame stays `composition` → `reference/media.md`'s, cover-cropped and ringed.
+Decide per mark. A mark has its own **ground** when its outermost painted shape is filled (a disc, a tile, a solid band) and the glyph sits on it or is cut out of it. In an SVG, that is a first shape with a real `fill` covering most of the `viewBox`. In a raster, the corners or the centre disc are opaque. A mark with a ground is complete, and a container around it is a second shape with a moat between. Give it the box's full size with no border and no inset. A mark with no ground is a bare glyph, and a stroked circle around a glyph is still a bare glyph. It keeps the container and the inset (`composition` → `reference/media.md`, a small icon in a large slot). One row can hold both treatments. The ground decides, not the row's uniformity, the asset's format or whose brand it is. That split is one convention, not *the same detail done two ways*.
 
-A container usually carries the hover, press and focus states. A mark left standing without one takes those cues itself, in the same family as the neighbours that kept their containers, or the row stops reacting as one row.
+Fill the box by scaling the mark's ground to it, never by clipping the mark to the container's shape, because a brand's square tile cropped into a circle breaks most brand guidelines. A platform icon mask the artwork was drawn for is `brand-marks`', not this. Where the asset ships its own clearspace, its ground meets the box edge, not the file's bounding box. Trim an SVG's `viewBox` to the ground. Size a raster up by the file-to-ground ratio, centred with `overflow: visible`, and never use `object-fit: cover`. Scale a raster only from a source at least the box's device-pixel size, and otherwise ask for a vector. A photograph is not a mark: a user upload in a fixed frame stays `composition` → `reference/media.md`'s, cover-cropped and ringed.
+
+A container usually carries the hover, press and focus states. A mark standing without one gets them on the button around it, in the same family as the neighbours that kept their containers. Draw the hover and press as the neighbours' shadow or ring outside the ground, never as a fade or recolour of the artwork. Draw the focus ring as an `outline` rounded to the ground's shape. Where the ground's colour matches the surface behind it (a black disc in dark mode), the button takes the image outline from *Outline images* above, rounded to the ground, so the mark keeps an edge.
 
 ## Hover effects only on hover-capable pointers
 
@@ -75,9 +77,10 @@ Icons use `currentColor` and take hover, selected and disabled states from the d
 | `fill="#..."` or `stroke="#..."` inside an icon SVG | `currentColor` |
 | Plain-CSS `:hover` or Tailwind 3 `hover:` outside `@media (hover: hover)` | Wrap it in the query |
 | Icon-only button given `padding-inline` or a fill to look balanced | Bare glyph, no optical padding |
-| A mark with its own disc, ring or tile inside a bordered, inset container | Drop the border and the inset, and scale its ground to the box |
-| Every mark in a row drawn at one inset, grounds and bare glyphs alike | Decide per mark; keep the container only where the glyph is bare |
-| A self-contained mark clipped to the container's shape to make it fill | Scale its own silhouette to the box instead |
+| In a row of drawn containers, a mark whose SVG opens with a filled disc or tile (or a raster with opaque corners) still sits in a bordered, inset container | Drop the border and the inset, and scale its ground to the box |
+| Every mark in a row of drawn containers at one inset, grounds and bare glyphs alike | Decide per mark; keep the container only where the glyph is bare |
+| A mark with a ground given `object-fit: cover`, `overflow: hidden` or a `border-radius` clip to fill the container | Trim the `viewBox` to the ground, or size it by the file-to-ground ratio |
+| A container-less mark whose hover fades or recolours the artwork | Hover and press on the button, outside the ground |
 
 ## Reporting
 
