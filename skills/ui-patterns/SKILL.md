@@ -1,6 +1,6 @@
 ---
 name: ui-patterns
-description: "House rules for how a built surface behaves and is put together — form validation and focus, field order, mutation outcomes, per-row control labels, table filters and tabs, statuses, an icon beside a wrapping label, a chooser with one option, prose and figures to cut, actionable CLI output spans. Behavior, semantics and grouping, plus a few owner's looks a design system can overrule in writing. Load the one group matching your build target."
+description: "House rules for how a built surface behaves and is put together — form validation and focus, field order, mutation outcomes, per-row control labels, table filters and tabs, statuses, an icon beside a wrapping label, a concept's icon map, a chooser with one option, prose and figures to cut, actionable CLI output spans. Behavior, semantics and grouping, plus a few owner's looks a design system can overrule in writing. Load the one group matching your build target."
 user-invocable: false
 ---
 
