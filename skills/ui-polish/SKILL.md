@@ -45,7 +45,7 @@ Forced-colors mode removes every `box-shadow`. Keep `border: 1px solid transpare
 
 Count what already separates a surface before drawing an edge on it. A scrim dimming the page behind it, an elevation shadow lifting it, a fill that differs from what it covers: each of those is the separation, and a visible hairline added on top of one separates nothing, so it reads as a seam laid across the surface. Drop the hairline and keep what was already doing the work. Count rather than assume: a shadow over a dark ground in dark mode separates almost nothing, so the count comes up empty there and the edge is what carries it. The transparent border under a shadow ring above is not this, since it draws nothing until forced-colors mode removes the shadow.
 
-A visible border runs all the way round a container or not at all. Where the container rounds its corners, a border on one side stops where the radius begins, so its ends die inside the curve and read as a line that failed to close. A divider between two parts of one surface is not a border on the container: it crosses between the straight sides and never meets a corner. Where the design wants a colour along one edge, draw it as a band inside the container, inset clear of the radius.
+A visible border runs all the way round a container or not at all. Where the container rounds its corners, a border on one side stops where the radius begins, so its ends die inside the curve and read as a line that failed to close. A divider between two parts of one surface is not a border on the container: it crosses between the straight sides and never meets a corner. A coloured edge on a panel is the design system's to settle in writing (`ui-patterns` → `reference/lists-and-rows.md`, *A box is a plain panel*); where it does, draw the colour as a band inside the container, inset clear of the radius.
 
 ## Outline images in pure black or white
 
@@ -80,7 +80,7 @@ Icons use `currentColor` and take hover, selected and disabled states from the d
 | Padded parent and child with the same `rounded-*` or `border-radius` | Add the padding to the outer radius |
 | `box-shadow: 0 0 0 1px` ring with no `border` beside it | `border: 1px solid transparent` |
 | A panel over a scrim, or one carrying an elevation shadow, that also draws a visible hairline along its edge | Drop the hairline; the scrim or the shadow is the separation |
-| A visible `border-block-start`, `border-inline-start` or other one-sided border on a container with a `border-radius` | Run it all the way round, or drop it |
+| A visible border on fewer than four sides (`border-block-start`, `border-inline-start`, a top-and-bottom pair) of a container with a `border-radius` | Run it all the way round, or drop it |
 | `outline-slate-*`, `outline-zinc-*` or a hex outline color on `img` | `outline-black/10` and `dark:outline-white/10` |
 | `fill="#..."` or `stroke="#..."` inside an icon SVG | `currentColor` |
 | Plain-CSS `:hover` or Tailwind 3 `hover:` outside `@media (hover: hover)` | Wrap it in the query |

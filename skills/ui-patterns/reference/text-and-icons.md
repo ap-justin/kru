@@ -100,7 +100,7 @@
 **Pattern:** import the one map that already exists and extend it there. Where the existing map is in the wrong place to import, move it and leave nothing behind. One concept resolves to its mark through exactly one lookup in the repo.
 **Default it corrects:** a local `const ICONS = { … }` beside the new view, seeded by eye from the same concepts, which is then maintained as if it were the only one.
 **Why:** two maps of one concept diverge on the first entry either side adds or changes, and nothing fails while they do: both render. The divergence surfaces as one thing wearing two marks in a single view, at which point picking a winner per entry by hand fixes the symptom and leaves the second map to drift again. Deleting the second map is the only fix that holds.
-**Applies when:** the two maps carry the same concept in one medium. A deliberately different mark for a different audience or medium — an operator's dense table against a reader's page, an email that cannot render the set's SVG (entry above) — is one map with a variant, or a rendering of the same map, not a second map.
+**Applies when:** the two maps carry the same concept in one medium. A deliberately different mark for a different audience or medium — an operator's dense table against a reader's page, an email that cannot render the set's SVG (*An icon is drawn from the icon set…*, above) — is one map with a variant, or a rendering of the same map, not a second map.
 
 ## A figure the reader would not act on is not stated
 
