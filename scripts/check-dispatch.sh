@@ -33,9 +33,10 @@ root=${1:-}
 [ -n "$root" ] || root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd)
 hook="$root/hooks/check-handoff.sh"
 
-# every precondition the gate itself fails open on (exit 0, dispatch allowed) is a 3
-# here instead: fail-open is right for a gate in the call's path and wrong for a check
-# whose 0 a runner reads as a verdict.
+# a precondition the gate fails open on (exit 0, dispatch allowed) because the check
+# could not run is a 3 here instead: fail-open is right for a gate in the call's path
+# and wrong for a check whose 0 a runner reads as a verdict. a brief the gate has no
+# rule for (a seat the plugin does not ship, dispatch-auditor) stays a 0, as it is there.
 stop() { printf 'check-dispatch: %s\n' "$1" >&2; exit 3; }
 
 command -v jq >/dev/null 2>&1 || stop "jq is not on PATH, so the gate cannot read a brief"
@@ -73,7 +74,7 @@ command -v timeout >/dev/null 2>&1 && limit=(timeout 20)
 reason=$(
   export KRU_HOME="$scratch"
   # belt and braces: the gate's two logs both hang off KRU_HOME, so the scratch root
-  # already covers them; these three only pick the store's backend.
+  # already covers them; these three pick the store's backend and project root.
   unset KRU_STORE_REPO KRU_STORE_URL KRU_PROJECT_STORE
   printf '%s' "$input" | "${limit[@]}" bash "$hook" "$root" 2>&1 >/dev/null
 )
