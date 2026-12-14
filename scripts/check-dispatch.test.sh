@@ -32,9 +32,10 @@ run() { # payload, optional plugin-root argument; envs holds extra VAR=value pai
   envs=()
 }
 
-ok() { # name, condition result already evaluated by the caller
+ok() { # condition result already evaluated by the caller, name, wanted (optional)
   if [ "$1" = true ]; then pass=$((pass + 1)); else
-    fail=$((fail + 1)); printf 'FAIL: %s (exit %s)\n  out: %s\n  err: %s\n' "$2" "$code" "$out" "$err"; fi
+    fail=$((fail + 1))
+    printf 'FAIL: %s (exit %s)\n  wanted: %s\n  out: %s\n  err: %s\n' "$2" "$code" "${3:-see the case}" "$out" "$err"; fi
 }
 
 brief() { # seat, prompt
@@ -55,7 +56,16 @@ case_is() { # name, want code, payload, needle in stderr (optional), plugin root
   [ -z "$out" ] || good=false
   [ -n "$needle" ] && ! printf '%s' "$err" | grep -qF "$needle" && good=false
   [ "$want" -eq 0 ] && [ -n "$err" ] && good=false
-  ok "$good" "$name"
+  ok "$good" "$name" "exit $want, stderr containing '${needle:-(anything)}', empty stdout"
+}
+
+# a scratch plugin root: the real store helper beside a gate the case writes
+mkroot() { # name, gate script body; prints the root
+  local d="$sandbox/root-$1"
+  mkdir -p "$d/agents" "$d/scripts" "$d/hooks"
+  cp "$root/scripts/kru-store.sh" "$d/scripts/kru-store.sh"
+  printf '#!/bin/bash\n%s\n' "$2" > "$d/hooks/check-handoff.sh"
+  printf '%s' "$d"
 }
 
 ui=react-ui-builder
@@ -71,7 +81,7 @@ case_is "a hedged term is refused" 2 \
   "hedged term"
 case_is "a planner brief with no brief.md is refused" 2 \
   "$(brief planner "Plan the header work and publish the tickets. inbox.md")" \
-  "refused the dispatch"
+  "planner brief names no brief.md"
 case_is "a seat the plugin does not ship is nothing to check" 0 \
   "$(brief not-a-seat "Fix the header in src/components/Header.tsx:42.")"
 
@@ -101,14 +111,57 @@ envs=(CLAUDE_PLUGIN_OPTION_KRU_NO_GATE=true)
 case_is "a gate switched off in /plugin stops the check instead of passing" 3 "$(brief $ui "$clean")" \
   "CLAUDE_PLUGIN_OPTION_KRU_NO_GATE"
 
+# the gate itself, or the helper it reads, is not there to run
+case_is "a root with no readable gate stops the check" 3 "$(brief $ui "$clean")" \
+  "no readable gate" "$(r=$(mkroot nogate 'exit 0'); rm "$r/hooks/check-handoff.sh"; printf '%s' "$r")"
+case_is "a root with no readable store helper stops the check" 3 "$(brief $ui "$clean")" \
+  "no readable store helper" "$(r=$(mkroot nostore 'exit 0'); rm "$r/scripts/kru-store.sh"; printf '%s' "$r")"
+# the stub roots below fail the same way if the scratch root itself is broken, so a
+# gate that passes shows the root is sound
+case_is "a scratch root whose gate allows the brief passes" 0 "$(brief $ui "$clean")" "" \
+  "$(mkroot allows 'cat >/dev/null; exit 0')"
+case_is "a gate that times out stops the check" 3 "$(brief $ui "$clean")" "within 20 seconds" \
+  "$(mkroot timeout 'cat >/dev/null; exit 124')"
+case_is "a gate that exits any other status stops the check, with its words" 3 "$(brief $ui "$clean")" \
+  "the gate exited 7: boom" "$(mkroot crash 'cat >/dev/null; echo boom >&2; exit 7')"
+case_is "a gate that exits 1 with no output stops the check" 3 "$(brief $ui "$clean")" \
+  "the gate exited 1: no output" "$(mkroot silent 'cat >/dev/null; exit 1')"
+
+# a valid root argument is the one the gate runs from
+seen="$sandbox/root-arg-seen"
+argroot=$(mkroot arg "cat >/dev/null; printf '%s' \"\$1\" > '$seen'; exit 0")
+case_is "an explicit plugin root is handed to the gate" 0 "$(brief $ui "$clean")" "" "$argroot"
+good=true
+[ "$(cat "$seen" 2>/dev/null)" = "$argroot" ] || good=false
+ok "$good" "the gate's first argument is that root" "$argroot in $seen"
+
+# without jq the gate cannot read a brief, and that is no pass. the payload is built
+# before PATH narrows, since brief itself needs jq
+mkdir -p "$sandbox/bin"
+for tool in bash dirname mktemp cat rm timeout; do ln -sf "$(command -v $tool)" "$sandbox/bin/$tool"; done
+nojq_payload=$(brief $ui "$clean")
+envs=(PATH="$sandbox/bin")
+case_is "a PATH with no jq stops the check" 3 "$nojq_payload" "jq is not on PATH"
+
 # a refusal logs to the refusal log and the session ledger on a real dispatch; a check
-# that logged would count one brief twice and age the ledger's cap
+# that logged would count one brief twice and age the ledger's cap. the direct gate run
+# is the positive control: it does write both under the same payload, so the absence
+# checks below prove the check's scratch store, not a gate that logs nothing
 refusal=$(brief $ui "Fix the sticky header in src/components/Header.tsx:42. inbox.md")
+hook_err=$(printf '%s' "$refusal" |
+  env "${strip[@]}" HOME="$sandbox/home" KRU_HOME="$sandbox/hook" \
+    bash "$root/hooks/check-handoff.sh" "$root" 2>&1 > /dev/null)
+good=true
+[ -s "$sandbox/hook/refusals.jsonl" ] || good=false
+[ -s "$sandbox/hook/audit/test.jsonl" ] || good=false
+ok "$good" "the gate run directly logs the refusal and the session ledger" \
+  "non-empty refusals.jsonl and audit/test.jsonl under $sandbox/hook"
+
 run "$refusal"
 good=true
 [ "$code" -eq 2 ] || good=false
 [ -e "$sandbox/home/.kru" ] && good=false
-ok "$good" "a refusal writes nothing under the default store root"
+ok "$good" "a refusal writes nothing under the default store root" "exit 2, no $sandbox/home/.kru"
 
 envs=(KRU_HOME="$sandbox/caller")
 run "$refusal"
@@ -116,12 +169,25 @@ good=true
 [ "$code" -eq 2 ] || good=false
 [ -e "$sandbox/caller/refusals.jsonl" ] && good=false
 [ -e "$sandbox/caller/audit" ] && good=false
-ok "$good" "a caller's own KRU_HOME is not written to either"
+ok "$good" "a caller's own KRU_HOME is not written to either" "exit 2, nothing under $sandbox/caller"
+
+# a passing brief can still trip the gate's shadow scans, which log on its exit-0 path
+shadowed=$(brief $ui "$clean The fix is to set position sticky.")
+printf '%s' "$shadowed" |
+  env "${strip[@]}" HOME="$sandbox/home" KRU_HOME="$sandbox/hook-shadow" \
+    bash "$root/hooks/check-handoff.sh" "$root" > /dev/null 2>&1
+good=true
+grep -q '"shadow":true' "$sandbox/hook-shadow/refusals.jsonl" 2>/dev/null || good=false
+ok "$good" "the gate run directly logs a shadow hit for a passing brief" \
+  "a shadow:true line in $sandbox/hook-shadow/refusals.jsonl"
+
+envs=(KRU_HOME="$sandbox/caller-shadow")
+case_is "a brief that trips a shadow scan still passes" 0 "$shadowed"
+good=true
+[ -e "$sandbox/caller-shadow" ] && good=false
+ok "$good" "a shadow hit writes nothing to the caller's KRU_HOME" "no $sandbox/caller-shadow"
 
 # the reason a seat reads is the gate's text, not this script's paraphrase
-hook_err=$(printf '%s' "$refusal" |
-  env "${strip[@]}" HOME="$sandbox/home" KRU_HOME="$sandbox/hook" \
-    bash "$root/hooks/check-handoff.sh" "$root" 2>&1 > /dev/null)
 run "$refusal"
 good=true
 [ "$err" = "$hook_err" ] || good=false
