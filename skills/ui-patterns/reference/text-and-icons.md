@@ -94,6 +94,22 @@
 **Why:** a character draws in whatever font the platform falls back to, so its size, weight and baseline differ per OS, and a screen reader reads it aloud ("rightwards arrow", "crown").
 **Applies when:** the repo has an icon set and the surface renders SVG. An email template (Gmail and Outlook strip inline SVG) or a repo with no set keeps the character, wrapped `aria-hidden` beside its label.
 
+## One thing takes one mark, from one table
+
+**Trigger:** a second place in the repo that maps the same concept to an icon — a payment rail, a status, a file type, an entity kind — because the view being built needs the mark and the existing map is somewhere less convenient.
+**Pattern:** import the one map that already exists and extend it there. Where the existing map is in the wrong place to import, move it and leave nothing behind. One concept resolves to its mark through exactly one lookup in the repo.
+**Default it corrects:** a local `const ICONS = { … }` beside the new view, seeded by eye from the same concepts, which is then maintained as if it were the only one.
+**Why:** two maps of one concept diverge on the first entry either side adds or changes, and nothing fails while they do: both render. The divergence surfaces as one thing wearing two marks in a single view, at which point picking a winner per entry by hand fixes the symptom and leaves the second map to drift again. Deleting the second map is the only fix that holds.
+**Applies when:** the two maps carry the same concept in one medium. A deliberately different mark for a different audience or medium — an operator's dense table against a reader's page, an email that cannot render the set's SVG (entry above) — is one map with a variant, or a rendering of the same map, not a second map.
+
+## A figure the reader would not act on is not stated
+
+**Trigger:** a difference, saving, delta or percentage the code can compute because both numbers are on hand — a fee comparison between two methods, a price difference between two plans, time saved.
+**Pattern:** state it only where its size could change what the reader does. Below that, say nothing, and let the categorical fact carry the point where there is one ("No fee", "Free", "Same day"). The threshold is the reader's, not the system's: what a donor would act on differs from what a finance operator would.
+**Default it corrects:** rendering the computed difference because it exists, so a row announces a six-cent saving in success green beside a decision about where to send money.
+**Why:** a number presented as a reason to choose claims it is a reason. One too small to be one tells the reader the product has nothing better to offer, and the ink spent on it — a colour, an arrow, a badge — says the opposite of what the figure says. A categorical fact carries no amount and so makes no such claim.
+**Applies when:** a figure offered as a reason to choose. A figure the person asked for, or one an operator reconciles against, is reported at whatever size it is.
+
 ## A figure's scope rides in its label
 
 **Trigger:** a value with a caveat or a fixed period — "rolling 12 months", "excludes refunds", a monthly figure from outside the app — shown beside values that follow a toggle or share a card.

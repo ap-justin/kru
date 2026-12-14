@@ -14,6 +14,7 @@ user-invocable: false
      - `overscroll-behavior` on overlays is dropped to `modern-css` → `reference/defensive.md`; upstream's sibling `better-*` routes point at this team's owners or are dropped; `agents/openai.yaml` left out.
      - `reference/reporting.md` drops upstream's `better-interface` orchestrator line.
      - *A mark that carries its own ground fills its box*, its four *Before you finish* rows and the description's logo branch are team-added, with no upstream counterpart.
+     - the separation count and the all-the-way-round border rule under *Shadows for elevation, borders for structure*, with their two *Before you finish* rows, are team-added.
      re-sync: re-download the pinned folder from https://github.com/jakubkrehel/skills, diff against this copy, re-apply the adaptations above. -->
 
 # UI polish
@@ -41,6 +42,10 @@ Where geometric centering looks off, nudge by eye. Give a button that has a labe
 Where a border exists only to create depth, replace it with layered transparent `box-shadow` values. Keep borders on dividers, separators, table cells and selected states, on Radix steps 6 to 8. Keep them on form inputs too, whose boundary stays visible at the Lc the design records for UI. The focus ring is the accent step 8 and `accessibility-review`'s to judge.
 
 Forced-colors mode removes every `box-shadow`. Keep `border: 1px solid transparent` under a shadow ring so that mode still draws an edge. Recipes are in [reference/surfaces.md](reference/surfaces.md#shadow-recipes).
+
+Count what already separates a surface before drawing an edge on it. A scrim dimming the page behind it, an elevation shadow lifting it, a fill that differs from what it covers: each of those is the separation, and a visible hairline added on top of one separates nothing, so it reads as a seam laid across the surface. Drop the hairline and keep what was already doing the work. Count rather than assume: a shadow over a dark ground in dark mode separates almost nothing, so the count comes up empty there and the edge is what carries it. The transparent border under a shadow ring above is not this, since it draws nothing until forced-colors mode removes the shadow.
+
+A visible border runs all the way round a container or not at all. Where the container rounds its corners, a border on one side stops where the radius begins, so its ends die inside the curve and read as a line that failed to close. A divider between two parts of one surface is not a border on the container: it crosses between the straight sides and never meets a corner. Where the design wants a colour along one edge, draw it as a band inside the container, inset clear of the radius.
 
 ## Outline images in pure black or white
 
@@ -74,6 +79,8 @@ Icons use `currentColor` and take hover, selected and disabled states from the d
 | --- | --- |
 | Padded parent and child with the same `rounded-*` or `border-radius` | Add the padding to the outer radius |
 | `box-shadow: 0 0 0 1px` ring with no `border` beside it | `border: 1px solid transparent` |
+| A panel over a scrim, or one carrying an elevation shadow, that also draws a visible hairline along its edge | Drop the hairline; the scrim or the shadow is the separation |
+| A visible `border-block-start`, `border-inline-start` or other one-sided border on a container with a `border-radius` | Run it all the way round, or drop it |
 | `outline-slate-*`, `outline-zinc-*` or a hex outline color on `img` | `outline-black/10` and `dark:outline-white/10` |
 | `fill="#..."` or `stroke="#..."` inside an icon SVG | `currentColor` |
 | Plain-CSS `:hover` or Tailwind 3 `hover:` outside `@media (hover: hover)` | Wrap it in the query |
