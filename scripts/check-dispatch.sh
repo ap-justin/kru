@@ -71,15 +71,23 @@ command -v timeout >/dev/null 2>&1 && limit=(timeout 20)
 # nothing to apply it to: dropped here, and the hook writes it again on the real call.
 reason=$(
   export KRU_HOME="$scratch"
-  # the three that would send the gate's log somewhere the scratch root does not cover
+  # belt and braces: the gate's two logs both hang off KRU_HOME, so the scratch root
+  # already covers them; these three only pick the store's backend.
   unset KRU_STORE_REPO KRU_STORE_URL KRU_PROJECT_STORE
   printf '%s' "$input" | "${limit[@]}" bash "$hook" "$root" 2>&1 >/dev/null
 )
 status=$?
 
+# bash exits 2 on a syntax error too, so a gate that no longer parses would otherwise
+# read as a refusal in words of its own. a 2 counts only with the gate's own line.
 case $status in
   0) exit 0 ;;
-  2) printf '%s\n' "${reason:-kru handoff gate refused the dispatch to $seat}" >&2; exit 2 ;;
+  2)
+    case $reason in
+      *"kru handoff gate refused the dispatch"*) printf '%s\n' "$reason" >&2; exit 2 ;;
+      *) stop "the gate exited 2 without a refusal line: ${reason:-no output}" ;;
+    esac
+    ;;
   124) stop "the gate did not finish within 20 seconds" ;;
   *) stop "the gate exited $status: ${reason:-no output}" ;;
 esac

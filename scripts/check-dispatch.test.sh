@@ -126,6 +126,14 @@ case_is "a gate that exits any other status stops the check, with its words" 3 "
   "the gate exited 7: boom" "$(mkroot crash 'cat >/dev/null; echo boom >&2; exit 7')"
 case_is "a gate that exits 1 with no output stops the check" 3 "$(brief $ui "$clean")" \
   "the gate exited 1: no output" "$(mkroot silent 'cat >/dev/null; exit 1')"
+# bash exits 2 on a syntax error, the same status as a refusal: only the gate's own
+# line makes a 2, so a gate that stopped parsing never reads as a verdict on the brief
+case_is "a gate that exits 2 in words of its own stops the check" 3 "$(brief $ui "$clean")" \
+  "exited 2 without a refusal line" \
+  "$(mkroot broken 'cat >/dev/null; echo "check-handoff.sh: line 9: syntax error" >&2; exit 2')"
+case_is "a gate that exits 2 with its refusal line refuses" 2 "$(brief $ui "$clean")" \
+  "kru handoff gate refused the dispatch to $ui" \
+  "$(mkroot refuses 'cat >/dev/null; echo "kru handoff gate refused the dispatch to '"$ui"' — stub." >&2; exit 2')"
 
 # a valid root argument is the one the gate runs from
 seen="$sandbox/root-arg-seen"
