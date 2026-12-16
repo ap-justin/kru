@@ -14,7 +14,7 @@ Use the adapter's generated parts for naming and markup. Replace only the slot t
 
 ## Example · add a default title without losing disabled behavior
 
-The React [custom part](https://ui-sdk.dev/docs/react/custom-parts) below finds the instance shared by the generated root. Pass `value` and `disabled` to the tab slot. Give the element the caller's props, including an override for the title. Use the adapter's `mergeProps` when both sides contribute handlers.
+The React [custom part](https://ui-sdk.dev/docs/react/custom-parts) below finds the instance shared by the generated root. Pass `value` and `disabled` to the tab slot. Give the element the caller's props, including an override for the title. `usePart` already combines caller and slot handlers. If the wrapper adds a handler, `mergeProps(wrapperProps, props)` runs the caller first and skips the wrapper handler when the caller prevents the default.
 
 ```tsx
 "use client"
@@ -33,4 +33,4 @@ export function Period({ value, disabled = false, ...props }: PeriodProps) {
 }
 ```
 
-Substitute these four exports for the root, list, tab and panel in the [report example](../ui-sdk/SKILL.md). Set `orientation="vertical"` on the root and insert a disabled Month between Week and Year with its matching panel. Down focuses Month. Enter there leaves Week selected. Down again and Enter selects Year. A native disabled button would skip Month, hiding the difference from a click-only test. Check the [adapter contract](https://ui-sdk.dev/docs/react/components/tabs) again if the installed version changes.
+Substitute these four exports for the root, list, tab and panel in the [report example](../ui-sdk/SKILL.md). Set `orientation="vertical"` on the root and insert a disabled Month between Week and Year with its matching panel. Down focuses Month. Enter there leaves Week selected. Down again and Enter selects Year. Check that Month has `aria-disabled="true"` and no native `disabled` attribute. A natively disabled button cannot take focus, so the arrow key can leave focus stuck on Week. Check the [adapter contract](https://ui-sdk.dev/docs/react/components/tabs) again if the installed version changes.

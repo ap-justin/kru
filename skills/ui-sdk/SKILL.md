@@ -10,7 +10,7 @@ Reproduced on **`@ui-sdk/react@0.1.0-beta.25`** (npm `latest`, 2026-12-16) with 
 
 Resolve the workspace’s [UI SDK](https://github.com/vercel-labs/ui) adapter and core together. Follow the adapter's installed `docs/llms.txt` to the component page, then check the subpath export. Match the host framework. The example below uses React.
 
-A tab switches the panel in place. If selection would trigger expensive work, make activation manual and start the work on selection. A focus handler would fetch every panel a keyboard user passes. For a route, let the URL own selection and check Back. For a controlled value, test a rejected change with `details.cancel()` before letting the owner commit it.
+A tab switches the panel in place. If selection would trigger expensive work, make activation manual and start the work on selection. A focus handler would fetch every panel a keyboard user passes. For a route, let the URL own selection and check Back. For controlled tabs, the owner rejects a change by keeping the old `value`. Calling `details.cancel()` cannot override a new value the owner supplies.
 
 ## Example · manual report selection
 
@@ -33,6 +33,8 @@ export function Reports() {
 
 ## Check focus and selection independently
 
-Focus Week and press Right. Year receives focus while Week stays selected and Weekly totals stays visible. Enter selects Year. Follow `aria-controls` from the selected tab to the visible panel and check its content. Repeat with Down on a vertical list and verify a canceled selection leaves the original panel in place.
+Focus Week and press Right. Year receives focus while Week stays selected and Weekly totals stays visible. Enter selects Year. Follow `aria-controls` from the selected tab to the visible panel and check its content. Set `orientation="vertical"` on `Tabs` and repeat with Down.
+
+To test cancellation, keep the example uncontrolled with `defaultValue`. Call `details.cancel()` in `onValueChange` for the first attempt to select Year. Check that Week stays selected and that the next Enter selects Year. With a controlled value, a missing state update could make a broken cancellation test pass.
 
 Style the exposed states with the project's tokens. If a wrapper loses these behaviors, compare with the unwrapped [Tabs](https://ui-sdk.dev/docs/react/components/tabs) first, then use `ui-sdk-primitives` to isolate the failing part.
