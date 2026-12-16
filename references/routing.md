@@ -113,6 +113,10 @@ TanStack Table). So adding a skill here is a row plus the skill, and the seat fi
 | `valibot` | `valibot` |
 | `@conform-to/react` | `conform` |
 | `react-hook-form` | `react-hook-form` |
+| `effect` resolves to v4 in the target workspace | `effect-v4` |
+| Effect v4 with imports from `effect/ui` or its subpaths, or a task explicitly adopting Effect UI | `effect-ui` alongside `effect-v4` |
+| `@ui-sdk/*` or a task explicitly adopting Vercel Labs UI SDK | `ui-sdk` |
+| Binding a UI SDK primitive, replacing a slot or repairing a wrapper over `@ui-sdk/core` | `ui-sdk-primitives` |
 | `xstate` | `xstate` |
 | `@xstate/react` | `xstate-react` |
 | `react-email` or `@react-email/*` | `react-email` |
