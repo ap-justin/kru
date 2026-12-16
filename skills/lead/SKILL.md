@@ -168,7 +168,7 @@ Detect from `package.json` / config, then delegate to the matching specialist. P
 ## Step 5 — Hand to PM for acceptance
 When a slice has finished Step 4 (and 4.5 when it committed), **stop and return one acceptance package to the caller** — no extra review agents for this step. The PM verifies against the criteria using preview, CI, and the running product, then accepts or sends fixes back.
 
-**The package: `${CLAUDE_PLUGIN_ROOT}/skills/lead/references/acceptance-package.md`** — acceptance criteria marked with builder evidence or unproven, links and status, the PM's acceptance checks, and known gaps. Read it when you write the package.
+**The package: `${CLAUDE_PLUGIN_ROOT}/skills/lead/references/acceptance-package.md`** — acceptance criteria marked with builder evidence or unproven, links and status, the PM's acceptance checks, known gaps, and what a PR description says. Read it before you open or update a PR, and when you write the package.
 
 Do not declare the work accepted, verified, or done for the product owner. Your last message is the package; then you wait for their answer. A fix request is a new slice — route it through Step 3, not a third informal round.
 
