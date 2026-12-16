@@ -10,7 +10,7 @@ Reproduced on **`@ui-sdk/core@0.1.0-beta.25`** (npm `latest`, 2026-12-16) with `
 
 Run the same keyboard sequence on the stock part and the wrapper. If only the wrapper fails, trace the slot identity, event handlers and ref to the rendered element. A second selection state in the wrapper lets the label change while the panel and keyboard focus follow the original instance.
 
-Use the adapter's generated parts for naming and markup. Replace only the slot that needs its own logic. For missing behavior, first describe the state owner, events, focus destination and teardown. Search the installed `@ui-sdk/core` `docs/core.md` (~809 KB — read by heading or start from `docs/llms.txt` instead of loading it whole) before defining a new primitive.
+Use the adapter's generated parts for naming and markup. Replace only the slot that needs its own logic. For missing behavior, first describe the state owner, events, focus destination and teardown. Search the installed `@ui-sdk/core` `docs/core.md` (~809 KB — read by heading instead of loading it whole) before defining a new primitive.
 
 ## Example · add a default title without losing disabled behavior
 
