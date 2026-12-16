@@ -19,36 +19,45 @@ export class Save extends Command.Service<Save>()("editor/Save", {
 export const Editor = Html.component({
   name: "Editor",
   props: Schema.Struct({}),
-  model: Schema.Struct({ draft: Schema.String, saved: Schema.String, error: Schema.String }),
+  model: Schema.Struct({
+    draft: Schema.String, saved: Schema.String, error: Schema.String, saving: Schema.Boolean
+  }),
   message: Msg
 }).make({
-  init: () => ({ draft: "", saved: "", error: "" }),
+  init: () => ({ draft: "", saved: "", error: "", saving: false }),
   update: {
     Edited: ($, { text }) => $.evolve({ draft: text }),
-    Submitted: $ => $.evolve({ error: "" }).run(Save.make({ text: $.model.draft })),
-    Saved: ($, { text }) => $.evolve({ saved: text }),
-    Failed: ($, { reason }) => $.evolve({ error: reason })
+    Submitted: $ => $.model.saving
+      ? $
+      : $.evolve({ error: "", saving: true }).run(Save.make({ text: $.model.draft })),
+    Saved: ($, { text }) => $.evolve({ saved: text, saving: false }),
+    Failed: ($, { reason }) => $.evolve({ error: reason, saving: false })
   },
   view: (h, model) => h.section(
     h.input.attr("aria-label", "Title").value(model.draft)
       .on("input", ({ value }) => Msg.Edited({ text: value })),
-    h.button.disabled(h.isRunning(Save)).on("click", Msg.Submitted()).children("Save"),
+    h.button.disabled(model.saving).on("click", Msg.Submitted()).children("Save"),
     model.error !== "" && h.p.attr("role", "alert").children(model.error)
   )
 })
 
-await Effect.runPromise(Effect.scoped(Effect.gen(function* () {
-  const s = yield* Story.make(Editor, {})
-  s.send(Msg.Edited({ text: "a" })).send(Msg.Submitted()).expectExact(Save.make({ text: "a" }))
-  s.resolve(Save, Msg.Failed({ reason: "Offline" }))
-  assert.equal(s.model.draft, "a")
-  assert.equal(s.model.error, "Offline")
-  s.send(Msg.Submitted()).expectExact(Save.make({ text: "a" }))
-  assert.equal(s.model.error, "")
-  s.keepPending(Save)
-  s.send(Msg.Edited({ text: "ab" }))
-  s.resolve(Save, Msg.Saved({ text: "a" }))
-  assert.equal(s.model.saved, "a")
-  assert.equal(s.model.draft, "ab")
-})))
+if (import.meta.main) {
+  await Effect.runPromise(Effect.scoped(Effect.gen(function* () {
+    const s = yield* Story.make(Editor, {})
+    s.send(Msg.Edited({ text: "a" })).send(Msg.Submitted()).expectExact(Save.make({ text: "a" }))
+    s.resolve(Save, Msg.Failed({ reason: "Offline" }))
+    assert.equal(s.model.draft, "a")
+    assert.equal(s.model.error, "Offline")
+    assert.equal(s.model.saving, false)
+    s.send(Msg.Submitted()).expectExact(Save.make({ text: "a" }))
+    assert.equal(s.model.error, "")
+    s.keepPending(Save)
+    s.send(Msg.Submitted()).expectExact(Save.make({ text: "a" }))
+    s.send(Msg.Edited({ text: "ab" }))
+    s.resolve(Save, Msg.Saved({ text: "a" }))
+    assert.equal(s.model.saved, "a")
+    assert.equal(s.model.draft, "ab")
+    assert.equal(s.model.saving, false)
+  })))
+}
 ```

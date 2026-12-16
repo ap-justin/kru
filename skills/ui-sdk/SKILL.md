@@ -8,9 +8,9 @@ Reproduced on **`@ui-sdk/react@0.1.0-beta.25`** (npm `latest`, 2026-12-16) with 
 
 ## Choose the interaction before the parts
 
-Resolve the workspace’s [UI SDK](https://github.com/vercel-labs/ui) adapter and core together. Follow the adapter's installed `docs/llms.txt` to the component page, then check the subpath export. Match the host framework. The example below uses React.
+Resolve the workspace's [UI SDK](https://github.com/vercel-labs/ui) adapter and core together. Follow the adapter's installed `docs/llms.txt` to the component page, then check the subpath export. Match the host framework. The example below uses React.
 
-A tab switches the panel in place. If selection would trigger expensive work, make activation manual and start the work on selection. A focus handler would fetch every panel a keyboard user passes. For a route, let the URL own selection and check Back. For controlled tabs, the owner rejects a change by keeping the old `value`. Calling `details.cancel()` cannot override a new value the owner supplies.
+A tab switches the panel in place. If selection would trigger expensive work, make activation manual and start the work on selection. A focus handler would fetch every panel a keyboard user passes. For a route, let the URL own selection and check Back. For controlled tabs, refuse a change by both calling `details.cancel()` in `onValueChange` and keeping the old `value`. Keeping the old `value` without `details.cancel()` leaves `select()` returning `true` and triggers a late-value dev warning (throwing under `__UI_SDK_STRICT__`), while `details.cancel()` alone cannot override a new `value` the owner supplies.
 
 ## Example · manual report selection
 

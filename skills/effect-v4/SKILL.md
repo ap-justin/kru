@@ -1,6 +1,6 @@
 ---
 name: effect-v4
-description: "Use for TypeScript operations on Effect v4 (the effect package), especially typed failures, retries, resource cleanup, interruption and tests. For effect/ui components also use effect-ui."
+description: "Effect v4 (effect package, not v3): typed failures, retries, resource cleanup, interruption and tests in TypeScript. Pair with effect-ui for effect/ui components."
 user-invocable: false
 ---
 
@@ -10,7 +10,7 @@ Reproduced on **`effect@4.2.1`** (npm `latest`, 2026-12-16) with Node 24 and Typ
 
 Check the target workspace's resolved major against the [v4 guide](https://github.com/Effect-TS/effect/blob/effect@4.2.1/LLMS.md). In a v3 workspace treat migration as separate work. Read the installed `Effect` signatures before borrowing a recipe across majors.
 
-Start with the failure the caller can recover from. Model it as a tagged value in the error channel of `Effect.Effect<A, E, R>`. At a promise boundary use `Effect.tryPromise` with a factory that starts the request and passes its signal to the client. Map rejection to a domain error there. Keep a programming defect visible and let interruption stop the work.
+Start with the failure the caller can recover from. Model it as a tagged value in the error channel of `Effect.Effect<A, E, R>`. At a promise boundary use `Effect.tryPromise({ try: (signal) => ..., catch: ... })` so the factory starts the request per attempt and receives the abort signal. Map rejection to a domain error in `catch`. Keep a programming defect visible and let interruption stop the work.
 
 - **Repeat the work.** Constructing a promise once and wrapping it on each retry observes the same rejection. Defer each attempt. For a write with an unknown outcome, establish idempotency or reconcile the result before repeating it.
 - **Decide what survives a retry.** Put `Effect.retry` outside `Effect.acquireUseRelease` to release a lease before reacquiring it. Move the retry inside the use phase only if the same lease remains valid. Acquire once per intended lifetime, and run at the boundary that owns cancellation.
