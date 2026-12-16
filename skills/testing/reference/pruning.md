@@ -36,10 +36,10 @@ A prune's diff holds no production file. With none in it, step 6's suite run, ty
    - It stays green → the break may be too weak. Aim a stronger one at the test's own value before restoring the test. Red now: the first break missed it, so treat it as the case above and run it on the pruned tree. Still green: hold it to the step-4 proof — under that test's input the subject's output has to move. Moved and still green, the test cannot see its own subject, so it is *Nothing* whatever it was filed as (step 4), and the deletion stands on that break, aimed at its own assertion and at its origin's bug. Never moved, the break never arrived and nothing has been learned: restore the test and list the break that missed. Code that never runs has no output to move, so a *past* deletion on it stands on the proof instead (no production caller, the flag's fixed value, the runner not collecting it). A deletion lacking its evidence is restored too.
 
    Then run the repo's type-check, and its coverage gate where it has one: a deletion can drop a covered line even with no production file in the diff.
-7. **Report**, each section present, "none" when empty. The sections are written to fit a PR body so a reviewer can check every deletion from it:
+7. **Report**, each section present, "none" when empty. A reviewer checks every deletion from them. In a PR description they go under `## How it works` as bold labels, not headings:
    - **Ledger**: one line per pruned or rewritten test, with category and a few words of evidence (group parametrised cases and long ledgers), then the counts from the ledger: before, after, deleted, rewritten.
    - **Break-its**: each step-4 check (break, red tests, verdict), then the step-6 groups and every test restored.
-   - **Listed**: decisions left in place, the pins kept on purpose, follow-ups, older dead code, weaker partners outside the scope, the production orphans, and the gaps in coverage that reading every test surfaced. A gap is recorded as its own work in the tracker and named here by whatever that tracker calls it: the prune neither fixes it nor argues it in the diff.
+   - **Listed**: decisions left in place, the pins kept on purpose, follow-ups, older dead code, weaker partners outside the scope, the production orphans, and the gaps in coverage that reading every test surfaced. A gap is recorded as its own work in the tracker and described here in words, with its tracker key in the return: the prune neither fixes it nor argues it in the diff.
 
 ## Categories
 
