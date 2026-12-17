@@ -6,7 +6,7 @@ The rest verified on `zod@4.4.3`.
 The shared rule: parse **once**, at the edge, and pass the parsed value inward. A schema applied twice to the same data is a smell — the second call is either dead work or an admission the first one didn't own the boundary.
 
 ## Env vars (build time when visible, boot time when runtime-only)
-Where env config is visible at build time (Vite / Vite+ apps), run the schema inside a build plugin so misconfiguration fails the build instead of runtime; reserve boot-time `process.env` parsing below for secrets and config injected only at runtime (containers, Worker runtime secrets). Validate **presence and structural format only** (URL, JSON, bare domain, integer, enum) — never check test-vs-live key prefixes, sandbox/prod URLs, or opt-out flags, and never supply hardcoded production fallbacks.
+Where env config is visible at build time (Vite / Vite+ apps), run the schema inside a build plugin (`apply: 'build'`) so misconfiguration fails the build instead of runtime. Reserve runtime parsing for secrets and config injected outside the build shell: Node and container processes parse `process.env` at boot as shown below, while Cloudflare Workers validate their `env` binding. Validate **presence and structural format only** (URL, JSON, bare domain, integer, enum) — never check test-vs-live key prefixes, sandbox/prod URLs, or test-key opt-out flags, and never supply hardcoded production fallbacks.
 
 Everything is a string, and `undefined` for anything unset. Two traps live here — `z.coerce.boolean()` (see `SKILL.md`) and defaults that never validate.
 
