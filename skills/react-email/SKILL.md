@@ -56,7 +56,7 @@ The preview server serves `emails/static/` at `/static/`, so `<Img src="/static/
 
 ## Consult current docs (official sources first)
 - **`https://react.email/docs/llms.txt`**: first-party. Its `llms-full.txt` carries the component catalog.
-- **Resend's own agent skill**, `resend/react-email` → `skills/react-email/` (MIT): the component, styling, i18n, sending and editor reference. Its "ask the user first" step is written for a chat session. A seat takes brand values and the production origin from the brief, and reports a missing one as a gap.
+- **Resend's own agent skill**, `resend/react-email` → `skills/react-email/` (MIT): the component, styling, i18n, sending and editor reference. Its "ask the user first" step is written for a chat session. A seat takes brand values and the sending origin from the brief, and reports a missing one as a gap.
 - **Context7** (`/resend/react-email`), for version-sensitive API details.
 - **caniemail.com**, for whether a CSS property reaches a given client.
 

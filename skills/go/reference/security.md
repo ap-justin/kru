@@ -35,7 +35,7 @@ h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
 h.Set("Permissions-Policy", "geolocation=(), microphone=(), camera=()")
 ```
 
-The CSP is the one that breaks a SPA: Vite's dev server injects inline scripts, so the dev proxy path skips CSP and prod sets it. An inline `<script>` the built `index.html` needs (a theme flip, analytics) is a hashed `'sha256-…'` source, not `'unsafe-inline'`.
+The CSP is the one that breaks a SPA served by Vite's dev server (which injects inline scripts), so attach CSP to the embedded-SPA handler or control it via opaque config rather than a stage flag. An inline `<script>` the built `index.html` needs (a theme flip, analytics) is a hashed `'sha256-…'` source, not `'unsafe-inline'`.
 
 ## Request-side trust
 - **`X-Forwarded-For` is forged by the client.** Rate limits and admin checks keyed on it are bypassable. Trust it only from a known load balancer — strip or overwrite it at the edge and read the last hop the proxy appended.

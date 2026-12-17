@@ -70,6 +70,10 @@ Without the global CLI, run through the package manager (`pnpm exec vp check`) o
 - At a workspace root `vp dev`/`build`/`preview`/`pack` ask which package; `vp -C apps/web build` names it, or set `defaultPackage` in the root config.
 - CI cache reuse across runs (GitHub Actions cache, a self-hosted remote cache on Workers) is experimental, and the Workers reference deployment supports public GitHub repos only, allows public cache reads by default and caches terminal logs beside outputs (a private repo uses the GitHub Actions cache or a custom HTTP server); set `cache: { remote: false }` on a sensitive task.
 
+## Build-time env validation
+
+Validate build-visible environment variables and deploy config at build time through a Vite plugin during `vp build` rather than waiting until runtime. Check **presence and structural format only** (valid URL, JSON, bare domain, integer, allowed enum) — never inspect whether a key or URL belongs to a test, sandbox, or production environment (no `ALLOW_TEST_KEYS`, key-prefix rejections, or `.includes("sandbox")` checks); credential mode is verified once when setting deployment config. Skip the check on non-build runs (`process.env.VITEST`, `typegen`), and declare any validated non-`VITE_*` variables in `cache.env` on cached `vp run` build tasks so config changes invalidate the cache. Reserve runtime fail-hard presence/format checks strictly for secrets bound outside the build shell (such as Worker runtime secrets). Illustration, not the rule: a `buildStart` plugin verifying `API_URL` is a valid `https:` URL and `FEATURE_MAP` parses as JSON without inspecting payment key prefixes.
+
 ## Hooks
 
 `vp config` (run from `prepare`) installs the hook dispatcher; the project owns `.vite-hooks/pre-commit`, which runs `vp staged`; rules live in the `staged` block: `staged: { '*': 'vp check --fix' }`. `vp hooks status` shows whether the dispatcher is live. `VP_GIT_HOOKS=0` skips every hook for one command and stops `prepare`, `vp config` and `vp hooks enable` from reinstalling them. `vp staged` needs Node 22.22.1+ (or 24.11+) and Git 2.32+.
