@@ -156,7 +156,7 @@ sheet_check() {
   b=$(shadow_lines 'grouping')
   input=$(jq -nc --arg s "$seat" --arg p "$prompt inbox.md" --arg c "$sandbox/sheet" \
     '{session_id:"test", cwd:$c, tool_input:{subagent_type:$s, prompt:$p, description:"t"}}')
-  out=$(cd "$sandbox/cwd" && printf '%s' "$input" | env -u KRU_HOME -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_NO_GATE -u CLAUDE_PLUGIN_ROOT HOME="$sandbox/home" bash "$hook" "$root" 2>&1)
+  out=$(cd "$sandbox/cwd" && printf '%s' "$input" | env -u KRU_HOME -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_NO_GATE -u CLAUDE_PLUGIN_OPTION_KRU_NO_GATE -u CLAUDE_PLUGIN_ROOT HOME="$sandbox/home" bash "$hook" "$root" 2>&1)
   a=$(shadow_lines 'grouping')
   if [ "$a" -eq $((b + want)) ]; then pass=$((pass + 1)); else
     fail=$((fail + 1)); printf 'FAIL (grouping %s): %s -> %s on: %s\n  %s\n' "$want" "$b" "$a" "$prompt" "$out"; fi
@@ -230,13 +230,15 @@ shadow_check $ui "Build the card with a tone prop." "no-design-pointer"
 # scans that read the repo's always-loaded files
 printf -- '- UI strings say what a fundraiser says, never what the database calls it.\n' >> "$sandbox/sheet/.claude/CLAUDE.md"
 sheet_shadow() { # seat prompt scan want
-  local b a input
+  local b a input out code
   b=$(shadow_lines "$3")
   input=$(jq -nc --arg s "$1" --arg p "$2 inbox.md" --arg c "$sandbox/sheet" \
     '{session_id:"test", cwd:$c, tool_input:{subagent_type:$s, prompt:$p, description:"t"}}')
-  (cd "$sandbox/cwd" && printf '%s' "$input" | env -u KRU_HOME -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_NO_GATE -u CLAUDE_PLUGIN_ROOT HOME="$sandbox/home" bash "$hook" "$root" >/dev/null 2>&1)
+  out=$(cd "$sandbox/cwd" && printf '%s' "$input" | env -u KRU_HOME -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_NO_GATE -u CLAUDE_PLUGIN_OPTION_KRU_NO_GATE -u CLAUDE_PLUGIN_ROOT HOME="$sandbox/home" bash "$hook" "$root" 2>&1)
+  code=$?
   a=$(shadow_lines "$3")
-  [ "$a" -eq $((b + $4)) ] && pass=$((pass + 1)) || { fail=$((fail + 1)); printf 'FAIL (%s %s): %s\n' "$3" "$4" "$2"; }
+  if [ "$code" -eq 0 ] && [ -z "$out" ] && [ "$a" -eq $((b + $4)) ]; then pass=$((pass + 1)); else
+    fail=$((fail + 1)); printf 'FAIL (%s %s, exit %s): %s\n  %s\n' "$3" "$4" "$code" "$2" "$out"; fi
 }
 sheet_shadow kru:react-router-builder "Fix the loader in \`apps/console/src/routes/home.tsx\`; it runs on react-router 8.3.0." version-pin 1
 sheet_shadow kru:react-router-builder "Fix the loader in \`apps/console/src/routes/home.tsx\` — it runs on 8.3.0." version-pin 0
@@ -290,7 +292,7 @@ mkdir -p "$sandbox/clone-a/src/deep" "$sandbox/plain" "$sandbox/pinned-dir"
 slug_is() {
   local name=$1 want=$2 cwd=$3 out; shift 3
   out=$(jq -nc --arg c "$cwd" '{session_id:"slug", cwd:$c, tool_input:{subagent_type:"kru:code-reviewer", prompt:"Review the diff. inbox.md", description:"t"}}' |
-    env -u KRU_HOME -u KRU_PROJECT -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_NO_GATE -u CLAUDE_PROJECT_DIR -u CLAUDE_PLUGIN_ROOT \
+    env -u KRU_HOME -u KRU_PROJECT -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_NO_GATE -u CLAUDE_PLUGIN_OPTION_KRU_NO_GATE -u CLAUDE_PROJECT_DIR -u CLAUDE_PLUGIN_ROOT \
       HOME="$sandbox/home" "$@" bash "$hook" "$root" 2>&1)
   if printf '%s' "$out" | grep -qF "/kru-review/$want/code-reviewer-t.md"; then pass=$((pass + 1)); else
     fail=$((fail + 1)); printf 'FAIL (slug): %s — want %s in\n  %s\n' "$name" "$want" "$out"; fi
