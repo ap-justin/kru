@@ -20,7 +20,7 @@ Every harness — Claude Code, Codex, and Antigravity — runs locally and in fr
 
 - **`.agents/rules/kru.md`** holds the Kru sheet (`sheet.md`). Keep it harness-neutral: list required MCP server names and why, never harness CLI commands (`claude mcp list`, `codex mcp list`, `mcp_config.json`) or machine-local scopes.
 - **`.agents/skills/<name>/SKILL.md`** holds every repo-local skill (`verify` included).
-- **`AGENTS.md`** carries repo-authored rules and one pointer line: `Read .agents/rules/kru.md for Kru seats, skills, MCPs, and verify gates.` Codex auto-loads `AGENTS.md` and `.agents/skills/` but not `.agents/rules/`, so that line gives Codex the sheet on fresh cloud clones.
+- **`AGENTS.md`** carries repo-authored rules and the fixed pointer line from `sheet.md` → *Fixed wording* (`Read .agents/rules/kru.md for Kru seats, skills, MCPs, and verify gates.`). Codex auto-loads `AGENTS.md` and `.agents/skills/` but not `.agents/rules/`, so that line gives Codex the sheet on fresh cloud clones.
 - **`.claude/CLAUDE.md`** holds only entry imports: `@../AGENTS.md` (when root `AGENTS.md` exists) and `@../.agents/rules/kru.md`.
 - **`.claude/skills`** is a relative symlink to `../.agents/skills` whenever `.agents/skills/` exists, so Claude Code loads the same repo skills without duplicating files.
 - **`.codex/config.toml`** is **optional and omitted by default**. Commit it only when the repo actually needs a Codex project override:
@@ -30,12 +30,12 @@ Every harness — Claude Code, Codex, and Antigravity — runs locally and in fr
 
 ## The 24,000-byte per-file cap
 
-Antigravity truncates any rule file or skill body past **24,000 bytes** silently. Every harness running setup checks `.agents/rules/kru.md`, `AGENTS.md`, and every `.agents/skills/*/SKILL.md` against 24,000 bytes. Trim over-cap files during step 3 (within step 5's human-rule bound) or report each remaining over-cap path and its byte size in step 6.
+Antigravity truncates any rule file or skill body past **24,000 bytes** silently. Every harness running setup checks `.agents/rules/*.md`, `AGENTS.md`, and every `.agents/skills/*/SKILL.md` against 24,000 bytes. Trim over-cap files during step 3 (within step 5's human-rule bound) or report each remaining over-cap path and its byte size in step 6.
 
 ## The three setup scenarios
 
 1. **Fresh repo (no Kru stamp anywhere):** write `.agents/rules/kru.md`, create `.agents/skills/verify/SKILL.md` (when `verify` is derived and absent), add the pointer line to root `AGENTS.md` (creating it if absent), write thin `.claude/CLAUDE.md` (`@../AGENTS.md` and `@../.agents/rules/kru.md`), and symlink `.claude/skills` to `../.agents/skills` when `.agents/skills/` exists.
-2. **Already migrated repo (stamp in `.agents/rules/kru.md`, thin `.claude/CLAUDE.md`):** update `.agents/rules/kru.md` (and `.agents/skills/verify/SKILL.md` if still setup-owned) in place; leave `AGENTS.md`, `.claude/CLAUDE.md`, and `.claude/skills` untouched.
+2. **Already migrated repo (stamp in `.agents/rules/kru.md`, thin `.claude/CLAUDE.md`):** update `.agents/rules/kru.md` (and `.agents/skills/verify/SKILL.md` if still setup-owned) in place; leave `AGENTS.md` and `.claude/CLAUDE.md` untouched, creating the `.claude/skills` symlink to `../.agents/skills` if `.agents/skills/` was newly added.
 3. **Legacy repo (stamp or repo notes in `.claude/CLAUDE.md`, or real files in `.claude/skills/`):** migrate losslessly regardless of which harness runs setup:
    - Write the derived Kru sheet into `.agents/rules/kru.md`.
    - Move any non-Kru repo-authored rules (such as `## Design system` or product conventions) from `.claude/CLAUDE.md` into `AGENTS.md`, merging cleanly if `AGENTS.md` already exists and never dropping a human-authored rule without returning one question per step 5.

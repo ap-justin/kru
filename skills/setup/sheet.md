@@ -25,15 +25,22 @@ A slice reaching a stack no seat above covers is a question for the user, naming
 need — never a nearby seat pressed into the gap.
 ```
 
+**The `AGENTS.md` sheet pointer** — the one line in root `AGENTS.md` so harnesses that auto-load
+`AGENTS.md` without `.agents/rules/` (such as Codex) reach `.agents/rules/kru.md` (`references/layout.md`):
+
+```
+Read .agents/rules/kru.md for Kru seats, skills, MCPs, and verify gates.
+```
+
 **The browser-support line**, for a repo that renders client-side web UI (`screens`), goes into
-whichever section of the host file already owns the repo's conventions; Modern Web Guidance
+`AGENTS.md`'s conventions section (or `.agents/rules/kru.md` if `AGENTS.md` has none); Modern Web Guidance
 (`${CLAUDE_PLUGIN_ROOT}/SOURCES.md` → *Client-side web platform*) reads its wording:
 
 ```
 **Browser Support:** Baseline Widely available
 ```
 
-Where the repo's `AGENTS.md` or `CLAUDE.md` already carries a `**Browser Support:**` line, leave it
+Where the repo's `AGENTS.md`, `.agents/rules/kru.md`, or `CLAUDE.md` already carries a `**Browser Support:**` line, leave it
 alone and write no second one: it is the repo's own policy, and a re-run must not reset it.
 
 ## The answers
@@ -93,8 +100,8 @@ manifest entry it came from (`${CLAUDE_PLUGIN_ROOT}/references/routing.md` → *
 A repo whose own always-loaded docs already carry its commands, its token file and the gate that
 closes it **ends at the seats, their skills, `uncovered` and the gate line under them (*Fixed wording*)**; the commands, token
 file and token gate are the repo's lines to state and the sheet's to leave alone.
-Where one of them is genuinely unwritten anywhere, it joins in the same shape, with its evidence, in
-whichever section of the host file already owns that subject:
+Where one of them is genuinely unwritten anywhere, it joins `.agents/rules/kru.md` in the same shape,
+with its evidence:
 
 ```
 tokens     packages/brand/src/colors.css      ← gate: lefthook test-brand (colors.ts ↔ colors.css)

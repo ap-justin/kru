@@ -54,7 +54,7 @@ before this step writes anything: step 4 overwrites the stamp, and step 6's repo
 | `uncovered` | the source tree read against the seats the rows above named — every stack and path none of them owns | a nearby seat pressed into a stack it doesn't own |
 | `test` | the runner, its command, and **what a run costs** | rediscovering the repo's testing conventions |
 | `verify` | typecheck and lint commands (`vp check` in a `vite-plus` repo, whose `vite.config.ts` `lint`/`fmt`/`staged` blocks and `.vite-hooks/` are then its config and hooks) | the behavior gate's generic form |
-| `mcp` | the seats' **`${CLAUDE_PLUGIN_ROOT}/SOURCES.md`** rows, checked locally against `claude mcp list` and `claude plugin list` | a seat reaching mid-run for a server this repo never enabled, and a dispatch spent finding that out |
+| `mcp` | the seats' **`${CLAUDE_PLUGIN_ROOT}/SOURCES.md`** rows (project-specific servers only, harness-neutral per `sheet.md`; local wiring checked in step 1c) | a seat reaching mid-run for a server this repo never enabled, and a dispatch spent finding that out |
 
 **Cost is a field.** A runner that spawns a browser per test file, a suite that takes ten minutes, a
 machine that swaps under a fan-out — none of it is knowable from the plugin, and it decides whether a
@@ -216,17 +216,15 @@ Completion: every line, added or already there, clears all seven bars; every lin
 cutting is named with the file that answers it, and that file was opened and found to carry it.
 
 ### 4. Blend — *full run*
-The answers land as a **team section in the host file's own idiom** — the shape derived from that
-file the way the content is derived from the repo. Read what the file already does and match it:
+The answers land in `.agents/rules/kru.md` in the **repo's own idiom** — matching `AGENTS.md` (or existing repo docs) the way the content is derived from the repo:
 `${CLAUDE_PLUGIN_ROOT}/skills/setup/sheet.md` carries the fields, the lines whose wording is
 fixed, and one sheet rendered in two idioms.
 
-**Placement is the file's own order.** The pointer orients a session before work starts, so it sits
-with the file's other orienting material rather than appended below its last section. A derived fact
-with a natural home in an existing section goes *there* instead — a test's cost beside the repo's
-commands, a token file beside its gate — which leaves the team section holding the seats.
+**Placement splits sheet from repo prose.** The pointer opens `.agents/rules/kru.md` above the seats
+and derived answers. Repo-owned sections (`## Design system`, commands, conventions) live in
+`AGENTS.md` and stay there — cite them rather than duplicating them into `.agents/rules/kru.md`.
 
-**The stamp** is one HTML comment directly above that section:
+**The stamp** is one HTML comment directly above the sheet:
 
 ```
 <!-- kru vX.Y.Z · derived YYYY-MM-DD · `skills/setup/SKILL.md` to re-derive -->
@@ -289,8 +287,8 @@ yet, "since vX.Y.Z: changed seat `<name>` matches `<signal>`" when they do.
 *The answers* says.
 
 **The citations are what make a re-run an edit rather than a second copy.** Each derived line carries
-what it came from, so a re-run reads the file, re-derives, and edits the lines it can account for.
-Everything else in the file is the repo's, whoever wrote it: an answer already stated in someone
+what it came from, so a re-run reads the repo's docs (`AGENTS.md`, `.agents/rules/kru.md`, or legacy `.claude/CLAUDE.md`), re-derives, and edits the lines it can account for.
+Everything outside the stamped sheet is the repo's, whoever wrote it: an answer already stated in someone
 else's words is theirs — cite it and move on. That includes a `## Design system` section a product wrote, such as a registry or reference-canvas pointer: a re-run keeps its lines.
 
 ## The line between the plugin and the repo
