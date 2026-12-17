@@ -13,20 +13,17 @@ Every harness — Claude Code, Codex, and Antigravity — runs locally and in fr
 │   ├── rules/kru.md                # Kru sheet (seats, skills, MCP names, gates, stamp)
 │   └── skills/<name>/SKILL.md      # repo skills (including setup's verify skill)
 ├── .claude/
-│   ├── CLAUDE.md                   # entry pointer: @../AGENTS.md + @../.agents/rules/kru.md
+│   ├── CLAUDE.md                   # entry imports only: @../AGENTS.md (when present) + @../.agents/rules/kru.md
 │   └── skills -> ../.agents/skills # relative symlink (when .agents/skills/ exists)
 └── .codex/config.toml              # optional — omitted unless a trigger below holds
 ```
 
-- **`.agents/rules/kru.md`** holds the Kru sheet (`sheet.md`). Keep it harness-neutral: list required MCP server names and why, never harness CLI commands (`claude mcp list`, `codex mcp list`, `mcp_config.json`) or machine-local scopes.
-- **`.agents/skills/<name>/SKILL.md`** holds every repo-local skill (`verify` included).
-- **`AGENTS.md`** carries repo-authored rules and the fixed pointer line from `sheet.md` → *Fixed wording* (`Read .agents/rules/kru.md for Kru seats, skills, MCPs, and verify gates.`). Codex auto-loads `AGENTS.md` and `.agents/skills/` but not `.agents/rules/`, so that line gives Codex the sheet on fresh cloud clones.
-- **`.claude/CLAUDE.md`** holds only entry imports: `@../AGENTS.md` (when root `AGENTS.md` exists) and `@../.agents/rules/kru.md`.
-- **`.claude/skills`** is a relative symlink to `../.agents/skills` whenever `.agents/skills/` exists, so Claude Code loads the same repo skills without duplicating files.
-- **`.codex/config.toml`** is **optional and omitted by default**. Commit it only when the repo actually needs a Codex project override:
+- **`.agents/rules/kru.md`** holds the harness-neutral Kru sheet (`sheet.md`).
+- **`AGENTS.md`** carries repo-authored rules and the pointer line from `sheet.md` → *Fixed wording* (Codex auto-loads `AGENTS.md` and `.agents/skills/` without `.agents/rules/`).
+- **`.codex/config.toml`** is **optional and omitted by default**. Commit it only when the repo needs a Codex project override:
   - `project_doc_max_bytes = 65536` when combined `AGENTS.md` docs along a path exceed Codex's 32 KiB default.
   - `project_doc_fallback_filenames = ["CLAUDE.md"]` when nested member `CLAUDE.md` files exist that are not `AGENTS.md`.
-- **No plugins or local settings in VCS.** Keep `.agents/plugins.json`, `.claude/settings.local.json`, MCP secrets, and user/workspace harness configs out of version control.
+- **Out of VCS:** `.agents/plugins.json`, `.claude/settings.local.json`, MCP secrets, and user/workspace harness configs.
 
 ## The 24,000-byte per-file cap
 
@@ -38,8 +35,7 @@ Antigravity truncates any rule file or skill body past **24,000 bytes** silently
 2. **Already migrated repo (stamp in `.agents/rules/kru.md`, thin `.claude/CLAUDE.md`):** update `.agents/rules/kru.md` (and `.agents/skills/verify/SKILL.md` if still setup-owned) in place; leave `AGENTS.md` and `.claude/CLAUDE.md` untouched, creating the `.claude/skills` symlink to `../.agents/skills` if `.agents/skills/` was newly added.
 3. **Legacy repo (stamp or repo notes in `.claude/CLAUDE.md`, or real files in `.claude/skills/`):** migrate losslessly regardless of which harness runs setup:
    - Write the derived Kru sheet into `.agents/rules/kru.md`.
-   - Move any non-Kru repo-authored rules (such as `## Design system` or product conventions) from `.claude/CLAUDE.md` into `AGENTS.md`, merging cleanly if `AGENTS.md` already exists and never dropping a human-authored rule without returning one question per step 5.
+   - Move non-Kru repo-authored rules (such as `## Design system` or product conventions) from `.claude/CLAUDE.md` into `AGENTS.md`, merging into existing content within step 5's human-rule bound.
    - Ensure `AGENTS.md` carries the one-line pointer to `.agents/rules/kru.md`.
    - Replace `.claude/CLAUDE.md` with the thin `@../AGENTS.md` and `@../.agents/rules/kru.md` imports.
    - Move real skill directories from `.claude/skills/*` into `.agents/skills/*` and replace `.claude/skills` with a relative symlink to `../.agents/skills`.
-   - Apply the 24,000-byte cap check and optional `.codex/config.toml` check above.

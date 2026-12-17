@@ -136,7 +136,7 @@ Completion: every catalog row for this stack is wired, filed as a slice for its 
 gap for step 6.
 
 ### 2. Read what the repo already says
-Open the repo's `AGENTS.md`, `.agents/rules/kru.md`, `.agents/rules/*`, `CLAUDE.md`, `.claude/CLAUDE.md`, `.claude/rules/*`, nested member
+Open the repo's `AGENTS.md`, `.agents/rules/*`, `CLAUDE.md`, `.claude/CLAUDE.md`, `.claude/rules/*`, nested member
 `AGENTS.md`/`CLAUDE.md`, and `.agents/skills/*` (or legacy `.claude/skills/*`). That is the whole repo instruction surface, and reading it in one pass is the vantage
 step 3 works from.
 
