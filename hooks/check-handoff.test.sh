@@ -243,6 +243,22 @@ sheet_shadow kru:react-router-builder "Fix the loader in \`apps/console/src/rout
 sheet_shadow kru:react-router-builder "In strings never use what the database calls it, say instead what each fundraiser says." paraphrase 1
 sheet_shadow kru:react-router-builder "Fix the loader so the donation total reads the settled amount from the order row." paraphrase 0
 
+# .agents/rules/kru.md is read for both sheet-lane grouping and always-loaded canon scans
+mkdir -p "$sandbox/agents-sheet/.agents/rules"
+printf 'ui         kru:react-ui-builder     ← `packages/ui` components\nroutes     kru:react-router-builder ← react-router 8.5.4, `apps/web/routes`\n- Never render raw database keys in donor emails.\n' > "$sandbox/agents-sheet/.agents/rules/kru.md"
+agents_sheet_shadow() { # seat prompt scan want
+  local b a input
+  b=$(shadow_lines "$3")
+  input=$(jq -nc --arg s "$1" --arg p "$2 inbox.md" --arg c "$sandbox/agents-sheet" \
+    '{session_id:"test", cwd:$c, tool_input:{subagent_type:$s, prompt:$p, description:"t"}}')
+  (cd "$sandbox/cwd" && printf '%s' "$input" | env -u KRU_HOME -u KRU_PROJECT_STORE -u KRU_STORE_URL -u KRU_NO_GATE -u CLAUDE_PLUGIN_ROOT HOME="$sandbox/home" bash "$hook" "$root" >/dev/null 2>&1)
+  a=$(shadow_lines "$3")
+  [ "$a" -eq $((b + $4)) ] && pass=$((pass + 1)) || { fail=$((fail + 1)); printf 'FAIL (agents-sheet %s %s): %s\n' "$3" "$4" "$2"; }
+}
+agents_sheet_shadow kru:react-router-builder "Wire the loader in \`apps/web/routes/home.tsx\` and edit \`packages/ui/card.tsx\`." grouping 1
+agents_sheet_shadow kru:react-router-builder "Fix the loader in \`apps/web/routes/home.tsx\` on react-router 8.5.4." version-pin 1
+agents_sheet_shadow kru:react-ui-builder "Build the card in \`packages/ui/card.tsx\`." grouping 0
+
 # the gate stays out of unknown seats
 check allow general-purpose "Preserve existing comments in the file."
 

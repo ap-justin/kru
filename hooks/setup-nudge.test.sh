@@ -15,8 +15,13 @@ repo() { mkdir -p "$sandbox/$1" && git -C "$sandbox/$1" init -q; }
 repo bare
 repo stamped; mkdir -p "$sandbox/stamped/.claude"
 printf '# notes\n\n<!-- kru v0.141.0 · derived 2026-10-01 · skills/setup/SKILL.md to re-derive -->\n' > "$sandbox/stamped/.claude/CLAUDE.md"
+repo stamped_agents; mkdir -p "$sandbox/stamped_agents/.agents/rules" "$sandbox/stamped_agents/.claude"
+printf '<!-- kru v0.287.0 · derived 2026-12-17 · skills/setup/SKILL.md to re-derive -->\n' > "$sandbox/stamped_agents/.agents/rules/kru.md"
+printf '@../.agents/rules/kru.md\n' > "$sandbox/stamped_agents/.claude/CLAUDE.md"
 repo unstamped; mkdir -p "$sandbox/unstamped/.claude"
 printf '# notes\nno team section\n' > "$sandbox/unstamped/.claude/CLAUDE.md"
+repo unstamped_agents; mkdir -p "$sandbox/unstamped_agents/.agents/rules"
+printf '# notes\nno team section\n' > "$sandbox/unstamped_agents/.agents/rules/kru.md"
 repo plugin; mkdir -p "$sandbox/plugin/.claude-plugin"; printf '{}' > "$sandbox/plugin/.claude-plugin/plugin.json"
 repo nested; mkdir -p "$sandbox/nested/a/b"
 mkdir -p "$sandbox/nogit"
@@ -46,8 +51,10 @@ check() {
 
 check nudge "$sandbox/bare"
 check nudge "$sandbox/unstamped"
+check nudge "$sandbox/unstamped_agents"
 check nudge "$sandbox/nested/a/b"
 check silent "$sandbox/stamped"
+check silent "$sandbox/stamped_agents"
 check silent "$sandbox/plugin"
 check silent "$sandbox/nogit"
 
