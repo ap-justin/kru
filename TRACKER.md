@@ -158,7 +158,7 @@ The user's own framing from the grill, in their words. Not a business case.
 - risk: what breaks if this is wrong; what's irreversible
 
 ## Landing plan
-Default is **one PR, commits are the steps**. Split only on an environment boundary or a partial ship:
+Default is **one PR, commits are the steps**. Split only on an environment boundary or a partial ship. A change to existing behavior names its staging branch and the cutover merge, and lists what ships to the default branch early (`skills/brief/SKILL.md` → *Cadence is yours*):
 - [ ] **PR 1 — <title>** · <why it's its own PR: needs to land in staging first / ships without the rest>
   - [ ] `<commit 1>` — <step>
   - [ ] `<commit 2>` — <step>

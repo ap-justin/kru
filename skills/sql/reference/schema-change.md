@@ -14,6 +14,8 @@ Sync precedes backfill: a write landing between a backfill and the sync installe
 
 The migration that expands ships **before** the code that needs it — code first errors on a missing column; the contract ships **after** the last reader is gone. Back out by a forward fix: restoring a backup discards every write since it (RD ch4).
 
+When the schema change serves a change to what users see, the expand and backfill are preparation and ship early, so the cutover carries no lock or long copy; the step that changes what users see lands with the rest of that change (`${CLAUDE_PLUGIN_ROOT}/skills/brief/SKILL.md` → *Cadence is yours*).
+
 When exactly one deployable reads the database and it migrates on deploy, the whole sequence can land in one release. Anything else — a second app, a worker on its own deploy, a desktop build in users' hands — gets the transition window.
 
 ## Keeping two shapes in sync
