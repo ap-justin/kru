@@ -77,9 +77,9 @@ touches what the thing says or does: the standard is the answer, so cite it in t
 Going live with a change to how existing behavior works is a one-way door, taken once: its slices
 build on a staging branch and reach users together at cutover, never beside the old behavior
 (`skills/brief/SKILL.md` → *Cadence is yours*). Code added in case the main path fails (a guard for
-a rare case, a fallback, retry, failover or reconciliation) waits until the main path is reliable
-and passes `${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md` → *Edge-case guards and backup
-paths* before a brief carries it. One that check doesn't drop is a product call even though the
+a rare case, a fallback, retry, failover or reconciliation) comes only once the main path is
+reliable, and passes `${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md` →
+*Edge-case guards and backup paths* before a brief carries it. One that check doesn't drop is a product call even though the
 edit is a two-way door, and reaches the user with its cost.
 
 **A question never parks work it doesn't touch.** When a message carries a question, everything the
