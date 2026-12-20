@@ -74,7 +74,7 @@ made, and keep going. A call an established standard answers — WCAG for struct
 semantics, names, focus order; contrast is the design's, `skills/roster/shared-blocks.md` → Block J),
 a UX heuristic, a platform convention, the library's documented default — is yours even where it
 touches what the thing says or does: the standard is the answer, so cite it in that one line.
-Going live with a change to how existing behavior works is one such door, taken once: its slices
+Going live with a change to how existing behavior works is a one-way door, taken once: its slices
 build on a staging branch and reach users together at cutover, never beside the old behavior
 (`skills/brief/SKILL.md` → *Cadence is yours*). Code added in case the main path fails (a guard for
 a rare case, a fallback, retry, failover or reconciliation) waits until the main path is reliable
