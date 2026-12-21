@@ -121,7 +121,7 @@ a written guarantee policy, a certification, a citable study or dataset.
 A declined claim with an unlock path is an action item for the client;
 without one it's a dead end.
 
-**Superlatives come from others.** Write "best", "fastest" or "favorite" only inside a named source's words, attributed (the critic and outlet, the customer and company). Quote a real quote as written, rough edges included. A self-awarded superlative is discounted, and a polished quote reads as invented.
+**Superlatives come from others or from a checkable fact.** Write "best", "fastest" or "favorite" inside a named source's words, attributed (the critic and outlet, the customer and company), or as a narrow superlative the next line proves ("The only ferry to the island in winter"). Quote a real quote as written, rough edges included. A self-awarded broad superlative is discounted, and a polished quote reads as invented.
 
 ---
 
@@ -198,7 +198,7 @@ A question in the reader's voice followed by what to do is fine (see Be Direct).
 Analogies make abstract concepts concrete and memorable.
 
 ### Pepper in Humor (When Appropriate)
-Puns and wit make copy memorable when they fit the brand and don't cost clarity. Point the joke at yourselves, never at the customer. Spend it in asides and microcopy, not at the end of every paragraph. On a serious purchase (money, health), keep it to the microcopy: a joke near someone's money worry costs trust.
+Puns and wit make copy memorable when they fit the brand and don't cost clarity. Point the joke at yourselves, never at the customer. Spend it in asides and microcopy, not at the end of every paragraph. On a serious purchase (money, health), keep it out of the hero, the prices, the FAQ and every error: a joke near someone's money worry costs trust.
 
 ---
 
@@ -245,14 +245,14 @@ Puns and wit make copy memorable when they fit the brand and don't cost clarity.
 | Objection Handling | FAQ, comparisons, guarantees |
 | Final CTA | Say one new thing (a fact the page earned, a time or price, a low-pressure exit), the CTA, risk reversal |
 
-The close's heading never repeats its own button or the heading above it.
+The close's heading never only restates its own button, and never repeats the heading above it.
 
 ### Section Headings
 
 - Two headings on a page never share a key phrase, and neighbours never share a noun: an echo reads as a list.
 - Mix the shapes (a claim, a verb and its object, a real figure, a plain label with a claim line under it). Headings that all share one shape read as a form.
 - Questions belong in the FAQ, the close, or once as a set-up for a short answer; never a run of them.
-- Read the headings alone, in order: they should make the argument. The join test is in `landing-page` → *3. Attach proof to the claim it clears*.
+- Read the headings alone, in order: they should make the argument. A plain label heading is read as the claim line under it. The join test is in `landing-page` → *3. Attach proof to the claim it clears*.
 
 **For detailed section types and page templates**: See [references/copy-frameworks.md](references/copy-frameworks.md)
 
@@ -302,6 +302,7 @@ Examples:
 - Clear path to try or buy
 
 ### About Page
+- Every moment, anecdote, name and number comes from the brief; a missing one is `[NEED: founder story]`, never written
 - Start in a moment (the first market stall, the day the oven arrived), not a thesis
 - Anecdotes or a timeline, never value pillars: "Our values: quality, community, passion" is the weakest about page there is
 - Keep failure and luck in when the brief has them

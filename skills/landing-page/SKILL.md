@@ -49,7 +49,7 @@ A page is a chain of assertions, and a claim lands only if the claims it depends
 1. List the claims the CTA needs accepted, in dependency order — *this problem costs me something* → *it is solvable* → *solvable this way* → *by this product* → *for someone like me* → *at acceptable risk*. Drop the links this visitor already grants (step 1 told you which).
 2. Against each claim, name the objection that blocks it and the **one** piece of evidence that clears it.
 3. That ordering is the section order. A claim with no dependants and no objection is not a section.
-4. **The join test.** Read the headings alone, in order. Between each pair one word must fit: *so*, *but*, *then*, *which means*. Where only *and* fits, the two are a list, not an argument: reorder, merge, or give the second a reason to follow the first.
+4. **The join test.** Read the headings alone, in order; a plain label heading is read as the claim line under it. Between each pair one word must fit: *so*, *but*, *then*, *which means*. Where only *and* fits, the two are a list, not an argument: reorder, merge, or give the second a reason to follow the first.
 
 **The proof sits in the section that asserts the claim**, not in a proof block elsewhere on the page. A logo bar at position 2 backs no claim — nothing has been asserted yet — and a testimonial three sections downstream of the benefit it evidences arrives after the reader already decided. `cro` → *5. Trust Signals and Social Proof* carries the types and the one-clause placement rule; this is the rule underneath it.
 

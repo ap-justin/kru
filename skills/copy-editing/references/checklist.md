@@ -61,7 +61,7 @@ Decide what you were handed before running any sweep. The mode sets how much you
 - [ ] Claims are substantiated
 - [ ] Social proof is specific and attributed
 - [ ] Numbers and stats have sources
-- [ ] No unearned superlatives; a superlative appears only in a named source's words
+- [ ] No unearned superlatives; a superlative is in a named source's words, or narrow and proved on the page
 
 ## Specificity (Sweep 5)
 

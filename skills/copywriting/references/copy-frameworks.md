@@ -133,7 +133,7 @@ These are starting points. Fill every slot with specifics, and check the result 
 - Each step: action + outcome
 
 **Final CTA Section**
-- A heading that adds something new: a fact the page earned, a time or a price, a low-pressure exit, or the hero's promise back with that new fact. Never the button's own words or the heading above it; saying the same thing twice says nothing
+- A heading that adds something new: a fact the page earned, a time or a price, a low-pressure exit, or the hero's promise back with that new fact. Never only the button's own words, and never the heading above it; saying the same thing twice says nothing
 - Primary CTA
 - Risk reversal (guarantee, free trial)
 

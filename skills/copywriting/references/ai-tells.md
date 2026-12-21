@@ -1,4 +1,4 @@
-<!-- zeugma, virtue words, the footer sign-off and name metaphor, "Most popular", the vocabulary and stock-line additions, the label-heading claim line and *Over-Correction* are adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/copy-tells.md`, `references/copy-moves.md`, `references/copy-voice.md` and the taste-copywriting `SKILL.md`, MIT © 2026 Leonxlnx. -->
+<!-- zeugma, virtue words, the footer sign-off and name metaphor, "Most popular", the vocabulary and stock-line additions, the label-heading claim line and *Over-Correction* are adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/copy-tells.md`, `references/copy-moves.md`, `references/copy-voice.md` and the taste-copywriting `SKILL.md`, MIT © 2026 Leonxlnx. The "theater" dismissal is adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f) → `skill/reference/craft-floor.md`, Apache-2.0. -->
 # AI Tells: The Copy Blacklist
 
 Patterns that make marketing copy read as machine-written. Clients and buyers spot these fast, and a reader who decides a page was generated starts doubting its claims too.
@@ -183,7 +183,7 @@ Calling the same thing a dashboard, an interface, a portal, and a hub in one pag
 | "Effortless" / "in just a few clicks" | The real step count or time: "3 steps, about 4 minutes" |
 | "Join thousands of happy customers" | The real count, logos, or a named quote |
 | "Game-changer" / "this changes everything" | What changes, for whom, by how much |
-| A "Most popular" badge by default on the middle plan | Mark a plan only when sales data says most buyers pick it; readers discount the reflex badge |
+| A "Most popular" badge by default on the middle plan | Say "Most popular" only when sales data shows most buyers pick it; otherwise name who the plan fits ("For teams of 5+"). Readers discount the reflex badge |
 
 ---
 

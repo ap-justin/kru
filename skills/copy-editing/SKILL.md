@@ -375,9 +375,9 @@ Use these for faster reviews when a full seven-sweep process isn't needed.
 
 ### Page-Level Checks
 
-- **Headings read alone.** Read every heading in order with nothing else. They should make the argument (the join test in `landing-page`). Two headings never share a key phrase, neighbours never share a noun, and they don't all have one shape.
+- **Headings read alone.** Read every heading in order with nothing else. They should make the argument (the join test in `landing-page`); a plain label heading is read as the claim line under it. Two headings never share a key phrase, neighbours never share a noun, and they don't all have one shape.
 - **One wording per fact.** An opening time, a price or an address has one value and one wording everywhere it repeats. Two wordings read as two facts, and one of them goes stale.
-- **Superlatives are attributed.** "Best" or "favorite" only in a named source's words, quoted as written.
+- **Superlatives are attributed or proved.** "Best" or "favorite" only in a named source's words, quoted as written, or narrow and proved by the line beside it.
 
 ### AI-Tell Check
 
