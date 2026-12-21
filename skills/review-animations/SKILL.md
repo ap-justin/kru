@@ -10,7 +10,8 @@ disable-model-invocation: true
      User-invoked motion audit; the build-side pack rides ambiently with the UI component builders (`react-ui-builder`/`svelte-ui-builder`).
      **Local deviation:** `STANDARDS.md` and the shorthand lines here are adapted to `skills/motion/` (see the note at the top of `STANDARDS.md`); re-apply after a re-sync.
      **Local deviation:** upstream's *Initial Response* greeting and its closing aiforui.dev docs link are dropped; `../choreograph/SKILL.md`
-     points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`, where Kru carries that skill.
+     points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`, where Kru carries that skill; the Radix origin variable
+     stays beside Base UI's in the table (upstream dropped it; `motion` still covers Radix).
      Otherwise verbatim; re-sync: re-download from https://raw.githubusercontent.com/emilkowalski/skills/main/skills/review-animations/. -->
 
 # Reviewing Animations
@@ -93,7 +94,7 @@ A single markdown table. One row per issue. Never a "Before:/After:" list.
 | `transition: all 300ms` | `transition: transform 200ms var(--ease-out)` | Specify exact properties; `all` animates unintended properties off-GPU |
 | `transform: scale(0)` | `transform: scale(0.95); opacity: 0` | Nothing appears from nothing — `scale(0)` looks like it came from nowhere |
 | `ease-in` on dropdown | `ease-out` + custom curve | `ease-in` delays the moment the user watches most; feels sluggish |
-| `transform-origin: center` on popover | `var(--transform-origin)` (Base UI) | Popovers scale from their trigger, not center (modals are exempt) |
+| `transform-origin: center` on popover | `var(--radix-popover-content-transform-origin)` (Radix) or `var(--transform-origin)` (Base UI) | Popovers scale from their trigger, not center (modals are exempt) |
 
 ### Part 2 — Verdict
 

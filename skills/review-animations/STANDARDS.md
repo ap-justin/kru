@@ -9,7 +9,7 @@ The precise values, curves, and rules behind the review. Cite these in findings 
      theme-switch suppression) and the `will-change` containing-block note in *Performance*; (3) the Low Power Mode line in *Debugging*,
      adapted from `vercel-labs/web-interface-guidelines` (sha 434b7f9, MIT © 2025 Vercel Labs); (4) the Radix origin variable stays
      (upstream dropped it; `skills/motion/` still covers Radix); (5) the *Performance* first bullet keeps Kru's `filter` allowance;
-     (6) `../choreograph/SKILL.md` points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`; (7) the exit-focus line in *Accessibility*, adapted from `jakubkrehel/make-interfaces-feel-better` (sha 2a1d3af, MIT © 2026 Jakub Krehel). The value set here is `motion`'s. -->
+     (6) `../choreograph/SKILL.md` points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`; (7) the exit-focus line in *Accessibility*, adapted from `jakubkrehel/make-interfaces-feel-better` (sha 2a1d3af, MIT © 2026 Jakub Krehel); (8) the hover example moves a child and the stagger example keeps its hidden state in the keyframe, matching `motion`. The value set here is `motion`'s. -->
 
 
 ## Should it animate? (frequency table)
@@ -168,10 +168,10 @@ When a crossfade shows two overlapping states despite tuning easing/duration, ad
 Stagger group entrances; 30–80ms between items. Longer delays feel slow. Stagger is decorative — never block interaction while it plays. For group entrances, follow `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md` (one entrance per container, non-uniform delays).
 
 ```css
-.item { opacity: 0; transform: translateY(8px); animation: fadeIn 300ms var(--ease-out) forwards; }
+.item { animation: fadeIn 300ms var(--ease-out) both; } /* hidden state in the keyframe, never the base rule */
 .item:nth-child(2) { animation-delay: 50ms; }
 .item:nth-child(3) { animation-delay: 90ms; }
-@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } }
 ```
 
 ## Accessibility
@@ -182,7 +182,7 @@ Stagger group entrances; 30–80ms between items. Longer delays feel slow. Stagg
 }
 @keyframes fade { from { opacity: 0; } }
 @media (hover: hover) and (pointer: fine) {
-  .element:hover { transform: scale(1.05); } /* gate hover motion — touch fires false hovers on tap */
+  .element:hover .element-surface { transform: scale(1.05); } /* move a child, not the hovered box; gate hover motion — touch fires false hovers on tap */
 }
 ```
 

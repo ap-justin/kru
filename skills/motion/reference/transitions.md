@@ -1,4 +1,5 @@
 <!-- the base-rule paragraph under *Interruptible animations* is adapted from `jakubkrehel/make-interfaces-feel-better` (main, sha 2a1d3affe5ba207b68e084feef52b3254e9f7485) → `animations.md`, MIT © 2026 Jakub Krehel. -->
+<!-- the hover rule under *High-frequency motion* (move a child, not the hovered box) is adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0. -->
 <!-- *Test it by interrupting it* is adapted from `emilkowalski/skills` (main, sha 82d613b20ae1ef6e8c1951232d8f8edabf784f95) → `skills/interrupt-ui/SKILL.md`, MIT © 2026 Emil Kowalski. -->
 # Transitions
 
@@ -50,7 +51,7 @@ Slow the animation in DevTools' Animations panel, then interrupt it at about 30%
 | Jumps to fully open, then closes | `@keyframes` start from their first frame | A transition between two states, with `@starting-style` or a `data-mounted` attribute for the entry |
 | Restarts from zero on every click | A changing `key`, or `initial` values applied again | Keep the element mounted and change its state |
 | Clicks do nothing until it finishes | An `isAnimating` guard or a disabled trigger | Delete the guard |
-| New content waits for the old to leave | `AnimatePresence mode="wait"` | `mode="popLayout"` or `"sync"` |
+| New content waits for the old to leave | `AnimatePresence mode="wait"` | `mode="popLayout"`; `wait` stays for two dense views in a container that resizes both ways ([choreography.md](choreography.md#sequence-when-to-wait)) |
 | The page stays blocked after closing | The overlay catches clicks while it fades | `pointer-events: none` as soon as closing starts |
 | Disappears, or stays, after quick toggles | A stale timeout or `animationend` still fires | Cancel it on every change and check the current state before unmounting |
 | A drawer stops dead when grabbed or released | A fixed duration that starts from zero speed | A spring from the current position and velocity |
@@ -201,7 +202,7 @@ That covers the OS-level change. An in-app toggle needs the same steps around it
 }
 ```
 
-A hover that moves something moves a child, never the hovered element's own box: `.card:hover .card-surface { transform: translateY(-2px) }`. Lifting the element itself moves its hit area, so a pointer near the edge falls off, the hover ends and it flickers. A preview delay sits on entering the hover only, so leaving is immediate.
+A hover that moves something moves a child, never the hovered element's own box: `.row:hover .row-chevron { transform: translateX(2px) }`. Moving the element itself moves its hit area, so a pointer near the edge falls off, the hover ends and it flickers. A preview delay sits on entering the hover only, so leaving is immediate; a hover submenu is the exception and keeps a short close delay, so a diagonal move to it doesn't close it.
 
 ## Reduced-motion fallback
 

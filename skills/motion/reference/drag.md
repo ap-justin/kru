@@ -1,3 +1,4 @@
+<!-- *Clean up an interrupted drag* is adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0; the rest of this file is credited in `../SKILL.md`'s header. -->
 # Drag and gestures
 
 Recipes for a drag that snaps, actions revealed by distance, the physics of a gesture and Motion's gesture props. The single-pointer alternative every drag needs belongs to `accessibility-review`.

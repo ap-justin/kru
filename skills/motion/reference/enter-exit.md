@@ -1,4 +1,4 @@
-<!-- the stagger gaps defer to `choreography.md` (`emilkowalski/skills` sha 82d613b). The wrapper for a positioning transform (*Origin from the trigger*) and the closed panel leaving the focus order (*Exit animations*) are adapted from `jakubkrehel/make-interfaces-feel-better` (main, sha 2a1d3affe5ba207b68e084feef52b3254e9f7485) → `animations.md`, MIT © 2026 Jakub Krehel. *Reveal on scroll* is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/motion.md`, MIT © 2026 Leonxlnx; its timings are not taken. -->
+<!-- the stagger gaps defer to `choreography.md` (`emilkowalski/skills` sha 82d613b). The wrapper for a positioning transform (*Origin from the trigger*) and the closed panel leaving the focus order (*Exit animations*) are adapted from `jakubkrehel/make-interfaces-feel-better` (main, sha 2a1d3affe5ba207b68e084feef52b3254e9f7485) → `animations.md`, MIT © 2026 Jakub Krehel. Content visible at rest (*Enter animations*) is adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0. *Reveal on scroll* is adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/motion.md`, MIT © 2026 Leonxlnx; its timings are not taken. -->
 # Enter and exit animations
 
 Recipes for staged entrances and the exits that follow them. For interactive state feedback see [transitions.md](transitions.md), and for icon swaps see [icon-transitions.md](icon-transitions.md).
@@ -130,7 +130,7 @@ A reveal on scroll is an entrance that waits for the reader, so it carries the s
 - **A scroll-linked fade never starts invisible.** With `animation-timeline: view()` the reader can stop scrolling halfway through the range, so the first keyframe stays readable.
 - **Final figures are in the HTML.** A number that counts or a bar that fills on reveal has its end value in the markup, so the page without the script states the true figure.
 
-Under reduced motion, skip the hidden state entirely. Whether a block should reveal at all is the [frequency question](../SKILL.md#how-often-it-is-seen-decides-whether-it-moves): a reveal on every section is not an authored moment. A section held while the page scrolls is [scroll.md](scroll.md).
+Under reduced motion, drop the travel and the clip; the block fades in on opacity alone. Whether a block should reveal at all is the [frequency question](../SKILL.md#how-often-it-is-seen-decides-whether-it-moves): a reveal on every section is not an authored moment. A section held while the page scrolls is [scroll.md](scroll.md).
 
 ## Origin from the trigger
 

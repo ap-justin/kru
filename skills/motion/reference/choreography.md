@@ -1,11 +1,12 @@
 <!-- vendored from `emilkowalski/skills` (main, sha 82d613b20ae1ef6e8c1951232d8f8edabf784f95) → `skills/choreograph/SKILL.md`,
      MIT © Emil Kowalski (`../LICENSE-emilkowalski`). Adapted: the frontmatter, the *Initial Response* greeting, the
      repository-content hard rule (the seat's own rules carry it) and the docs link are dropped; sibling routes `animate` →
-     `motion`, `remove-animations` → `improve-animations`; `RECIPES.md` → `choreography-recipes.md`. Values are Emil's, the
-     set `motion` already uses. -->
+     `motion`, `remove-animations` → `improve-animations`; `RECIPES.md` → `choreography-recipes.md`. Kru edits, keep on re-sync: bounce stays in `motion`'s 0.1–0.3 range
+     (*Step 4*), an attention loop stops or offers a pause (*Attention Loops*), and the should-it-animate route points at
+     `motion`. The 100–150ms marketing stagger stays: `motion` limits product UI to 30–80ms. -->
 # Choreographing motion
 
-This file handles the relationships *between* animations: order, overlap, timing and stillness. A single animation's easing, duration and origin belong to `${CLAUDE_PLUGIN_ROOT}/skills/motion/SKILL.md`. Whether something should animate at all is `find-animation-opportunities` or `improve-animations`. Once two or more things move in response to the same event, the decisions here apply.
+This file handles the relationships *between* animations: order, overlap, timing and stillness. A single animation's easing, duration and origin belong to `${CLAUDE_PLUGIN_ROOT}/skills/motion/SKILL.md`. Whether something should animate at all is `motion`'s frequency rule. Once two or more things move in response to the same event, the decisions here apply.
 
 ## Operating Posture
 
@@ -91,7 +92,7 @@ Each supporting animation hooks onto a specific moment of the lead: its start, i
 Fixed timing is wrong when the size of the change varies:
 
 - **Scale the duration by distance.** When a container resizes between views, a big jump needs the full fade. A tiny jump with the same fade looks like a flicker. Derive the duration from the delta and clamp it (`clamp(0.15s, Δheight / 500, 0.27s)`). See [choreography-recipes.md](choreography-recipes.md#together-crossfade-views-in-a-resizing-container).
-- **Scale the bounce by size.** Smaller elements need more bounce to read as alive. A large view with the same bounce takes longer to settle and looks faster or heavier than the rest. Tune the bounce per state.
+- **Scale the bounce by size.** Smaller elements need more bounce to read as alive, within `motion`'s 0.1–0.3 range and only where `motion` allows a spring. A large view with the same bounce takes longer to settle and looks faster or heavier than the rest. Tune the bounce per state.
 - **When there's a small, finite number of states, hardcode the values per transition.** A dozen hand-tuned transitions beat a clever formula you can't fine-tune. Reach for a formula only when there are too many states to tune by hand.
 
 ## Step 5 — Direction and Exits
@@ -111,7 +112,7 @@ A sequence has more states than a single animation. Test each of these:
 
 ## Attention Loops
 
-An idle animation that invites interaction (a hand that occasionally taps, an icon that wiggles) waits a few seconds before the first run (~2.5s) and repeats rarely (`repeatDelay` ~6s). It stops while the user is interacting, and resumes only after the interaction's reset has finished.
+An idle animation that invites interaction (a hand that occasionally taps, an icon that wiggles) waits a few seconds before the first run (~2.5s) and repeats rarely (`repeatDelay` ~6s). It stops while the user is interacting, and resumes only after the interaction's reset has finished. It stops for good within 5 seconds of its first run unless the page offers a pause control (WCAG 2.2.2), and never runs under reduced motion.
 
 ## Reduced Motion
 

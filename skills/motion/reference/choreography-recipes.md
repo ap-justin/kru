@@ -1,5 +1,8 @@
 <!-- vendored from `emilkowalski/skills` (main, sha 82d613b20ae1ef6e8c1951232d8f8edabf784f95) → `skills/choreograph/RECIPES.md`,
-     MIT © Emil Kowalski (`../LICENSE-emilkowalski`). Verbatim apart from the link to its parent file. -->
+     MIT © Emil Kowalski (`../LICENSE-emilkowalski`). Kru edits, keep on re-sync: the link to its parent file; the curves
+     mapped to `motion`'s tokens (`ease` → `--ease-out`, `[0.25, 1, 0.5, 1]` → `[0.23, 1, 0.32, 1]`, the draw curve →
+     `--ease-in-out`); the step swap's `bounce: 0` spring → a tween; `useRef` given its initial value; bounce held to
+     `motion`'s 0.1–0.3. -->
 # Choreography Recipes
 
 Copy-ready patterns for the relationships in [choreography.md](choreography.md). The values are starting points, so tune them on a recording.
@@ -19,7 +22,7 @@ For one-shot entrances (a hero, a personal site intro). Each element carries its
 
 ```css
 .stagger > * {
-  animation: enter 0.6s ease both;
+  animation: enter 0.6s var(--ease-out) both;
   animation-delay: var(--delay, 0ms);
 }
 
@@ -119,7 +122,7 @@ The container's height and the content swap are one object: same duration, same 
 import useMeasure from "react-use-measure";
 
 const [ref, bounds] = useMeasure();
-const prevHeight = useRef<number>();
+const prevHeight = useRef<number | undefined>(undefined);
 
 // The fade duration scales with how far the container moves
 const fadeDuration = useMemo(() => {
@@ -136,7 +139,7 @@ const fadeDuration = useMemo(() => {
 
 <motion.div
   animate={{ height: bounds.height }}
-  transition={{ duration: 0.27, ease: [0.25, 1, 0.5, 1] }}
+  transition={{ duration: 0.27, ease: [0.23, 1, 0.32, 1] }}
   style={{ overflow: "hidden" }}
 >
   <div ref={ref}>
@@ -171,7 +174,7 @@ const variants = {
   exit: (d: number) => ({ x: `${-110 * d}%`, opacity: 0 }),
 };
 
-<MotionConfig transition={{ type: "spring", duration: 0.5, bounce: 0 }}>
+<MotionConfig transition={{ duration: 0.3, ease: [0.77, 0, 0.175, 1] }}>
   <AnimatePresence mode="popLayout" initial={false} custom={direction}>
     <motion.div
       key={step}
@@ -196,11 +199,11 @@ For small containers or similar views, swap the 110% slide for a crossfade with 
 
 ```css
 .square {
-  animation: draw 0.6s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  animation: draw 0.6s var(--ease-in-out) forwards;
 }
 
 .checkmark {
-  animation: draw 0.4s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  animation: draw 0.4s var(--ease-in-out) forwards;
   animation-delay: 0.5s; /* just before the square's 0.6s ends */
 }
 
@@ -217,7 +220,7 @@ With `pathLength="100"` on both paths, `stroke-dasharray: 100; stroke-dashoffset
 
 1. Render the active view twice. Copy A animates only the **enter**. Copy B is `position: absolute`, sits at `opacity: 0`, and only becomes visible while **exiting**: its exit is a keyframe that starts at `opacity: 1` and fades out.
 2. Give the exiting copy its own transform depending on where the container is going. Scale it up if the next state is larger and down if it's smaller, with `scaleX` pulling it toward the center when the container narrows so it doesn't bleed out of the edges.
-3. With a handful of states, hardcode these values (and the spring bounce) per state pair, and pass them through `custom`. Smaller states get more bounce.
+3. With a handful of states, hardcode these values (and the spring bounce) per state pair, and pass them through `custom`. Smaller states get more bounce, within `motion`'s 0.1–0.3.
 
 ## Carry: steer a shared layout animation through its parent
 

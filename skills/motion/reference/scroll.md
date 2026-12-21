@@ -21,9 +21,11 @@ A stage that holds a section in place while the page scrolls, stepping through a
 Write the plain layout first: the steps as ordinary stacked sections, every line set and every picture shown. Layer the stage on only under a class the script sets on `<html>`, and only at `768px` wide and up with a fine pointer and no reduced motion:
 
 ```css
-@media (min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html.motion-ready .stage { /* sticky frame and scroll-driven steps */ }
+@supports (animation-timeline: view()) {
+  @media (min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html.motion-ready .stage { /* sticky frame and scroll-driven steps */ }
+  }
 }
 ```
 
-On a phone, a touch screen, under reduced motion or without the script, the reader gets the stacked sections, which is also what print and crawlers see. The same guard as [enter-exit.md](enter-exit.md#reveal-on-scroll) applies to every state the stage hides.
+On a phone, a touch screen, under reduced motion, in a browser without scroll-driven animation or without the script, the reader gets the stacked sections, which is also what print and crawlers see. The same guard as [enter-exit.md](enter-exit.md#reveal-on-scroll) applies to every state the stage hides.

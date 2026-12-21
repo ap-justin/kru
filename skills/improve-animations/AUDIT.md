@@ -7,7 +7,7 @@ The eight audit categories, what to look for in each, and the exact target value
      hardware accelerated, motion.dev/docs/performance: never plan a `transform`-string rewrite); (2) `will-change` and Motion-library
      rules added from `skills/motion/` in categories 4, 5 and 6; (3) the Radix origin variable stays (upstream dropped it;
      `skills/motion/` still covers Radix); (4) category 5's first bullet keeps Kru's `filter` allowance; (5) `../choreograph/SKILL.md`
-     points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`. The value set here is `motion`'s. -->
+     points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`; (6) the hover example moves a child, matching `motion`. The value set here is `motion`'s. -->
 
 
 ## 1. Purpose & frequency
@@ -99,7 +99,7 @@ Hunt for: `transition: all`, animated layout properties, Motion shorthand props 
 }
 @keyframes fade { from { opacity: 0; } }
 @media (hover: hover) and (pointer: fine) {
-  .element:hover { transform: scale(1.05); } /* touch fires false hovers on tap */
+  .element:hover .element-surface { transform: scale(1.05); } /* move a child, not the hovered box; touch fires false hovers on tap */
 }
 ```
 

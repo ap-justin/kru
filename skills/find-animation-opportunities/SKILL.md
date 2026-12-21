@@ -10,7 +10,8 @@ user-invocable: false
      Carried ambiently by the UI component builders (`react-ui-builder`/`svelte-ui-builder`) — build-side motion craft.
      Kept verbatim; re-sync: re-download from https://raw.githubusercontent.com/emilkowalski/skills/main/skills/find-animation-opportunities/.
      description trimmed locally — keep on re-sync. Also local, keep on re-sync: the *Initial Response* greeting and the
-     closing docs link are dropped, and the choreograph link points at `motion`'s copy. -->
+     closing docs link are dropped, the choreograph link points at `motion`'s copy, and the Radix origin variable stays
+     beside Base UI's (upstream dropped it; `motion` still covers Radix). -->
 
 # Finding Animation Opportunities
 
@@ -89,7 +90,7 @@ Sweep for these seams — each is a known class of genuine opportunity:
 - List items added/removed with no bridge (and the list isn't high-frequency) → enter/exit transitions; CSS transitions, not keyframes, so rapid triggers retarget smoothly
 
 **Missing spatial story**
-- Panels, popovers, menus that appear with no connection to their trigger → scale in with `transform-origin` at the trigger (Base UI: `var(--transform-origin)`); modals are exempt — they stay centered
+- Panels, popovers, menus that appear with no connection to their trigger → scale in with `transform-origin` at the trigger (Radix: `var(--radix-popover-content-transform-origin)`; Base UI: `var(--transform-origin)`); modals are exempt — they stay centered
 
 **Group entrances**
 - A grid or list that pops in all at once on a page users see occasionally → 30–80ms stagger, non-uniform, one entrance per container (see `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`); decorative, must never block interaction

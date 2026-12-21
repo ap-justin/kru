@@ -1,7 +1,9 @@
 <!-- vendored from `emilkowalski/skills` (main, sha 82d613b20ae1ef6e8c1951232d8f8edabf784f95) → `skills/gestures/SKILL.md`,
      MIT © 2026 Emil Kowalski (`../LICENSE-emilkowalski`). Adapted: the frontmatter and the docs link are dropped; the
      `pick-ui-library` pointer is dropped (not carried) and `animation-performance` → `performance.md`. Snap rows (with their
-     tighter `dragElastic: 0.05`) and the velocity and friction recipes stay in `drag.md`. Values are Emil's, the set `motion` already uses. -->
+     tighter `dragElastic: 0.05`) and the velocity and friction recipes stay in `drag.md`. Kru edits, keep on re-sync: the flick
+     threshold is `drag.md`'s 0.11 px/ms, the floating-drawer curve is `--ease-out`, hit targets defer to
+     `accessibility-review`, and a swipe-dismissed element keeps a close button. -->
 # Gesture-driven UI
 
 How to build gestures that feel physical. A gesture is direct manipulation: while the finger is down, the UI is the finger; the moment it lifts, physics takes over. Every rule below follows from that split.
@@ -33,7 +35,7 @@ Is the pointer currently down?
 ### Release phase rules
 
 - **Custom drags finish with a spring, seeded with the gesture's velocity.** The element should leave the finger at the speed it was moving. A fixed-duration ease here makes every fling land identically, which reads as fake.
-- **Dismiss on distance OR velocity.** Passing a distance threshold (~40–50% of travel) dismisses, but so does a fast flick over a short distance. In Motion, read both from `onDragEnd`'s `info.offset` and `info.velocity`. Distance-only thresholds make flicks feel ignored.
+- **Dismiss on distance OR velocity.** Passing a distance threshold ([drag.md](drag.md#gesture-physics)) dismisses, but so does a fast flick over a short distance. In Motion, read both from `onDragEnd`'s `info.offset` and `info.velocity`. Distance-only thresholds make flicks feel ignored.
 - **Bounce belongs only at the end of a drag.** A drag applies force — like throwing a ball at a wall — so a slight bounce on release feels physical. The same element closed by a button press gets **zero** bounce: no force was applied. Keep bounce at 0.1–0.3, and remember bounce scales inversely with element size (smaller elements need more bounce to read the same).
 - **Snap-back is fast.** If the gesture doesn't pass the threshold, return quickly with the spring — a slow snap-back feels like the UI is disagreeing with the user in slow motion.
 
@@ -64,7 +66,7 @@ const y = useMotionValue(0);
   dragElastic={0.2}
   dragMomentum={false}
   onDragEnd={(e, info) => {
-    if (info.offset.y > threshold || info.velocity.y > 500) dismiss();
+    if (info.offset.y > threshold || info.velocity.y > 110 /* px/s: drag.md's 0.11 px/ms */) dismiss();
     else animate(y, 0, { type: 'spring', duration: 0.5, bounce: 0.2, velocity: info.velocity.y });
   }}
 />
@@ -78,8 +80,8 @@ Base UI's Drawer is unstyled, so its motion is yours to write. Use the curve Vau
 
 - A **small floating drawer** (not touching the screen edge) should override to ~200ms — the 500ms iOS timing only reads right on a full-width edge-attached sheet:
   ```css
-  .DrawerPopup    { transition: transform 0.2s cubic-bezier(0.165, 0.84, 0.44, 1); }
-  .DrawerBackdrop { transition: opacity  0.2s cubic-bezier(0.165, 0.84, 0.44, 1); }
+  .DrawerPopup    { transition: transform 0.2s var(--ease-out); }
+  .DrawerBackdrop { transition: opacity  0.2s var(--ease-out); }
   ```
 - **The component must feel like a single entity.** If the drawer opens in 200ms, its height changes and content crossfades must live in the same timing family — one slow sub-animation makes the whole thing feel broken.
 - **No transition while the finger is down.** The popup has `data-swiping` during a drag, so turn the transition off there (`.DrawerPopup[data-swiping] { transition: none; }`), or the drawer trails the finger.
@@ -99,7 +101,8 @@ Hold-to-delete and similar press-and-hold interactions use **`linear`** during t
 Run through this for every gesture you ship:
 
 - **Test on a real phone** — hit the dev server by local IP. Trackpad simulation lies about touch, and a 60Hz desktop monitor hides opacity-transition roughness that a 120Hz phone shows.
-- **Hit targets ≥ 44×44px.** Enlarge small visual targets with an invisible `::before` hitbox instead of growing the layout.
+- **Hit targets at least 24×24px (WCAG 2.5.8), 44×44px where the layout allows** (`accessibility-review` owns the rule). Enlarge small visual targets with an invisible `::before` hitbox instead of growing the layout.
+- **A swipe that dismisses has a button that does the same** (WCAG 2.5.7), so a single tap or a keyboard can close it.
 - **`touch-action`** on the drag axis (`touch-action: pan-x` for a vertical drag, etc.) so the browser doesn't fight the gesture with native scrolling.
 - **Gate hover effects** behind `@media (hover: hover) and (pointer: fine)` — touch fires phantom hovers on tap.
 
