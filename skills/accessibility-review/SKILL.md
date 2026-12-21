@@ -128,7 +128,7 @@ Text must survive 200% resize (1.4.4), and the page must reflow at 320px width w
 | `role="button"` or `role="tab"` with no `onKeyDown` | Use the native element, or implement the APG key map |
 | `tabIndex={1}` or any positive `tabindex` | Fix the DOM order and use `0` |
 | A container that scrolls (`overflow`, `overflow-x` or `overflow-y` set to `auto` or `scroll`, and its content overflows) with no focusable child | `tabindex="0"`, `role="region"` and an accessible name (2.1.1) |
-| A press-and-hold action (`:active` fill, a `pointerdown` timer) with no other path | Let a held Space or Enter run the hold too; screen-reader activation sends one click, so give it a confirm step (2.1.1) |
+| A press-and-hold action (`:active` fill, a `pointerdown` timer) with no other path | Give it a path with no hold: one press of Space or Enter, or one screen-reader click, opens a confirm step. A held key is itself a timing requirement (2.1.1) |
 | `disabled={!isValid}` on a submit button (a recommendation, never `HIGH`) | Keep it enabled and validate on submit |
 | `{msg && <div role="status">`, region mounted with its text | Render the empty region first and update its text |
 | `aria-live="assertive"` on a success toast | `role="status"` |
