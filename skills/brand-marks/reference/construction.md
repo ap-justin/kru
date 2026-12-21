@@ -37,7 +37,7 @@ Render the board to PNG and read it. Check that nothing runs off the board, that
 
 ## At 16 px
 Every symbol, new or kept, is rendered at 16 CSS px on a light and a dark ground before the return, whether or not the kit gets a board.
-- **The opening that identifies the mark keeps about 2 px clear at 16 px.** Measure a diagonal cut across its sides, at right angles to them, not along the horizontal, which overstates the gap. Below that, antialiasing fills the opening and the mark closes into a blob at favicon size. Widen it as an optical correction (`SKILL.md` §3), named in the return.
+- **The opening that identifies the mark keeps about 2 px clear at 16 px.** Measure a diagonal cut across its sides, at right angles to them, not along the horizontal, which overstates the gap. Below that, antialiasing fills the opening and the mark closes into a blob at favicon size. Widen it as an optical correction (`SKILL.md` §3), named in the return, when the change stays small; an opening that needs more is a rebuild on another step of the series.
 - **A part that shrinks to a lone dot at 16 px goes**, under *One silhouette* in `SKILL.md` §3.
 
 ## Return
