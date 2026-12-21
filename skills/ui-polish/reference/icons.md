@@ -50,7 +50,7 @@ Draw every icon with `currentColor` and let CSS state drive the color. Strip har
 
 ```html
 <!-- Tailwind, with the project's token names -->
-<button class="text-icon-muted hover:text-icon-strong aria-pressed:text-icon-active disabled:text-icon-disabled">
+<button aria-label="Bookmark" class="text-icon-muted hover:text-icon-strong aria-pressed:text-icon-active disabled:text-icon-disabled">
   <BookmarkIcon />
 </button>
 ```
@@ -63,7 +63,7 @@ An icon drawn from a sprite with `<use href="#icon-name">` renders its paths in 
 <symbol id="icon-bookmark" viewBox="0 0 24 24">
   <path stroke="currentColor" fill="none" d="…" />
 </symbol>
-<button class="icon-button"><svg width="20" height="20"><use href="#icon-bookmark" /></svg></button>
+<button class="icon-button" aria-label="Bookmark"><svg width="20" height="20" aria-hidden="true"><use href="#icon-bookmark" /></svg></button>
 ```
 
 ## Outline default, fill active

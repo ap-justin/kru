@@ -64,15 +64,15 @@ Map heading levels to descending steps of the scale, so a subordinate heading ne
 
 ## Line-height by role
 
-Display text `1.1`, headings `1.2`–`1.3`, body copy `1.5`–`1.6`. Use unitless values so line-height scales with the font size; a fixed `24px` does not. Line-height falling as size grows and opening as the measure widens is the relation `composition` → `reference/text.md` keeps; these are its values.
+Display text `1.1` (a short display line past about `80px` can close further, [display sizes](reference/spacing-and-sizing.md#display-sizes)), headings `1.2`–`1.3`, body copy `1.5`–`1.6`. Use unitless values so line-height scales with the font size; a fixed `24px` does not. Line-height falling as size grows and opening as the measure widens is the relation `composition` → `reference/text.md` keeps; these are its values.
 
-Light text on a dark surface reads thinner and tighter: give it a little more line-height and tracking, and one weight step more.
+Light text on a dark surface reads thinner and tighter: where the design authored no dark type bundle, give it a little more line-height and tracking, and one weight step more when the face needs it. The dark bundle, where it exists, wins.
 
 Tight line-height is for short text. Anything that wraps to three or more lines needs at least `1.4`, even in a height-constrained row. See the [card description example](reference/spacing-and-sizing.md#line-height-for-wrapping-text).
 
 ## Letter-spacing by size
 
-Headings at `24px` and up take `-0.01em` to `-0.02em`, tightening as they grow: past about `64px`, `-0.02em` to `-0.04em`, since a face's spacing is drawn for text sizes and its gaps open visibly at display size. Uppercase labels at `14px` or smaller take `0.05em`. Body copy stays at `0`. Use `em` so tracking scales with the size. Which text takes tracking at all is the relation in `composition` → `reference/text.md`.
+Headings at `24px` and up take `-0.01em` to `-0.02em`, tightening as they grow: past about `64px`, `-0.02em` to `-0.04em` (a short line past about `80px` can go further, [display sizes](reference/spacing-and-sizing.md#display-sizes)), since a face's spacing is drawn for text sizes and its gaps open visibly at display size. Uppercase labels at `14px` or smaller take `0.05em`. Body copy stays at `0` on light surfaces. Use `em` so tracking scales with the size. Which text takes tracking at all is the relation in `composition` → `reference/text.md`.
 
 Kerning is built into the font and on by default. `font-kerning: none` is never a fix.
 

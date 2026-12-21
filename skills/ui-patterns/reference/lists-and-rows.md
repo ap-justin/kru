@@ -175,7 +175,7 @@ The focus ring moves to the card, since the link's own box is just the title.
 ## "Open now" is computed in the business's time zone
 
 **Trigger:** an open or closed status, a countdown to closing, or today marked in a list of opening hours.
-**Pattern:** compute the status from the current time in the business's own time zone (`Intl.DateTimeFormat` with `timeZone`), on the client at view time. A page served from a cache can't compute it, so it shows the hours alone.
+**Pattern:** compute the status from the current time in the business's own time zone (`Intl.DateTimeFormat` with `timeZone`), on the client at view time. A page with no client script (an email, a static export) can't compute it, so it shows the hours alone.
 **Default it corrects:** `new Date().getHours()` compared to the hours in the visitor's own zone, or a status baked into a static page at build time.
 **Why:** a visitor in another zone, or reading a cached page, is told a closed shop is open, and the status is a fact they travel on.
 

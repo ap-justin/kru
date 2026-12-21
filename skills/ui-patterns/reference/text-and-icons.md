@@ -166,7 +166,7 @@
 **Pattern:** for a block, an icon-only button in its top-right corner, inside the block's edge; for one value, an icon-only button directly after it. The same placement on every screen.
 **Default it corrects:** a text "Copy" button under the block, and a different spot on each screen, because each screen decided afresh.
 **Why:** a button inside the block shows what it copies, and one place becomes a habit.
-**Applies when:** always. The press reports its outcome on the button itself (`forms-and-mutations.md`), and its name states the target (`lists-and-rows.md`, per-row labels). The check glyph appears only after `navigator.clipboard.writeText` resolves; a denied or failed write shows no success and leaves the value selectable for a manual copy. The button's name stays "Copy", and "Copied" goes to the page's status region. A second press cancels the pending reset, a result from an older press is ignored, and the timer is cleared on unmount, so a quick double copy never ends with the icon reset early or stuck on the check.
+**Applies when:** always. The press reports its outcome on the button itself (`forms-and-mutations.md`), and its name states the target (`lists-and-rows.md`, per-row labels). The check glyph appears only after `navigator.clipboard.writeText` resolves; a denied or failed write shows no success and leaves the value selectable for a manual copy. The button's name never flips to "Copied"; the outcome goes to the page's status region. A second press cancels the pending reset, a result from an older press is ignored, and the timer is cleared on unmount, so a quick double copy never ends with the icon reset early or stuck on the check.
 
 ## A control shows only where its promise is true
 

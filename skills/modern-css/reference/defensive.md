@@ -41,7 +41,7 @@ Default it corrects: a dropdown, tooltip or menu rendered inside an `overflow: h
 Default it corrects: a dialog body, drawer or carousel whose scroll, once it hits the end, scrolls the page behind it. Fix: `overscroll-behavior: contain` on the inner scroller.
 
 **Removing the page's rubber-band is scoped to a fine pointer.**
-Default it corrects: `html { overscroll-behavior: none }` for every device, which also kills pull-to-refresh and swipe-back on touch. Fix: wrap it in `@media (pointer: fine)`, and test a touch laptop before shipping it.
+Default it corrects: `html { overscroll-behavior: none }` for every device, which also kills pull-to-refresh and swipe-back on touch. Fix: wrap it in `@media (pointer: fine)`, and test a touch laptop before shipping it. On a desktop it still disables trackpad swipe navigation; use `overscroll-behavior-y` where only the vertical bounce should go.
 
 **A sticky header sets the page's scroll padding.**
 Default it corrects: anchor links and keyboard focus landing under the header, which fails WCAG 2.4.11 (Focus Not Obscured). Fix: `html { scroll-padding-block-start: <header height> }`, from the same token the header's height uses.

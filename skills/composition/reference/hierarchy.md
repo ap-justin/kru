@@ -11,7 +11,7 @@
 
 **Default it corrects:** every button drawn at the same solid emphasis, or a destructive action given the loudest style on a page where it is not the main task.
 **Rule:** primary — the solid, highest-emphasis treatment, on the one action the eye should find first; with no dominant action, nothing is primary. The count and its zero case are `ux-principles` → *One action wears the primary style per screen*. Secondary — clear but quieter (the system's outline or low-emphasis variant). Tertiary — link-weight, discoverable, unobtrusive. A destructive action off the main path takes a secondary or tertiary treatment; it becomes primary inside the confirm that asks about it.
-**Check:** count distinct actions styled primary per view; the answer is at most one. One action repeated per item — *Add to cart* on every card, *Choose* per pricing tier — counts once. Apart from that, one action appears at most twice on a screen, both copies in the same words to the same address; three read as three actions. A sticky copy is hidden and `inert` while its twin is in view.
+**Check:** count distinct actions styled primary per view; the answer is at most one. One action repeated per item — *Add to cart* on every card, *Choose* per pricing tier — counts once. Apart from that, one action appears at most twice on a screen, both copies in the same words to the same address; three read as three actions. A sticky copy's behaviour is `ui-patterns` → `reference/forms-and-mutations.md` → *A sticky action bar on a phone never doubles or covers what it repeats*.
 
 ## Text emphasis spends a size step and a colour step before weight
 
@@ -40,7 +40,7 @@
 
 **Default it corrects:** an `h1` "Settings" or an `h2` "Billing" drawn at display size because of its level, when in an app screen it acts as a label and the content below is the point.
 **Rule:** choose the tag for the outline and the size for the rank. Where the content names itself, the title can stay in the markup and leave the screen visually.
-On a page that sells or explains, the hero headline sets in two lines at most at every width, the narrowest phone included; one that wraps further pushes the message and its action off the first screen. `typography` → `reference/spacing-and-sizing.md` holds the display sizes.
+On a page that sells or explains, the hero headline fits the first screen: `typography` → `reference/spacing-and-sizing.md` → *Headline fit*.
 **Check:** a section title is never the loudest thing in its section unless reading it is the task.
 
 ## A section heading reads as a heading

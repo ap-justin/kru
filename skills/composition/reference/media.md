@@ -47,7 +47,7 @@
 ## A looping clip is a video, never a GIF
 
 **Default it corrects:** a GIF for a product demo or a looping animation, many times the bytes of the same clip as video, with no way to pause it.
-**Rule:** `<video autoplay muted loop playsinline>` with a still poster, stopped under `prefers-reduced-motion`. A clip that carries content gets `controls`; any other loop that runs past 5 seconds gets a visible pause button (2.2.2, `accessibility-review` → `reference/motion-and-zoom.md`).
+**Rule:** `<video muted loop playsinline>` with a still poster, played from script only under `prefers-reduced-motion: no-preference`. A clip that carries content gets `controls`; any other loop that runs past 5 seconds gets a visible pause button (2.2.2, `accessibility-review` → `reference/motion-and-zoom.md`).
 
 ## Each picture is shown once
 
@@ -57,7 +57,7 @@
 ## A page's photographs read as one shoot
 
 **Default it corrects:** pictures from several sources side by side, each with its own light, grade, ratio and corner, so the page reads as a collage.
-**Rule:** grade the set to one light and check side by side that the whites and darkest tones agree; one that still differs gets the smallest frame, or goes. Give each kind of subject one steady ratio (portrait for people and objects, landscape for rooms and places), let two pictures side by side share one, and use the page's one corner radius on all. Equal boxes are for goods the reader compares; elsewhere the sizes vary. Beside a whole view, set one detail seen much closer.
+**Rule:** grade the set to one light and check side by side that the whites and darkest tones agree; one that still differs gets the smallest frame, or goes. Give each kind of subject one steady ratio (portrait for people and objects, landscape for rooms and places), let two pictures side by side share one, and give every photograph the same step of the system's radius scale (inside a padded card, the concentric inner radius, `ui-polish`). Equal boxes are for goods the reader compares; elsewhere the sizes vary. Beside a whole view, set one detail seen much closer.
 
 ## A caption on a picture is type only
 

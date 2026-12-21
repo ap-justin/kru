@@ -38,7 +38,7 @@
 ## A container matches the group it contains
 
 **Default it corrects:** a card drawn around a layout slot rather than a unit of meaning — related items split across two cards, or unrelated ones sharing one because they happened to sit side by side.
-**Check:** each surface on the artboard maps to one node of the pass's tree. Text inside a bordered or filled container keeps at least 8px from its edge, 12–16px as the norm, or the edge collides with the glyphs.
+**Check:** each surface on the artboard maps to one node of the pass's tree. Text inside a bordered or filled container keeps at least one step of the space ladder from its edge (where the system sets none, 8px minimum, 12–16px as the norm), or the edge collides with the glyphs.
 
 ## An element takes the width its content needs
 
@@ -73,7 +73,7 @@
 
 **Default it corrects:** a header on one inset and the page on another (40px against 20px), a section nudged to one side, a bleed that drags the margin with it.
 **Rule:** the left and right margins match at every width, and the navigation shares them with the content. On 97 recent Awwwards Sites of the Day the two sides agree to a few pixels, and no strong page sits off-centre (taste-skill v2.1's study). A bleed is deliberate and starts from a margin: a row running off the right edge begins on the left one. Asymmetry lives inside the frame: an off-centre anchor line on symmetric margins.
-**Check:** at every artboard width, the left and right content edges of the nav and of every section measure equal, and body text sits at least 16px from the viewport edge (12px at 480px and under), or in a centred block with a `max-width`.
+**Check:** at every artboard width, the left and right content edges of the nav and of every section measure equal, and body text keeps the page margin token from the viewport edge (with none, at least 16px; 12px at 480px and under), or in a centred block with a `max-width`.
 
 ## The first screen ends on a clean cut
 

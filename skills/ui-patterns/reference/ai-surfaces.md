@@ -38,6 +38,7 @@ What a screen shows while a model or an agent works, and what it keeps after. In
 **Trigger:** a tool call shown inside a thread or run that end users read.
 **Pattern:** one line naming the call and its state, folded; the input and output, as text, open on request.
 **Default it corrects:** raw JSON arguments and results dumped inline, so one tool call pushes the answer off screen.
+**Why:** a payload the reader can't parse pushes the answer they came for off screen, and they stop reading the thread.
 **Applies when:** the readers are end users. A developer console or trace viewer shows the payload by default.
 
 ## A reply says when it is a near match or a script

@@ -1,4 +1,4 @@
-<!-- *Display sizes* and *Headline fit* are technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/craft.md`, `references/gate.md`, `references/system.md`, `references/layout-v4.md`, MIT © 2026 Leonxlnx. -->
+<!-- *Display sizes* and *Headline fit* are technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/craft.md`, `references/gate.md`, `references/system.md`, `references/layout-v4.md`, MIT © 2026 Leonxlnx. *Paragraph breaks* and the button-trim paragraph in *Text trimming with text-box* are adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0. -->
 # Spacing and sizing
 
 A starting type scale, the heading mapping, line-height for wrapping text and text trimming. The scale's steps are `design-system`'s typography rule; use this one only where the project has none.
@@ -55,9 +55,9 @@ Past about `80px`, a short display line can close its leading to `0.88`-`0.96` a
 
 ## Headline fit
 
-- The page's `h1` sets in two lines at most at every width, a `390px` phone included: a five-line headline pushes the message and the action off the first screen. Shrink the size on a phone before cutting words.
+- The page's `h1` sets in two lines at most at every width, the narrowest phone (375px) included: a five-line headline pushes the message and the action off the first screen. Shrink the size on a phone before cutting words.
 - A section `h2` sets in two lines on a desktop and three on a phone at most.
-- A hero headline stays at or below about `7vw`, so it scales down with the screen instead of wrapping.
+- A hero headline's fluid size (rem plus vw, `modern-css` → `reference/defensive.md`) tops out near `7vw` on a phone, so it shrinks instead of wrapping.
 - A display size (about `80px` and up) is only for four words or fewer, or a name. A longer headline steps down to a heading size.
 - The lead under a headline sits a step above body size, never at it, so it reads as part of the headline block.
 - A brand name drawn beside the headline is smaller than it: the headline is the message.

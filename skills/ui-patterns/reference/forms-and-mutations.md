@@ -54,10 +54,11 @@ The held state is `aria-disabled` and the handler ignores the press. `disabled` 
 
 Swapping the text changes the button's width, which pulls a neighbour such as Cancel out from under the pointer. Stack every label in one grid cell so the widest one, at its longest translation, sets the width, and hide the inactive ones:
 ```html
-<button class="inline-grid place-items-center" …>
-  <span style="grid-area: 1 / 1" class={state === 'idle' ? '' : 'invisible'}>Save</span>
-  <span style="grid-area: 1 / 1" class={state === 'pending' ? '' : 'invisible'}>Saving…</span>
-  <span style="grid-area: 1 / 1" class={state === 'saved' ? '' : 'invisible'}>Saved</span>
+<button class="stack">            <!-- display: inline-grid; place-items: center -->
+  <span>Save</span>               <!-- every span: grid-area: 1 / 1 -->
+  <span class="off">Saving…</span> <!-- an inactive label: visibility: hidden -->
+  <span class="off">Saved</span>
+  <span class="off">Try again</span>
 </button>
 ```
 `visibility: hidden` takes the inactive labels out of the accessible name, so only the current one is read. Let the label wrap at narrow widths. A failure message longer than the label goes beside the button, not inside it.
@@ -268,7 +269,7 @@ Swapping the text changes the button's width, which pulls a neighbour such as Ca
 **Trigger:** a bar fixed to the bottom of a phone screen carrying the page's main action (book, order, call).
 **Pattern:** it shows only once the hero's own button has scrolled out of view, and it is hidden and `inert` while any button for the same action is on screen. It never lies over text, labels or links, it stays put while focus is inside it, and the page's end is padded by its height so the last line clears it.
 **Default it corrects:** a bar fixed from the first paint under the hero's identical button, covering the footer's last line, and sliding away on scroll while a keyboard user is on it.
-**Why:** two copies of one action on one screen read as two actions; a bar over the last line hides content no scroll reaches; a bar that hides with focus inside drops the keyboard user's place.
+**Why:** a fixed copy beside the button it repeats is a second press competing for the same job; a bar over the last line hides content no scroll reaches; a bar that hides with focus inside drops the keyboard user's place.
 **Applies when:** a page repeats its main action in a fixed bar. How many copies one action gets per screen is `composition` → `reference/hierarchy.md`.
 
 ## An add step asks only what the item can't exist without

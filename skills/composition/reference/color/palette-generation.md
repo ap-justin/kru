@@ -108,4 +108,4 @@ Use one mechanism throughout:
 
 A media query setting some tokens and a class setting others gives a half-themed interface the moment a user overrides their system preference.
 
-`<meta name="theme-color">` takes the page's background colour, one tag per `media="(prefers-color-scheme: …)"` when there is a dark theme, so the phone's address bar continues the page instead of framing it in another colour.
+`<meta name="theme-color">` takes the page's background colour, one tag per `media="(prefers-color-scheme: …)"` when there is a dark theme, so the phone's address bar continues the page instead of framing it in another colour. With a theme toggle, the script that sets the class rewrites the single `theme-color` tag's `content` too.
