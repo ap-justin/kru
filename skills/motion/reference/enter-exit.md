@@ -176,9 +176,9 @@ A panel that stays mounted at `opacity: 0` after closing still takes Tab and cli
 
 ### Exits a primitive unmounts
 
-Radix keeps closed content mounted only while a CSS animation runs on it, so a transition-only exit gets no time and snaps. Give a Radix exit `@keyframes` on `[data-state="closed"]`; shadcn's `animate-out` classes already are keyframes. This is the one place an exit takes keyframes over a transition. Two parts unmount on their own:
+Radix keeps closed content mounted only while a CSS animation runs on it, so a transition-only exit gets no time and snaps. Give a Radix exit `@keyframes` on `[data-state="closed"]`; shadcn's `animate-out` classes already are keyframes. This is the one place an exit takes keyframes over a transition. Two parts need more than that:
 
-- **Checkbox indicator.** Radix's `Checkbox.Indicator` renders only while checked or indeterminate, so unchecking never animates. Pass `forceMount` and animate it from `data-state`.
+- **Checkbox indicator.** Radix's `Checkbox.Indicator` renders only while checked or indeterminate, and its closed state is `unchecked`, not `closed`, so an uncheck transition never runs. A check toggles back and forth, so pass `forceMount` and transition it from `data-state` rather than giving it a keyframe exit.
 - **Collapsible and Accordion content.** Animate `height` with keyframes between `0` and `var(--radix-collapsible-content-height)` (`--radix-accordion-content-height` for Accordion), with `overflow: hidden`.
 
 With a JS animation library, `forceMount` hands mounting to that library's presence API.
