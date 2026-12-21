@@ -207,7 +207,7 @@ Disable every transition for the theme swap, force a style flush and restore tra
 
 ## Transition only what changes
 
-Name the exact properties, as in `transition-property: scale, opacity`, and never `all`. Keep `outline` and a `box-shadow` focus ring out of that list, or the ring lags a fast Tab. Animate `transform`, `opacity`, `filter` and `clip-path`, which skip layout. Measured height is the one layout property worth animating. Set a transform directly on the element and never through a CSS variable on a parent, which recalculates every child. See [performance.md](reference/performance.md).
+Name the exact properties, as in `transition-property: scale, opacity`, and never `all`. Keep `outline` and a `box-shadow` focus ring out of every such list, or the ring lags a fast Tab. Animate `transform`, `opacity`, `filter` and `clip-path`, which skip layout. Measured height is the one layout property worth animating. Set a transform directly on the element and never through a CSS variable on a parent, which recalculates every child. See [performance.md](reference/performance.md).
 
 ## will-change fixes a jump you have seen
 
