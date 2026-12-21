@@ -3,7 +3,7 @@
 
 # Putting a 3D scene into a page
 
-The rest of this skill covers the renderer. This file covers the page around it: whether a scene belongs there at all, and how it loads, runs and stops so it costs nothing while nobody is looking at it. Core three.js and the framework wrapper come from Context7, as the 3D lane says.
+The rest of this skill covers the renderer. This file covers the page around it: whether a scene belongs there at all, and how it loads, runs and stops so it costs next to nothing while nobody is looking at it. Core three.js and the framework wrapper (R3F, Threlte) come from Context7; `SOURCES.md` says which.
 
 ## Whether it belongs
 
@@ -16,11 +16,11 @@ The rest of this skill covers the renderer. This file covers the page around it:
 ## Lifecycle
 
 - **Mount late.** Create the canvas, and import the 3D library, only as its section nears the screen (an `IntersectionObserver` with a root margin). The library alone is hundreds of kilobytes of script that a visitor who never scrolls there shouldn't pay for.
-- **A poster sits under the canvas from first paint**, at the canvas's size. It stays when WebGPU and WebGL are both unavailable, when the context is lost, and under `prefers-reduced-motion` (then don't load the library at all). The section never shows an empty box.
-- **Draw frames only while the canvas is on screen and the tab is visible.** Pass `null` to `renderer.setAnimationLoop()` when it leaves the viewport or on `visibilitychange` to hidden, and restart it on return. An unseen loop still burns the battery.
-- **A scene that doesn't move draws once.** Render one frame, keep it as an image, and dispose the renderer. A still scene holding a live context is the cost with none of the use.
+- **A poster sits under the canvas from first paint**, at the canvas's size. It stays when WebGPU and WebGL are both unavailable, when the context is lost, and under `prefers-reduced-motion` (then load the scene only when the visitor asks for it, from a *View in 3D* button, and play no turn or drift). The section never shows an empty box.
+- **Draw frames only while the canvas is on screen and the tab is visible.** Pass `null` to `renderer.setAnimationLoop()` when the canvas leaves the viewport, and restart it on return. `requestAnimationFrame` already stops in a hidden tab, but it keeps firing for a canvas scrolled out of view, and that unseen loop still burns the battery.
+- **A scene that doesn't move draws once.** Render one frame, copy it to an `<img>` with `canvas.toBlob()` in the same task as the render (a WebGL buffer is cleared once composited), then dispose the renderer and lose its context. A still scene holding a live context is the cost with none of the use.
 - **Cap the pixel ratio**: `renderer.setPixelRatio(Math.min(devicePixelRatio, cap))`, with the cap at 2 at most and lower (around 1.5) for a large or full-bleed canvas. Noise, particles and ray-marched passes can run at half resolution. Shading cost grows with the square of the ratio, so a 3x screen shades nine times the pixels of 1x for detail few can see.
-- **Dispose on unmount**: geometries, materials, textures, then the renderer. A context left behind counts against the page's cap.
+- **Dispose on unmount**: geometries, materials, textures, then `renderer.dispose()`. On a WebGL context (`WebGLRenderer`, or the WebGL fallback on a canvas you passed in) also lose the context: `renderer.forceContextLoss()`, or `WEBGL_lose_context`'s `loseContext()`. `dispose()` frees resources and leaves the context alive, and a context left behind counts against the page's cap.
 
 ## Budget
 

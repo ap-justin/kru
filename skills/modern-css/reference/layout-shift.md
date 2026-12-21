@@ -1,7 +1,7 @@
 <!-- vendored from `emilkowalski/skills` (main, sha 82d613b20ae1ef6e8c1951232d8f8edabf784f95) → `skills/fix-layout-shift/CATALOG.md`,
      MIT © 2026 Emil Kowalski (`../LICENSE-emilkowalski`). Verbatim. "The report" and "the video" are a shift recording: the
      Layout Instability API's entries and a screen capture of a throttled, cache-off load; `skills/visual-review/SKILL.md` →
-     *Shift* names the cases to drive. One Kru note sits under *Interaction states*. -->
+     *Shift* names the cases to drive. One Kru note sits under *Interaction states*. Row *Bold or italic text jumps*: an unloaded declared weight renders in the fallback, not synthesized; the fix stands. -->
 # Layout Shift Catalog
 
 Causes of layout shift, grouped by what arrives or changes late. Each row says how the shift shows up in the report or video, why it happens, and the fix. Every fix follows the same rule: make the final size known before the content arrives.

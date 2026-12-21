@@ -97,4 +97,4 @@ Mark a paragraph break with space between paragraphs or with a first-line indent
 
 Supported in Chromium 133+ and Safari 18.2+, not yet Firefox. Unsupported browsers keep the default leading.
 
-On a button, trim the label element (a `display: block` span), not the inline-flex button. Set the fallback font's `size-adjust` to the web font's cap height over the fallback's, so the trim holds before the font loads. Then look at the result: a trimmed mixed-case label can still sit visually low.
+On a button, trim the label element (a `display: block` span), not the inline-flex button. Before the font loads, the trim follows the fallback's own cap height. Keep the fallback's generated metric overrides (`modern-css` → `reference/layout-shift.md`, *Fonts*), not a cap-height `size-adjust`: that changes line widths and moves the swap's shift into the line breaks. Then look at the result: a trimmed mixed-case label can still sit visually low.

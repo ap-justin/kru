@@ -42,7 +42,7 @@ Traps:
 - `<video loading="lazy">` with no integer `width`/`height` keeps the default 300×150 box, which can fail to intersect the viewport and never load; `<audio loading="lazy">` needs `controls` for the same reason [lazy-load-video-and-audio].
 - A poster image is fetched eagerly even under `preload="none"`; `loading="lazy"` on the `<video>` is what defers it [lazy-load-video-and-audio].
 
-**Picture bytes** are most of a content page's weight [taste]:
+**Picture bytes** are the largest share of a content page's weight [taste]:
 - Serve photos as AVIF or WebP through `srcset`, with `sizes` set to the width each is shown at. The largest candidate is about twice the largest shown width: detail past 2x is hard to see even on a 3x phone, and its bytes still download.
 - A content photo is an `<img>`, not a CSS `background-image`. A background takes no `loading="lazy"` or `fetchpriority`, and the browser finds it only once the CSS is parsed.
 
@@ -63,7 +63,7 @@ Read shifts from the RUM already in place; the guides have no CLS-attribution re
 - A late-arriving block with no reserved box. For streamed placeholders give stable dimensions or a skeleton at the final size; announce progress in a small live region (not `role="alert"`) and leave focus where it is [out-of-order-html-streaming].
 - A flicker-removal hack that hides the page: next section.
 
-Causes past these, including shifts after a click, are catalogued in `${CLAUDE_PLUGIN_ROOT}/skills/modern-css/reference/layout-shift.md`.
+Causes past these, including shifts after a click, are catalogued in `${CLAUDE_PLUGIN_ROOT}/skills/modern-css/reference/layout-shift.md`. Its font-preload rows stay inside step 4's cap.
 
 ## Experiment flicker (client-side A/B tests)
 The variant script runs after first paint, so the original shows first. The old fix hides the page with `opacity: 0` for up to four seconds, which also lets people tap invisible content [flicker-free-client-side-ab-testing].
