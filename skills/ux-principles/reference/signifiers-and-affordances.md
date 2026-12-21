@@ -71,7 +71,7 @@ Does the control announce what it does, before anyone clicks it? These are the h
   - a card or row rendered as clickable-looking while only its title text is inside the `<a>`/`<button>`
   - an icon button whose hit area is only the glyph's bounds, or that gets its hit area from visible padding or a fill around the glyph instead of an invisible overlay (a pseudo-element) on the control
   - a label rendered as a sibling of its input with no `htmlFor`/`for` association
-  - a hover-opened submenu that closes the moment the pointer, moving diagonally toward it, crosses a sibling item
+  - a submenu closed on its parent item's `pointerleave`/`mouseleave` with no close delay and no safe triangle
 **Fix:** move the interactive element outward so it encloses the full visual affordance; grow an icon button's hit area with an invisible overlay (a pseudo-element) on the control, never with visible padding. A hover submenu stays open while the pointer travels toward it: a safe triangle from the pointer to the submenu's near edge, or a short close delay.
 **Applies when:** cards containing *multiple* independent destinations are the exception — nesting them inside one big link makes the inner ones unreachable. Use one primary link plus explicit secondary links.
 **Detect:** STATIC

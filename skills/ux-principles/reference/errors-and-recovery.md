@@ -92,7 +92,7 @@ Prevention, recovery, undo. This is the most directly greppable group in the cor
 
 ---
 
-## Accept the format the PM loads, not the one you'd prefer
+## Accept the format the user types, not the one you'd prefer
 
 **Principle:** input validation accepts any format that unambiguously carries the value, and normalizes it — it doesn't reject on formatting the user can't see.
 **Mechanism:** Postel's law — be liberal in what you accept. A phone/card/postcode regex encodes the author's preferred formatting, not the user's; every valid value typed with a space, dash, or unanticipated separator is a false rejection charged to someone who did nothing wrong.
@@ -101,7 +101,8 @@ Prevention, recovery, undo. This is the most directly greppable group in the cor
   - a validator that rejects leading/trailing/internal whitespace instead of trimming it first
   - a name-field regex restricted to a single character set — no space, no hyphen, no apostrophe — that excludes real names
   - client and server validators with different tolerances, so a value the client accepted still fails server-side
-**Fix:** normalize (strip whitespace/punctuation, trim) before validating and storing; validate the underlying value, not its incidental formatting. In Persian and Arabic input, keep the zero-width non-joiner (U+200C) and match the Yeh (ی/ي) and Kaf (ک/ك) variants as equal, while storing the text as typed.
+  - a normalizer that strips U+200C, or a comparison that treats ی/ي or ک/ك as different values
+**Fix:** normalize (strip whitespace/punctuation, trim) before validating and storing; validate the underlying value, not its incidental formatting. In Persian and Arabic input, keep the zero-width non-joiner (U+200C) through normalization and treat the Yeh (ی/ي) and Kaf (ک/ك) variants as equal when validating or matching; store those letters as typed.
 **Applies when:** fields with a genuine fixed grammar (an email's `@`, a currency code) still need real structure — liberal applies to formatting variance, not to values that are actually invalid.
 **Detect:** STATIC
 **Source:** *Laws of UX* (Postel's law) · https://lawsofux.com/postels-law/ (2020)

@@ -1,7 +1,7 @@
 <!-- vendored from `emilkowalski/skills` (main, sha 82d613b20ae1ef6e8c1951232d8f8edabf784f95) → `skills/fix-layout-shift/CATALOG.md`,
      MIT © 2026 Emil Kowalski (`../LICENSE-emilkowalski`). Verbatim. "The report" and "the video" are a shift recording: the
      Layout Instability API's entries and a screen capture of a throttled, cache-off load; `skills/visual-review/SKILL.md` →
-     *Shift* names the cases to drive. -->
+     *Shift* names the cases to drive. One Kru note sits under *Interaction states*. -->
 # Layout Shift Catalog
 
 Causes of layout shift, grouped by what arrives or changes late. Each row says how the shift shows up in the report or video, why it happens, and the fix. Every fix follows the same rule: make the final size known before the content arrives.
@@ -125,6 +125,8 @@ The hidden bold copy, for tabs and nav links:
 | A toast pushes page content | Toast rendered in the document flow | Toasts are always fixed-position overlays |
 | A row of items rearranges when one expands | Expanding inline | Expected when the user clicked it. If it happens on its own (an auto-expanding preview), reserve the space or use an overlay |
 | Content moves a second after a click, not during it | The click's result arrived late and was inserted | Expected-movement doesn't cover late results: show the pending state at the final size immediately, then fill it |
+
+Kru: for a "Saved" or "Copied" label, reserve the space (`ui-patterns` → *The control that caused the mutation reports its outcome*); a toast only for an outcome on another screen.
 
 ## Overlays and scrollbars
 

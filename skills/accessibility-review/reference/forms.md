@@ -70,7 +70,7 @@ Correct `type` and `inputmode` pick the right mobile keyboard:
 
 Disable spellcheck on emails, codes and usernames: `spellcheck="false"`.
 
-Keep password managers off fields that aren't credentials. A search box, filter or promo-code field never uses a reserved name like `password`, and sets `autocomplete="off"` or the specific token it is, so no fill overlay covers it.
+Keep password managers off fields that aren't credentials. A search box, filter or promo-code field never takes a `name` or `id` like `password`, and sets the `autocomplete` token it is, or `off`, so no fill overlay covers it. A recommendation, not a criterion.
 
 Never block paste (no `onPaste` that prevents default, no `autocomplete="off"` on passwords): users paste passwords and one-time codes. A password or code field that blocks paste fails 3.3.8 Accessible Authentication (Minimum); elsewhere it is a recommendation.
 

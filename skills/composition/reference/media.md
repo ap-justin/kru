@@ -47,7 +47,7 @@
 ## A looping clip is a video, never a GIF
 
 **Default it corrects:** a GIF for a product demo or a looping animation, many times the bytes of the same clip as video, with no way to pause it.
-**Rule:** `<video autoplay muted loop playsinline>` with a still poster, stopped under `prefers-reduced-motion`. A clip that carries content gets `controls`.
+**Rule:** `<video autoplay muted loop playsinline>` with a still poster, stopped under `prefers-reduced-motion`. A clip that carries content gets `controls`; any other loop that runs past 5 seconds gets a visible pause button (2.2.2, `accessibility-review` → `reference/motion-and-zoom.md`).
 
 ## Each picture is shown once
 

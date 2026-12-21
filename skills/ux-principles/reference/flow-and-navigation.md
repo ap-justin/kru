@@ -85,7 +85,7 @@ Where am I, where can I go, can I get back? These entries catch the step a user 
   - `useState`/`$state` driving a filter, tab, or page number with no corresponding `useSearchParams` / `$page.url.searchParams` write alongside it
   - a tab component switching rendered content via local state while the URL never changes
   - a paginated list whose page resets to 1 on back-navigation instead of restoring from the URL
-  - a client router that scrolls to the top on every history move, or restores scroll before the list has loaded, so Back lands the reader somewhere else on the page
+  - a route-change effect calling `window.scrollTo(0, 0)` that also runs on back/forward (`popstate`), or `history.scrollRestoration = 'manual'` with no saved position restored after the list's data resolves
 **Fix:** make the URL the write target for state that changes the view; read component state from it rather than the reverse. Back and Forward also return the scroll position the reader left.
 **Detect:** STATIC — the absence of a URL write next to state that visibly drives the view is visible in the component.
 **Source:** *10 Usability Heuristics* (user control and freedom) · https://www.nngroup.com/articles/mental-models/ (2024)

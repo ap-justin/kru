@@ -68,7 +68,7 @@ Where the scroller sets no `scroll-padding-block-start`, give in-page anchor tar
 
 `tabindex="0"` is only for custom interactive elements that aren't natively focusable. `tabindex="-1"` suits headings you move focus to, modal containers and roving-tabindex members. Where a positive value was patching the order, fix the DOM order instead.
 
-A scroll container with no focusable content is the one static element that takes `tabindex="0"`, so the keyboard can scroll it (2.1.1). Give it `role="region"` and an accessible name. Not every browser focuses a scroller on its own.
+A container that scrolls (its content overflows an `auto` or `scroll` overflow) with no focusable content is the one static element that takes `tabindex="0"`, so the keyboard can scroll it (2.1.1). Give it `role="region"` and an accessible name. Not every browser focuses a scroller on its own.
 
 ### Roving tabindex
 
@@ -137,7 +137,9 @@ Universal rules:
 
 - Escape dismisses whatever opened last: tooltip, then menu, then dialog.
 - Tabs choose activation mode: automatic (panel switches on arrow focus) when panels render instantly, manual (Enter/Space to activate) when switching is expensive.
-- Bind a letter shortcut by the character it produces (`event.key`); `event.code` (`KeyZ`) names a key position, which sits elsewhere on AZERTY or QWERTZ. Show ⌘ and ⌥ on Apple platforms and Ctrl and Alt elsewhere.
+- A single-character shortcut with no modifier can be turned off or remapped, or fires only while its control has focus (2.1.4).
+- Bind a letter shortcut by the character it produces (`event.key`); `event.code` (`KeyZ`) names a key position, which sits elsewhere on AZERTY or QWERTZ. Fall back to `event.code` only where a modifier changes the character, as ⌥ does on a Mac.
+- Show ⌘ and ⌥ on Apple platforms and Ctrl and Alt elsewhere.
 - Enter in a single-line text input submits its form natively. In `<textarea>`, Enter inserts a newline, and ⌘/Ctrl+Enter submits only if you implement it.
 
 ## SPA route changes

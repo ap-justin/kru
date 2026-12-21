@@ -13,8 +13,8 @@ Does the wording match the user's world, not the system's? Every entry here flag
   - an error message rendered straight from a caught error's `.message`/`.code` with no mapping — `{error.message}`, `<p>{err.code}</p>`
   - a raw enum/status value rendered verbatim as the visible text — `status: "PENDING_REVIEW_L2"`, a badge whose text is `role_id === 3 ? "3" : ...`
   - a database column or internal key leaking into a label — `<label>fk_user_id</label>`, a table header literally `created_at_utc`
-  - a top-level nav item named with a coined product name (`Flow`, `Pulse`) or an umbrella word (`Solutions`, `Platform`) that tells a newcomer nothing about what is behind it
-**Fix:** add a lookup from system value to user-facing string and render that; keep the raw value in logs/`data-*` attributes only. A nav item is one plain word for what is behind it, in the buyer's terms; a coined product name lives on the page, not in the bar. The string itself is `ux-copy`'s call — this only flags that the leak exists.
+  - a top-level nav item labelled with a coined product name (`Flow`, `Pulse`) or an umbrella word (`Solutions`, `Platform`) — HEURISTIC, report as a question
+**Fix:** add a lookup from system value to user-facing string and render that; keep the raw value in logs/`data-*` attributes only. A nav label follows `ux-copy`'s newcomer-word house rule. The string itself is `ux-copy`'s call — this only flags that the leak exists.
 **Detect:** STATIC
 **Source:** *10 Usability Heuristics* (match between system and the real world) · https://www.nngroup.com/articles/match-system-real-world/ (2018)
 
@@ -66,7 +66,7 @@ Does the wording match the user's world, not the system's? Every entry here flag
 ## A placeholder is not a label
 
 **Principle:** every input has a persistent label element; placeholder text supplements it and never stands in for it.
-**Mechanism:** placeholder text vanishes the instant the PM loads, so it can't be referred back to — the user has to hold what the field wants in working memory for the entire time they're filling it in, and a screen reader has nothing to announce as the field's name.
+**Mechanism:** placeholder text vanishes the instant the user types, so it can't be referred back to — the user has to hold what the field wants in working memory for the entire time they're filling it in, and a screen reader has nothing to announce as the field's name.
 **Code signal:**
   - an `<input>`/`<textarea>` carrying a `placeholder` attribute with no associated `<label for>`, `aria-label`, or `aria-labelledby`
   - a form field whose only visible text lives inside the input itself, gone the moment it holds a value
