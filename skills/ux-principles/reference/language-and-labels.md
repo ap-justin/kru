@@ -1,3 +1,4 @@
+<!-- the nav-label signal in *Speak the user's language, not the system's* is technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/sections-library.md`, MIT © 2026 Leonxlnx. -->
 # Language & labels
 
 Does the wording match the user's world, not the system's? Every entry here flags a structural mismatch — a leaked system value, a missing label, a promise a link doesn't keep — never the wording itself; picking the right words is `ux-copy`'s job.
@@ -12,7 +13,8 @@ Does the wording match the user's world, not the system's? Every entry here flag
   - an error message rendered straight from a caught error's `.message`/`.code` with no mapping — `{error.message}`, `<p>{err.code}</p>`
   - a raw enum/status value rendered verbatim as the visible text — `status: "PENDING_REVIEW_L2"`, a badge whose text is `role_id === 3 ? "3" : ...`
   - a database column or internal key leaking into a label — `<label>fk_user_id</label>`, a table header literally `created_at_utc`
-**Fix:** add a lookup from system value to user-facing string and render that; keep the raw value in logs/`data-*` attributes only. The string itself is `ux-copy`'s call — this only flags that the leak exists.
+  - a top-level nav item named with a coined product name (`Flow`, `Pulse`) or an umbrella word (`Solutions`, `Platform`) that tells a newcomer nothing about what is behind it
+**Fix:** add a lookup from system value to user-facing string and render that; keep the raw value in logs/`data-*` attributes only. A nav item is one plain word for what is behind it, in the buyer's terms; a coined product name lives on the page, not in the bar. The string itself is `ux-copy`'s call — this only flags that the leak exists.
 **Detect:** STATIC
 **Source:** *10 Usability Heuristics* (match between system and the real world) · https://www.nngroup.com/articles/match-system-real-world/ (2018)
 

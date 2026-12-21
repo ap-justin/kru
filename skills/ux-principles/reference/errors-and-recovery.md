@@ -1,3 +1,4 @@
+<!-- the status-class signal in *State how to fix it* and the Persian/Arabic line in *Accept the format* are technique adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f) → `plugin/skills/impeccable/reference/harden.md`, Apache-2.0. -->
 # Errors & recovery
 
 Prevention, recovery, undo. This is the most directly greppable group in the corpus — the code that fails here (validation schemas, form actions, catch blocks, error branches) is not inferred, it's read.
@@ -55,6 +56,7 @@ Prevention, recovery, undo. This is the most directly greppable group in the cor
   - an error string that's the exception's raw message or a generic constant ("Something went wrong", "Invalid input") with no field-specific detail
   - a validation schema whose custom error messages restate the rule's name rather than the fix (`"emailInvalid"` surfaced verbatim instead of "enter an email with an @ and a domain")
   - a caught error rendered to the user as a status code or error class name instead of a written message
+  - one catch-all message for every failed request, where the status already says the fix: `400` field errors, `401` sign in again with the input kept, `403` why access is refused, `404` a not-found state, `429` when to retry, `5xx` retry or contact support
 **Fix:** write the message as the remedy, sourced from the rule that actually failed, not the exception object. A field's own message takes the shape `ui-patterns` sets (*A field's error is the predicate its label completes*, in `reference/forms-and-mutations.md`) — grade a field error against that, not a shape of your own; a system-level error pairs what failed with the next step.
 **Detect:** STATIC
 **Source:** *10 Usability Heuristics* (help users recognize, diagnose, and recover from errors) · https://www.nngroup.com/articles/error-message-guidelines/ (2023)
@@ -99,7 +101,7 @@ Prevention, recovery, undo. This is the most directly greppable group in the cor
   - a validator that rejects leading/trailing/internal whitespace instead of trimming it first
   - a name-field regex restricted to a single character set — no space, no hyphen, no apostrophe — that excludes real names
   - client and server validators with different tolerances, so a value the client accepted still fails server-side
-**Fix:** normalize (strip whitespace/punctuation, trim) before validating and storing; validate the underlying value, not its incidental formatting.
+**Fix:** normalize (strip whitespace/punctuation, trim) before validating and storing; validate the underlying value, not its incidental formatting. In Persian and Arabic input, keep the zero-width non-joiner (U+200C) and match the Yeh (ی/ي) and Kaf (ک/ك) variants as equal, while storing the text as typed.
 **Applies when:** fields with a genuine fixed grammar (an email's `@`, a currency code) still need real structure — liberal applies to formatting variance, not to values that are actually invalid.
 **Detect:** STATIC
 **Source:** *Laws of UX* (Postel's law) · https://lawsofux.com/postels-law/ (2020)

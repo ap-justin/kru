@@ -110,6 +110,8 @@ if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
 
 **Capture the pointer.** Once a drag starts, set the element to capture all pointer events, so the drag continues when the pointer leaves the element's bounds.
 
+**Clean up an interrupted drag.** On `pointercancel`, `lostpointercapture` or a window `blur`, clear the drag state and release capture, so the next drag works without a reload.
+
 **Ignore a second touch.** After a drag begins, ignore additional touch points. Without this, switching fingers mid-drag makes the element jump to the new position.
 
 ```js
