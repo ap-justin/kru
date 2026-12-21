@@ -30,9 +30,11 @@
 **Why:** two renderings are two DOMs to keep true, doubling the markup, the a11y surface and every later edit; a scroller keeps the columns readable and the DOM singular. And the squeeze is usually self-inflicted — `overflow-wrap: anywhere` on an ancestor drops min-content to one character, so the table *can* shrink and does — check what destroyed the minimum before reaching for a breakpoint.
 **Shape:**
 ```html
-<div style="overflow-x: auto" tabindex="0" role="region" aria-label="Invoices"><table>…</table></div>
+<div style="overflow-x: auto" tabindex="0" role="region" aria-labelledby="invoices-caption">
+  <table><caption id="invoices-caption">Invoices</caption>…</table>
+</div>
 ```
-The frame scrolls; the page never does. The frame takes focus and a name so a keyboard user can scroll it (`accessibility-review`, scroll containers).
+The frame scrolls; the page never does. When the table holds no focusable control, the frame takes focus, `role="region"` and a name from the table's caption or heading so a keyboard user can scroll it; a table with links or buttons gets no `tabindex` on its frame (`accessibility-review`'s *tabindex rules*).
 
 ## A per-row boundary is a margin that adds to the grid gap
 
