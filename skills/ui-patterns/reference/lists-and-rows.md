@@ -34,7 +34,7 @@
   <table><caption id="invoices-caption">Invoices</caption>…</table>
 </div>
 ```
-The frame scrolls; the page never does. When the table holds no focusable control, the frame takes focus, `role="region"` and a name from the table's caption or heading so a keyboard user can scroll it; a table with links or buttons gets no `tabindex` on its frame (`accessibility-review`'s *tabindex rules*).
+The frame scrolls; the page never does. When the table holds no focusable control, the frame takes `tabindex="0"`, `role="region"` and a name from the table's caption or heading so a keyboard user can scroll it; a table with links or buttons gets no `tabindex` on its frame (`accessibility-review`'s *tabindex rules*).
 
 ## A per-row boundary is a margin that adds to the grid gap
 
