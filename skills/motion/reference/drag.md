@@ -95,7 +95,7 @@ A status dot that appears after the action completes scales from its own corner:
 
 ## Reorder a list
 
-Use the library's reorder before writing one. In Motion, `Reorder.Group` takes `axis`, `values` and `onReorder`, and each row is a `Reorder.Item` with its `value`. It lifts the dragged row with a `z-index`, which a static element ignores, so give rows `position: relative`.
+Use the library's reorder before hand-rolling one. In Motion, `Reorder.Group` takes `axis`, `values` and `onReorder`, and each row is a `Reorder.Item` with its `value`. It lifts the dragged row with a `z-index`, which a static element ignores, so give rows `position: relative`.
 
 Hand-rolled, move rows with transforms during the drag and change the DOM order once, on drop. Clear the inline transforms in that same frame, or every moved row jumps by its offset a second time. The keyboard path to reorder belongs to `accessibility-review`.
 

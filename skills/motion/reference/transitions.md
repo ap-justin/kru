@@ -220,7 +220,7 @@ When a value changes in place, such as a count, a price or a status word, move o
 
 A change the user caused may roll visibly. A value a live feed updates every few seconds changes quietly: a cross-fade, or no motion at all.
 
-Split digits are read one by one. Mark the animated spans `aria-hidden="true"` and keep the whole value once in visually hidden text beside them.
+A screen reader reads split digits one by one. Mark the animated spans `aria-hidden="true"` and keep the whole value once in visually hidden text beside them.
 
 ## High-frequency motion
 

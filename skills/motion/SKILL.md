@@ -153,7 +153,7 @@ Exit with opacity, `4px` of blur and a fixed `-12px` `translateY` over `150ms` w
 
 ## Skip state animations on first render
 
-Set `initial={false}` on an `AnimatePresence` that wraps a state swap, so the default state does not animate in on mount. Never set it around an intentional entrance such as a staggered hero. See [transitions.md](reference/transitions.md#skip-animation-on-page-load). A swapped result set, rows a virtual list mounts and a reset snap too: [transitions.md](reference/transitions.md#changes-nobody-caused-snap).
+Set `initial={false}` on an `AnimatePresence` that wraps a state swap, so the default state does not animate in on mount. Never set it around an intentional entrance such as a staggered hero. See [transitions.md](reference/transitions.md#skip-animation-on-page-load). A swapped result set, rows a virtual list mounts and a reset also snap: [transitions.md](reference/transitions.md#changes-nobody-caused-snap).
 
 ## Cross-fade contextual icons with exact values
 
@@ -207,7 +207,7 @@ Disable every transition for the theme swap, force a style flush and restore tra
 
 ## Transition only what changes
 
-Name the exact properties, as in `transition-property: scale, opacity`, and never `all`. Keep `outline` and a `box-shadow` focus ring out of every list, or the ring lags a fast Tab. Animate `transform`, `opacity`, `filter` and `clip-path`, which skip layout. Measured height is the one layout property worth animating. Set a transform directly on the element and never through a CSS variable on a parent, which recalculates every child. See [performance.md](reference/performance.md).
+Name the exact properties, as in `transition-property: scale, opacity`, and never `all`. Keep `outline` and a `box-shadow` focus ring out of that list, or the ring lags a fast Tab. Animate `transform`, `opacity`, `filter` and `clip-path`, which skip layout. Measured height is the one layout property worth animating. Set a transform directly on the element and never through a CSS variable on a parent, which recalculates every child. See [performance.md](reference/performance.md).
 
 ## will-change fixes a jump you have seen
 
