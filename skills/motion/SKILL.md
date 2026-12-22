@@ -203,7 +203,7 @@ Prefer Motion's gesture props over hand-wired pointer events. `whileTap` also fi
 
 A global reduced-motion reset in the project's stylesheet counts as the gate for CSS transitions and animations only when it leaves opacity running. One that zeroes every duration, such as `transition-duration: .01ms !important`, kills the cross-fade, so replace it with a gate on the transform and blur parts alone. No stylesheet reset reaches a Motion component, which needs `MotionConfig` or `useReducedMotion()`.
 
-A loading spinner keeps turning, because it is often the only sign of work. A design system's written decision to hold it still wins where something else on screen still says work is going on, such as a "Saving…" label or a moving count.
+A loading spinner keeps turning, because it is often the only sign of work. A design system's written decision for a motionless spinner wins where something else on screen still says work is going on, such as a "Saving…" label or a moving count.
 
 `MotionConfig reducedMotion="user"` disables every Motion transform animation, the press scale included, and keeps opacity and color, so a Motion press gets an opacity or color change as its gentler feedback. Recipes for CSS, Tailwind and Motion are in [transitions.md](reference/transitions.md#reduced-motion-fallback).
 
