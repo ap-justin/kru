@@ -81,7 +81,7 @@ in case the main path fails (a guard for a rare case, a second layer behind a wo
 fallback, retry, failover or reconciliation), passes
 `${CLAUDE_PLUGIN_ROOT}/skills/lead/references/gates.md` → *Edge-case guards and backup paths* before a
 ticket, brief or plan carries it, and comes only once the main path is reliable. One that check
-doesn't drop is a product call even though the edit is a two-way door, and reaches the user with its cost.
+sends to the user is a product call even though the edit is a two-way door, and reaches the user with its cost.
 
 **A question never parks work it doesn't touch.** When a message carries a question, everything the
 answer can't change is already dispatched, and the message says so in one line; only the slice that
