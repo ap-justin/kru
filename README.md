@@ -44,7 +44,7 @@ Two things about a cloud session worth knowing before the first run:
   through Anthropic's servers rather than the session's network.
 
 ## Requirements
-- **Claude Code 2.1.354 or newer.** It is the first release that serves `claude-opus-5-6` and `claude-sonnet-5-6`, the models the seats pin. Below 2.1.248 the CLI also silently drops the newer settings the seats carry, and below 2.1.311 it fires `SubagentStop` about twice a minute for a seat still running. The return-pass hook reads each of those as a return missing its `Return pass:` line.
+- **Claude Code 2.1.354 or newer.** It is the first release that serves `claude-opus-5-6` and `claude-sonnet-5-6`, the models the seats pin. Below 2.1.248 the CLI also silently drops the newer settings the seats carry. Below 2.1.311 it fires `SubagentStop` about twice a minute for a seat still running, and the return-pass hook reads each fire as a return missing its `Return pass:` line.
 - **Recommended: the built-in *You should know* mod** (`claude plugin enable cc-plugin-you-should-know@builtin`, Claude Code 2.1.287+). A side agent flags what you or the lead missed while seats are still running; it needs telemetry on.
 - **`jq`**, for the hooks. Without it every hook fails open and the team still runs, ungated.
 - **The task tools switched on.** Newer models ship with them off, and the lead tracks its work in them.
@@ -52,7 +52,7 @@ Two things about a cloud session worth knowing before the first run:
   ```json
   { "env": { "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1" } }
   ```
-- **Model access to `claude-opus-5-6`, `claude-sonnet-5-6` and `claude-haiku-5-5`.** Enterprise plans start with the 5.6 models off until an admin turns them on, and Amazon Bedrock's Mantle endpoint doesn't serve them yet. Without them, swap each pin back to its alias (`ROSTER.md` → *Model tiers*).
+- **Model access to `claude-opus-5-6`, `claude-sonnet-5-6` and `claude-haiku-5-5`.** Enterprise plans start with the 5.6 models off until an admin turns them on, and Amazon Bedrock's Mantle endpoint doesn't serve them yet. Without them, swap each 5.6 pin back to its alias (`ROSTER.md` → *Model tiers*).
 - **The `chrome-devtools` MCP server**, for the visual and accessibility reviewers only; without it they audit from source.
   ```
   claude mcp add chrome-devtools --scope user -- npx chrome-devtools-mcp@latest --headless=true --screenshotFormat=webp --screenshotMaxWidth=1440
