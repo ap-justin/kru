@@ -35,15 +35,15 @@
 ## A line earns its place against the rest of its screen
 
 **Trigger:** any visible sentence, label or message, whatever kind it is: a confirm, an error, an empty state, a success or status message, a refusal, a notice.
-**Pattern:** read the line beside everything else the reader sees with it (heading, figures, table cells, fields, buttons, step marks), and keep only what nothing else there says. Its kind carries no weight: an error earns its place the same way a caption does. Where only part of the line is new, show that part as UI at the fact it belongs to and cut the sentence. An illustration, not the rule: a delivery day that moved is the old day struck through beside the new one, with no line saying it moved.
+**Pattern:** read the line beside everything else the reader sees with it (heading, figures, table cells, fields, buttons, step marks), and keep only what nothing else there says. Its kind carries no weight: an error earns its place the same way a caption does. Where only part of the line is new, keep only that part: as UI at the fact it belongs to where a mark or a value can carry it, otherwise as those few words. An illustration, not the rule: a delivery day that moved is the old day struck through beside the new one, with no line saying it moved.
 **Default it corrects:** keeping a line because of what it is ("an error has to say something"), and judging it alone, where any true sentence reads as information.
 **Why:** the reader takes in the screen whole, so a repeat is the same fact twice and they search the second one for a difference. The source hides it, because the heading and the figure usually sit in another component.
 **Applies when:** the text is visible. What the screen doesn't say stays, in as few words as it takes: what happened, what to do next, a consequence. Three things decide what counts as said:
 - A heading, a control and its label are what a line is read against, so they stay and the sentence goes.
 - A dialog or sheet is its own screen: the page behind it is covered, so a consequence stated only there is still new.
-- A fact carried by colour alone, or behind a closed disclosure, a hover or another step, isn't said yet.
+- A fact isn't said yet when the reader can't see it from the line: carried by colour alone, behind a closed disclosure, a hover or another step, or scrolled out of view (a long form's error summary linking to its fields stays).
 
-Text only a screen reader gets, such as a live-region announcement or a visually hidden label, is no visible repeat and stays. A cut line that was also the announcement keeps its live region, visually hidden.
+Text only a screen reader gets, such as a live-region announcement or a visually hidden label, is no visible repeat and stays. A line that was also the announcement still announces everything it did once it is cut or shortened: the full text stays in its live region, visually hidden. A fact moved from words to a visual mark, such as a strike-through, is also given in visually hidden text.
 
 ## A fact the interface can show is shown, not written
 
