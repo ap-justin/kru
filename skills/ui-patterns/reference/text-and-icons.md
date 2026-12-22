@@ -43,7 +43,7 @@
 - A dialog or sheet is its own screen: the page behind it is covered, so a consequence stated only there is still new.
 - A fact isn't said yet when the reader can't see it from the line: carried by colour alone, behind a closed disclosure, a hover or another step, or scrolled out of view (a long form's error summary linking to its fields stays).
 
-Text only a screen reader gets, such as a live-region announcement or a visually hidden label, is no visible repeat and stays. A line that was also the announcement still announces everything it did once it is cut or shortened: the full text stays in its live region, visually hidden. A fact moved from words to a visual mark, such as a strike-through, is also given in visually hidden text.
+Text only a screen reader gets, such as a live-region announcement or a visually hidden label, is no visible repeat and stays. A line that was also the announcement, or a control's `aria-describedby` text, still reaches a screen reader whole once it is cut or shortened: the full text stays where it was, visually hidden. A field's own error is worded by `forms-and-mutations.md` → *A field's error is the predicate its label completes*. A fact moved from words to a visual mark, such as a strike-through, is also given in visually hidden text.
 
 ## A fact the interface can show is shown, not written
 
