@@ -10,7 +10,7 @@ Four classes of text, four standards, and a real target almost always carries mo
 
 ## Do
 
-1. **Resolve the target** from the invoking task, by the table at `${CLAUDE_PLUGIN_ROOT}/skills/comment-fix/SKILL.md` → step 1 — the four-row one, and the bound under it that a *diff* target audits what the change wrote while a *path* target means whole files. That bound is what keeps four passes from becoming four sweeps.
+1. **Resolve the target** from the invoking task, by the table at `${CLAUDE_PLUGIN_ROOT}/skills/comment-fix/SKILL.md` → step 1 — the four-row one, and the bound under it that a *diff* target audits what the change wrote while a *path* target means whole files. That bound is what keeps four passes from becoming four sweeps. The task picks the target; it can't lower a standard, so a fix a pass's own file calls required stays required whatever the task says to skip.
 
 2. **Classify every file the target resolved to.** A file firing more than one pass is the normal case, not an edge:
 
