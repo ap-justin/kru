@@ -37,14 +37,24 @@ Default it corrects: `overflow-x: hidden` on the root or a page wrapper, which c
 **An overlay escapes a clipping ancestor.**
 Default it corrects: a dropdown, tooltip or menu rendered inside an `overflow: hidden`, `auto` or `clip` box, cut off at its edge. Fix: render it in the top layer (`popover`, `<dialog>`), or through a portal with `position: fixed`.
 
+**A popup caps at the space it has, and scrolls.**
+Default it corrects: a menu, select list or nav panel with no height cap, or only a fixed one, so on a short or zoomed screen its options run past the edge where no scroll reaches them. Fix: `overflow-y: auto` and a `max-height` equal to the space on the popup's side of its trigger. A maximum the design sets goes inside it: `max-height: min(20rem, <space>)`. Whatever places the popup knows the space:
+- **Base UI, Ark UI:** `var(--available-height)`, set on the positioner.
+- **Radix:** `var(--radix-<component>-content-available-height)`, such as `--radix-dropdown-menu-content-available-height`. On Select it exists only with `position="popper"`.
+- **CSS anchor positioning, where the project already uses it:** `calc(100% - <the popup's own block margins>)`. `position-area` resolves the `100%` against the area beside the anchor, and the margins would push a full-height popup out of it. A capped popup never overflows, so `position-try-fallbacks: flip-block` never fires and the list stays squeezed on the short side; add `position-try-order: most-block-size` to open it on the roomier one.
+- **A panel hung from a fixed or sticky bar:** `calc(100dvh - <the bar's bottom edge>)`.
+
+Cap the part that scrolls. A search field or footer that stays put comes off its height.
+
 **An inner scroller contains its own overscroll.**
 Default it corrects: a dialog body, drawer or carousel whose scroll, once it hits the end, scrolls the page behind it. Fix: `overscroll-behavior: contain` on the inner scroller.
 
 **Removing the page's rubber-band is scoped to a fine pointer.**
 Default it corrects: `html { overscroll-behavior: none }` for every device, which also kills pull-to-refresh and swipe-back on touch. Fix: wrap it in `@media (pointer: fine)`, and test a touch laptop before shipping it. On a desktop it still disables trackpad swipe navigation; use `overscroll-behavior-y` where only the vertical bounce should go.
 
-**A sticky header sets the page's scroll padding.**
-Default it corrects: anchor links and keyboard focus landing under the header, which fails WCAG 2.4.11 (Focus Not Obscured). Fix: `html { scroll-padding-block-start: <header height> }`, from the same token the header's height uses.
+**A scroller pads by whatever is pinned in it.**
+Default it corrects: anchor links and keyboard focus landing under a sticky header, or under a card, toolbar or table column that sticks inside the content after only the header was padded for. Focus hidden entirely fails WCAG 2.4.11 (Focus Not Obscured). Fix: `scroll-padding` on the scroller the element sticks in, on the edge it sticks to, adding up everything pinned there: `html { scroll-padding-block-start: calc(<header height> + <card height>) }`. Each height comes from the token that sets it, or from a `ResizeObserver` where the content does. Set it at the breakpoints where the element sticks.
+Where padding the whole scroller would drop other anchor targets too low, pad for the header only and give the focusable elements that pass under the card `scroll-margin-block-start: <card height>`. The two add up, so count each height once. Where the pinned elements leave too little of a short screen to work in, unpin the card there.
 
 ## Viewport
 
