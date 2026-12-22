@@ -44,7 +44,7 @@ Two things about a cloud session worth knowing before the first run:
   through Anthropic's servers rather than the session's network.
 
 ## Requirements
-- **Claude Code 2.1.354 or newer.** It is the first release that serves `claude-opus-5-6` and `claude-sonnet-5-6`, the models the seats pin. An older CLI also silently drops the newer settings the seats carry, and below 2.1.311 it fires `SubagentStop` about twice a minute for a seat still running. The return-pass hook reads each of those as a return missing its `Return pass:` line.
+- **Claude Code 2.1.354 or newer.** It is the first release that serves `claude-opus-5-6` and `claude-sonnet-5-6`, the models the seats pin. Below 2.1.248 the CLI also silently drops the newer settings the seats carry, and below 2.1.311 it fires `SubagentStop` about twice a minute for a seat still running. The return-pass hook reads each of those as a return missing its `Return pass:` line.
 - **Recommended: the built-in *You should know* mod** (`claude plugin enable cc-plugin-you-should-know@builtin`, Claude Code 2.1.287+). A side agent flags what you or the lead missed while seats are still running; it needs telemetry on.
 - **`jq`**, for the hooks. Without it every hook fails open and the team still runs, ungated.
 - **The task tools switched on.** Newer models ship with them off, and the lead tracks its work in them.
