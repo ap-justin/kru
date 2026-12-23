@@ -20,15 +20,19 @@ export default {
 } satisfies ExportedHandler<Env>
 
 // workers/api.ts
+import { Hono } from 'hono'
+
 const app = new Hono<{ Bindings: Env }>().basePath('/api')
+// routes, notFound, onError
+export default app
 ```
 
 ## Paths
 
 - **Give the app the prefix with `basePath`.** `app.fetch` passes the full URL and strips nothing, so an app without it answers 404 to everything.
 - **Match the bare prefix as well as `/api/`.** `startsWith('/api/')` alone sends `/api` to the other framework.
-- **Decide who answers an unknown path under the prefix.** Hono does by default, with its own 404, and the other framework never sees the request. To hand it back: `app.notFound((c) => framework(c.req.raw, c.env, c.executionCtx))`. That fails with "Body has already been used" once a middleware or handler has read the body.
-- **Put access checks in Hono middleware.** The Worker compares the raw path and Hono matches the decoded one, so a check here on `/api/admin/` is skipped by `/api/%61dmin/`, which still runs the route. An encoded prefix (`/%61pi/…`) goes to the other framework, so its routes need their own checks.
+- **Decide who answers an unknown path under the prefix.** Hono does by default, with its own 404, and the other framework never sees the request. To hand it back: `app.notFound((c) => framework(c.req.raw, c.env, c.executionCtx as ExecutionContext))` (Hono's own type is narrower than Cloudflare's, hence the cast). That fails with "Body has already been used" once a middleware or handler has read the body.
+- **Put access checks in Hono middleware.** The Worker compares the raw path and Hono decodes letters before it matches, so a check here on `/api/admin/` is skipped by `/api/%61dmin/`, which still runs the route. The *Guards* section of [`routing.md`](routing.md) covers the encodings a Hono guard can miss. An encoded prefix (`/%61pi/…`) goes to the other framework, so its routes need their own checks.
 - **Set `notFound` and `onError` on the app `basePath()` returns, the one you export.** `basePath()` returns a new app, and a `notFound` set later on the original doesn't reach it.
 
 ## What reaches the handler

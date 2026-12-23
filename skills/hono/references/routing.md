@@ -8,9 +8,10 @@ Send each path you rely on through `hono batch`, the trailing-slash and percent-
 
 ## Guards
 
-- **Guard a subtree with `/admin/*`.** It matches `/admin`, `/admin/` and everything below. `app.use('/admin', guard)` matches `/admin` only, so `/admin/` and `/admin/x` reach an `/admin/*` handler with no check.
+- **Guard a subtree with `/admin/*`.** It matches `/admin`, `/admin/` and every path below that is spelled with a real `/`. `app.use('/admin', guard)` matches `/admin` only, so `/admin/` and `/admin/x` reach an `/admin/*` handler with no check.
 - **Register a guard with `use`.** `app.post('/api/*', guard)` runs for POST alone, and a GET under `/api` passes.
-- **Decide on `c.req.path`, never on the raw URL.** Hono matches the decoded path: `/%61dmin/users` runs the `/admin/users` route, while `new URL(c.req.url).pathname` still reads `/%61dmin/users`. A check that compares the raw string is skipped by one encoded letter.
+- **Never decide on the raw URL.** Hono decodes letters before it matches: `/%61dmin/users` runs the `/admin/users` route, while `new URL(c.req.url).pathname` still reads `/%61dmin/users`. A check that compares the raw string is skipped by one encoded letter.
+- **When a param route can reach what a guard protects, check the decoded param in the handler.** Beside `/files/:path{.+}`, both `use('/files/private/*', guard)` and a check on `c.req.path` are skipped by `/files/private%2Fx`, and the handler receives `private/x`. The next section says why.
 
 ## Trailing slashes
 
@@ -28,8 +29,10 @@ Send each path you rely on through `hono batch`, the trailing-slash and percent-
 
 ## Percent-encoding
 
-- **Write routes in decoded form.** `/日本` and `/a b` match their encoded requests. A route written `/a%20b` never matches.
-- **Treat a param as untrusted text that may hold `/` or `..`.** `/files/:name` receives `a/b` from `/files/a%2Fb` and `../x` from `/files/%2E%2E%2Fx`. Validate it before it becomes a file path, an object key or part of an upstream URL. A regex constraint tests the decoded value.
+Hono decodes twice. Routing, regex constraints and `c.req.path` see letters, spaces and non-ASCII decoded, with reserved characters (`/ ? # @ + : & = $ , ;` and `%`) still encoded. `c.req.param()` then decodes those too.
+
+- **Write a space or a non-ASCII letter in a route as itself.** `/日本` and `/a b` match their encoded requests, and a route written `/a%20b` never matches. A reserved character matches only the spelling in the route: `/x@y` doesn't match `/x%40y`.
+- **Validate the value `c.req.param()` returns** before it becomes a file path, an object key or part of an upstream URL. `/files/:name` receives `a/b` from `/files/a%2Fb` and `../x` from `/files/%2E%2E%2Fx`. A constraint doesn't stop this: `{[^/]+}` accepts `a%2Fb`, and the handler still gets `a/b`.
 - **Don't decode a param again.** `%252F` arrives as `%2F`, and a second decode turns it into `/`. Malformed input such as `%ZZ` arrives unchanged.
 
 ## HEAD
@@ -43,6 +46,6 @@ Hono answers 404 for a known path with the wrong method, OPTIONS included. When 
 
 ## Route shapes that fail
 
-- **Match a suffix inside the constraint**: `/:file{.+\\.json}`. `/:id{[0-9]+}.json` registers on the default router and never matches.
+- **Match a suffix inside the constraint**: `/:file{[^/]+\\.json}`. `/:id{[0-9]+}.json` registers on the default router and never matches.
 - **Never name a param `__proto__`, and never put an optional param after a wildcard (`/files/*/:name?`).** The default router accepts both at registration, then rejects every request to the app, unrelated routes included, outside `onError`.
 - **When the app picks its own router (`hono/tiny`, `RegExpRouter`), load the app in a test.** A shape that router can't match, such as an anchored constraint (`{^[0-9]+$}`) or a named group, throws `UnsupportedPathError` when the route is added. The default router and `hono/quick` accept those two.

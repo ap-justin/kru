@@ -11,7 +11,8 @@ user-invocable: false
      (1) `user-invocable: false` in the frontmatter;
      (2) the released packages: `@hono/cli` and `create-hono@latest` for upstream's `@next`, its two TODO comments removed, and the 1.0.1 command list;
      (3) two import lines that fail on 5.0.5: `appendTrailingSlash` for `trailingSlash`, and `getConnInfo` from the adapter package, since `hono/conninfo` exports types only;
-     (4) the *Kru references* section. `references/routing.md`, `references/v5.md` and `references/inside-a-worker.md` are Kru-authored and kept as is.
+     (4) the `basicAuth` example registered with `app.use`, since upstream's `app.post` leaves GET open;
+     (5) the *Kru references* section. `references/routing.md`, `references/v5.md` and `references/inside-a-worker.md` are Kru-authored and kept as is.
      -->
 
 # Hono Skill
@@ -22,7 +23,7 @@ Build Hono web applications. This skill provides inline API knowledge for AI. Us
 
 Read the one that matches before you write or review the code:
 
-- **A guard, a trailing slash, an encoded path, HEAD, or 404 against 405** → [`references/routing.md`](references/routing.md). Also when a route answers 404 or skips its middleware for no visible reason.
+- **A guard, a param used in a file path, object key or upstream URL, a regex or suffix route, a trailing slash, HEAD, or 404 against 405** → [`references/routing.md`](references/routing.md). Also when a route answers 404 or skips its middleware for no visible reason.
 - **Adding `hono`, bumping it, or a repo still on v4** → [`references/v5.md`](references/v5.md): the lowest safe version, and what v5 changes without an error.
 - **Hono in a Worker that also serves another framework, or loaded on demand** → [`references/inside-a-worker.md`](references/inside-a-worker.md).
 
@@ -316,7 +317,7 @@ import { appendTrailingSlash, trimTrailingSlash } from 'hono/trailing-slash'
 // Registration
 app.use(logger()) // all routes
 app.use('/api/*', cors()) // specific path
-app.post('/api/*', basicAuth({ username: 'admin', password: 'secret' }))
+app.use('/api/*', basicAuth({ username: 'admin', password: 'secret' }))
 ```
 
 ### Custom Middleware
