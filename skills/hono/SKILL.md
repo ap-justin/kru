@@ -6,7 +6,7 @@ user-invocable: false
 
 <!-- vendored from `honojs/skills` main:skills/hono @ f8ecd01 (MIT; LICENSE kept).
      Hono's own agent skill — inline API reference plus the Hono CLI request/batch/snapshot loop. backs the `hono-builder` and `hono-ui-builder` seats.
-     its sibling `hono-jsx` (server-rendered pages) is left upstream: the seat builds the API side only.
+     its sibling `hono-jsx` (server-rendered pages) is left upstream; the `hono-ui-builder` row in `SOURCES.md` says why.
      re-sync: re-download skills/hono/SKILL.md from the honojs/skills repo, then re-apply what upstream still lacks:
      (1) `user-invocable: false` in the frontmatter;
      (2) the released packages: `@hono/cli` and `create-hono@latest` for upstream's `@next`, its two TODO comments removed, and the 1.0.1 command list;
@@ -24,7 +24,7 @@ Build Hono web applications. This skill provides inline API knowledge for AI. Us
 Read the one that matches before you write or review the code:
 
 - **A guard, a param used in a file path, object key or upstream URL, a regex or suffix route, a trailing slash, HEAD, or 404 against 405** → [`references/routing.md`](references/routing.md). Also when a route answers 404 or skips its middleware for no visible reason.
-- **Adding `hono`, bumping it, or a repo still on v4** → [`references/v5.md`](references/v5.md): the lowest safe version, and what v5 changes without an error.
+- **Adding `hono`, bumping it, or a repo that resolves it below 5.0.5, v4 included** → [`references/v5.md`](references/v5.md): the lowest safe version, and what v5 changes without an error.
 - **Hono in a Worker that also serves another framework, or loaded on demand** → [`references/inside-a-worker.md`](references/inside-a-worker.md).
 
 ## Latest Documentation

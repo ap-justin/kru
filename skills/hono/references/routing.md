@@ -11,7 +11,7 @@ Send each path you rely on through `hono batch`, the trailing-slash and percent-
 - **Guard a subtree with `/admin/*`.** It matches `/admin`, `/admin/` and every path below that is spelled with a real `/`. `app.use('/admin', guard)` matches `/admin` only, so `/admin/` and `/admin/x` reach an `/admin/*` handler with no check.
 - **Register a guard with `use`.** `app.post('/api/*', guard)` runs for POST alone, and a GET under `/api` passes.
 - **Never decide on the raw URL.** Hono decodes letters before it matches: `/%61dmin/users` runs the `/admin/users` route, while `new URL(c.req.url).pathname` still reads `/%61dmin/users`. A check that compares the raw string is skipped by one encoded letter.
-- **When a param route can reach what a guard protects, check the decoded param in the handler.** Beside `/files/:path{.+}`, both `use('/files/private/*', guard)` and a check on `c.req.path` are skipped by `/files/private%2Fx`, and the handler receives `private/x`. The next section says why.
+- **When a param route can reach what a guard protects, check the decoded param in the handler.** Beside `/files/:path{.+}`, both `use('/files/private/*', guard)` and a check on `c.req.path` are skipped by `/files/private%2Fx`, and the handler receives `private/x`. *Percent-encoding* below says why.
 
 ## Trailing slashes
 
