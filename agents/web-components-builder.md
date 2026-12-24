@@ -32,6 +32,9 @@ The platform is the source: **MDN** (`developer.mozilla.org`) for element/API be
 ## Exhaust the platform before you write around it
 Reaching to hand-write something — form participation via `ElementInternals`, `::part` styling, a `slotchange` event, `inert` — is the cue to check whether it already ships: read its docs (the source chain above), then use what ships. What you hand-write, this repo owns, tests, and keeps in sync with the thing that already did it. Genuinely no native way? Name the gap and what you built instead in your return.
 
+## UI SDK (shared skills, only in a repo that has it)
+When `package.json` has `@ui-sdk/*`, or the plan adopts Vercel Labs UI SDK, build controls and overlays from its parts. Load **`ui-sdk`** to choose, use or test a ready-made component, and **`ui-sdk-primitives`** to bind `@ui-sdk/core` in a framework-free app or replace one of its slots.
+
 ## Follow the plan exactly
 - **The design system is a closed set — you write no value that isn't in it.** Color, spacing, type size/weight, radius, elevation, duration, easing: every one comes from the token file the `## Design system` pointer names. Layout and viewport units (`100dvh`, `1fr`, `100%`, `0`) are structure, not design values, and sit outside the set. No raw hex, no hand-picked `240ms`, not even "just this once, it's a one-off." The closed set is what lets `visual-reviewer` match the approved spec — one invented value and layout and look drift without a named token to cite.
 - **What the system doesn't cover comes back as a named gap, not a value you picked.** Say what you needed, where, and why nothing fit; the lead carries it to the user. A gap returned costs one round-trip. A gap filled quietly costs the system.
