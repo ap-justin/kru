@@ -129,7 +129,7 @@ TanStack Table). So adding a skill here is a row plus the skill, and the seat fi
 | `lism-css` (or a `lism-css` stylesheet link) | `lism-css` |
 | `tailwindcss` | `tailwind` — v4, and `v3-lts` is a different product rather than a version behind, so the brief names the installed major |
 | `components.json` | `shadcn` — the repo has settled its primitive library, and `ark-ui`'s reach-for section is where that rule lives. On the UI SDK base (`style` starts with `ui-sdk-`, which `npx shadcn@latest info` reports as `base: ui-sdk`) the repo also has `@ui-sdk/react`, so it answers yes twice, and the brief names both `shadcn` and `ui-sdk` |
-| `@base-ui/react` | `base-ui` — a shadcn repo on `base: "base-ui"` answers yes twice, and the brief names both |
+| `@base-ui/react` | `base-ui` — a shadcn repo that `npx shadcn@latest info` reports as `base: base` answers yes twice, and the brief names both |
 | `@tanstack/react-table` | **no kru skill** — the playbook ships in the installed `react-table` and `table-core` packages, and the brief names both `skills/` directories |
 | `charmbracelet/bubbletea` (`go.mod`) · `ratatui` (`Cargo.toml`) · `textual` (`pyproject.toml`) · `ink` (`package.json`) | `tui-design` — the repo draws a terminal screen rather than printing to one |
 | an ACP agent — `@agentclientprotocol/*` (`package.json`), `agent-client-protocol` (`pyproject.toml`), the `agent-client-protocol` crate (`Cargo.toml`), or hand-written `session/new` / `session/prompt` / `session/update` handling (a `src/acp/`) | `acp` — carried by `zig-developer`; the brief names it for any other seat building the agent side |
