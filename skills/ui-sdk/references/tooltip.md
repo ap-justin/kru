@@ -27,7 +27,7 @@ Keep the button focusable with `aria-disabled="true"` and ignore its presses in 
 
 - `delay` is 600 ms and `closeDelay` is 0. Keyboard focus opens the tooltip at once.
 - Tooltips group on their own: once one is open, the next opens immediately. There is no provider, so a different delay for the whole app lives in the project's own wrapper.
-- For many triggers with one tooltip, create a controller with `createTooltipController<Payload>()` from `@ui-sdk/core/tooltip`. Pass it to `Tooltip` and to each `TooltipTrigger` with a `payload`, then read `state.payload` in a children function on `TooltipContent`.
+- For many triggers with one tooltip, create a controller with `createTooltipController<Payload>()` from `@ui-sdk/core/tooltip`. Pass it to `Tooltip` and to each `TooltipTrigger` with a `payload`, then read `state.payload` in a children function on `<TooltipContent<Payload>>`. The content renders before the first open, so handle an `undefined` payload. Give each trigger its own `aria-label`: with `type="label"` alone, no trigger has a name until the first open, and then all of them take the name of the last one opened.
 
 ## Style and layout
 

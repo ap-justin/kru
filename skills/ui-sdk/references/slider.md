@@ -1,6 +1,6 @@
 # Slider
 
-Pass a number for one thumb and an array for a range. Callbacks return the shape you passed, so `[40]` reports `[41]` and `40` reports `41`.
+Pass a number for one thumb and an array for a range. Callbacks return the shape you passed, so `[40]` reports `[41]` and `40` reports `41`. In a shadcn project, always pass an array: its `Slider` draws one thumb per entry, and two for a plain number.
 
 ## Example · a price range in a form
 

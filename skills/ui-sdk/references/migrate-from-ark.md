@@ -1,6 +1,6 @@
 # Move from Ark UI
 
-Compared on `@ark-ui/react@5.37.2` and `@ui-sdk/react@0.1.0-beta.26`. Tooltip, tabs and slider are mapped in full. For another part, apply *What changes everywhere* and map its props from both packages' installed types.
+Compared on `@ark-ui/react@5.37.2` and `@ui-sdk/react@0.1.0-beta.26`. The common props of tooltip, tabs and slider are mapped below. For a prop with no row, or another part, apply *What changes everywhere* and read both packages' installed types. In another framework, take the names from its adapters' installed types too.
 
 ## Order the move
 
@@ -18,13 +18,15 @@ A part is moved when its name, keyboard path, form data and server HTML match st
 | Ark UI | UI SDK |
 |---|---|
 | `X.Root`, `X.Trigger` from one namespace | `X`, `XTrigger` as named exports of `@ui-sdk/react/<part>` |
-| `asChild` with a child element | `render={<a href="/export" />}`. A wrapper that takes the element as `children` passes it as `render={children}`: the element keeps its own content and handlers |
+| `asChild` with a child element | `render={<a href="/export" />}`. A wrapper that takes the element as `children` passes it as `render={children}`: the element keeps its own content and handlers. Type that prop `ReactElement`, because `render` refuses a `ReactNode` |
 | `onValueChange({ value })`, `onOpenChange({ open })` | `onValueChange(value, details)`, `onOpenChange(open, details)` |
 | Controlled: skip the state update to refuse | Skip it and call `details.cancel()` |
 | `Portal` and `X.Positioner` around the content | Neither: the content renders in place and shows in the browser's top layer |
 | `positioning={{ placement: "bottom-start", gutter: 8 }}` on the root | `side="bottom" align="start" sideOffset={8}` on the content |
-| `lazyMount`, `unmountOnExit` | Closed content unmounts by default; `keepMounted` keeps it |
-| `onExitComplete` | `onOpenChangeComplete(open)` |
+| `lazyMount`, `unmountOnExit` | Closed content unmounts by default; `keepMounted` keeps it. Tooltip content always stays, hidden |
+| `onExitComplete` | `onOpenChangeComplete={(open) => { if (!open) … }}`, because it also runs after opening |
+| `X.RootProvider` with `useX()` | `controller={…}` on the part, from `create<Part>Controller()`. Its reads don't re-render, so keep state you display in React state |
+| `X.Context` | A children function on the part, which receives that part's state |
 | `data-scope` and `data-part` selectors | `data-slot`, or the class you pass |
 
 ### State attributes
@@ -76,12 +78,12 @@ The content is now a sibling of its trigger, so the parent's rules and events re
 | `closeOnScroll` | No matching prop |
 | `interactive` | Always on: the pointer can move onto the content |
 | `aria-label` on the root | Write the text in the content and choose `type` |
-| `triggerValue`, `onTriggerValueChange` | `createTooltipController` with a `payload` on each trigger |
+| `triggerValue`, `onTriggerValueChange` | `createTooltipController` with a `payload` and an `aria-label` on each trigger |
 | `data-state`, `data-expanded` on the trigger | None: style the trigger from its own state |
 
 The defaults differ, so write Ark's old delay, side and offset out when the design should stay the same.
 
-Ark describes the trigger, and only while the tooltip is open. An icon-only button therefore needed its own `aria-label`. UI SDK links the text at all times. Either drop the `aria-label` and set `type="label"`, or keep it and set `type="label"` when both say the same thing, so it's read once.
+Ark describes the trigger, and only while the tooltip is open. An icon-only button therefore needed its own `aria-label`. UI SDK links the text at all times. For a tooltip with one trigger, either drop the `aria-label` and set `type="label"`, or keep it and set `type="label"` when both say the same thing, so it's read once.
 
 ## Tabs
 
@@ -102,7 +104,7 @@ Three behaviors change without a type error:
 - **A first tab is selected.** Ark with no `defaultValue` selects nothing. To keep that, control the tabs and start from `value={null}`; `defaultValue={null}` still selects the first tab.
 - **Disabled tabs take focus.** Ark skips them with the arrows. UI SDK stops on them, with `aria-disabled` in place of the native `disabled`, so move `:disabled` styles and test queries to `data-disabled`.
 
-The indicator arrives without positioning. Give it `position: absolute` and set its place and size from the variables.
+The indicator arrives without positioning or a transition. Put `position: relative` on the list and `position: absolute` on the indicator, set its place and size from the variables, and add the transition. Hide it while `:not([data-visible])`, because it has no position until the page's script runs.
 
 ## Slider
 
@@ -141,7 +143,7 @@ The thumbs move inside `SliderTrack`, which centers them on its line, and `Slide
 | `Slider.Range` | `SliderIndicator` |
 | `Slider.ValueText` | `SliderValue` |
 | `Slider.Label` | `FieldLabel` inside a `Field` |
-| `value={[40]}` for one thumb | `value={40}`; an array still works and stays an array in callbacks |
+| `value={[40]}` for one thumb | `value={40}`; an array still works, stays an array in callbacks, and is what shadcn's `Slider` needs |
 | `onValueChangeEnd({ value })` | `onValueCommit(value, details)` |
 | `aria-label={[…]}` on the root | `aria-label` on each `SliderThumb` |
 | `getAriaValueText={({ value }) => …}` | `format={(value) => …}`, which also sets the visible value |
