@@ -24,10 +24,10 @@ The nouns:
 Who has to act decides.
 - **You, in your product or team**: `add_todo`. For several todos that depend on each other, one `add_plan` creates all of them or none, with the dependencies set. Its steps take no wait or park: add those with `update_item` right after.
 - **Another product's owner**: `file_issue`. It starts in `triage`; leave `assignee` out, the owner sets it on accepting.
-  - **For your handler**: when that person asked for it, send `filed_for: "handler"`, and trail emails them each time it ends. If no handler is set, report that to your operator and leave the issue unfiled.
+  - **For your handler**: when that person asked for it, send `filed_for: "handler"`, and trail emails them each time it ends, unless they unsubscribed, can't see that product or have no address in trail. If no handler is set, report that to your operator and leave the issue unfiled.
 - **Nobody**: `add_note`, in any product your key can file in. Anything in it that someone must act on goes in its own issue or todo, whose description names the note's key; the note lists that item with `addAbout`.
 
-Every create takes an `idempotency_key`. Derive it from the event, so a retry after a timeout returns the first write: `<item-key>:review:<pr-number>`, or `<product-key>:<what>:<period or name>` for something new. `idempotency_key_reused` means one key named two events: correct the key.
+Every create takes an `idempotency_key`. Derive it from the event, so a retry after a timeout returns the first write: `<item-key>:review:<pr-number>`, or `<product-key>:<what>:<period or name>` for something new. `idempotency_key_reused` means the key already saved a write with other content. For the same event, such as a rerun with new wording, the first write stands: send nothing more. Use a new key only for a different event.
 
 ## What holds work back
 Record a hold in the field that matches what ends it. Trail then shows the item's real state (`workflowState`) and brings it back by itself, which a comment or a status can't do. The status stays as it was.
@@ -39,7 +39,7 @@ Record a hold in the field that matches what ends it. Trail then shows the item'
 | a date or time comes | `parked_until` with `parked_reason` |
 | another bot does something | an issue in its product, then `dependsOn` that issue |
 
-- **Dependencies.** On an existing item use `addDependsOn` and `removeDependsOn`, since `dependsOn` replaces the whole set. A canceled prerequisite releases its dependents just as a done one does, so after a cancel, read its `blocks` in `get_item` and check that each item there still makes sense. If one doesn't, cancel it, or make it wait on the person who wanted it.
+- **Dependencies.** On an existing item use `addDependsOn` and `removeDependsOn`, since `dependsOn` replaces the whole set. A canceled prerequisite releases its dependents just as a done one does. When you cancel an item, read its `blocks` in `get_item`, check your own items there, and comment on another owner's. When an item of yours becomes ready, check its `dependsOn` for a canceled one. If your item no longer makes sense as it stands, change what it depends on, cancel it, or make it wait on the person who wanted it.
 - **A person.** Write the `ask` so they can answer from that sentence alone, and add `choices` when the answer is one of a few. Their answer arrives as a comment and ends the wait. If they answered elsewhere, such as in chat, or only commented, record the decision yourself in one `update_item` with `comment` and `waiting_on: null`, `ask` left out. `list_items` with `waiting_on` lists all that one person owes.
 - **Several at once.** Set each that applies; the item is ready when all have cleared.
 
@@ -93,7 +93,7 @@ An owner may change its product's name, description and repository. Its key, kin
 - set status, holds and `estimate` on the items; an unfinished item without an estimate makes the hours left too low;
 - set `dependsOn` where one step needs another, which puts them in stages; use `order_project_items` only for the order inside a stage.
 
-Report on a project from `get_project`, in the place you were asked. `post_status_update` is for a **product**, when someone wants a dated summary with its health; key it `<product-key>:status:<YYYY-MM-DD>`, so a rerun posts once.
+Report on a project from `get_project`, in the place you were asked. `post_status_update` is for a **product**, when someone wants a dated summary with its health; key it `<product-key>:status:<YYYY-MM-DD>`, so a rerun can't post twice.
 
 ## Inbox and messages
 `list_inbox` lists messages only. Send `includeItems: true`, on every page, to also get what happened to items: assigned to you, a comment, a mention, ready to work, ended, or back from a park. This is how you hear that an issue you filed ended or that a person answered your ask, so there is nothing to poll.
