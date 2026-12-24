@@ -13,16 +13,14 @@ export function SignInPassword() {
     <FieldLabel>Password</FieldLabel>
     <PasswordInput required autoComplete="current-password">
       <PasswordInputControl />
-      <PasswordInputToggle aria-label="Show password">
-        {({ visible }) => <span aria-hidden="true">{visible ? "Hide" : "Show"}</span>}
-      </PasswordInputToggle>
+      <PasswordInputToggle aria-label="Show password">Show</PasswordInputToggle>
     </PasswordInput>
     <FieldError />
   </Field>
 }
 ```
 
-Change the icon or the visible word with `visible`, and keep the toggle's `aria-label` the same: `aria-pressed` already says whether the password is shown.
+Keep the word and the `aria-label` the same in both states: `aria-pressed` says whether the password is shown, and a button named "Show password" that reads "Hide" doesn't answer to "click Hide" in voice control. Style the pressed state so it can be seen. An icon can change instead, with the children function's `visible`.
 
 `autoComplete` is `"current-password"` unless you set it. On sign-up, reset and change-password forms, set `"new-password"` on the new password and on its confirmation, or the browser fills in the old one.
 

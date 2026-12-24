@@ -2,7 +2,7 @@
 
 Password Input, Date Input, File Input and Image Cropper, compared on `@ark-ui/react@5.37.2` and `@ui-sdk/react@0.1.0-beta.26`. Read [migrate-from-ark.md](migrate-from-ark.md) first: its order of work and *What changes everywhere* apply to these parts too. Ark's `translations` prop has no single replacement: see *Write the text for the page's language* in [SKILL.md](../SKILL.md).
 
-Both libraries put every input and its value in the server's HTML. The cropper shows the photo there, and UI SDK keeps its selection, handles and buttons hidden or disabled until the photo loads.
+Both libraries put every input in the server's HTML, with its starting value if it has one. The cropper shows the photo there, and UI SDK keeps its selection, handles and buttons hidden or disabled until the photo loads.
 
 ## Password Input
 
@@ -23,7 +23,7 @@ Both libraries put every input and its value in the server's HTML. The cropper s
   <FieldLabel>New password</FieldLabel>
   <PasswordInput name="password" autoComplete="new-password" required>
     <PasswordInputControl />
-    <PasswordInputToggle aria-label="Show password">{({ visible }) => (visible ? "Hide" : "Show")}</PasswordInputToggle>
+    <PasswordInputToggle aria-label="Show password">Show</PasswordInputToggle>
   </PasswordInput>
 </Field>
 ```
@@ -32,7 +32,7 @@ Both libraries put every input and its value in the server's HTML. The cropper s
 |---|---|
 | `value`, `defaultValue`, `onChange` on `PasswordInput.Input` | `value`, `defaultValue`, `onValueChange` on `PasswordInput` |
 | `onVisibilityChange({ visible })` | `onVisibleChange(visible, details)` |
-| `PasswordInput.Indicator` with `fallback` | A children function on the toggle |
+| `PasswordInput.Indicator` with `fallback` | The constant word `Show`, or an icon that changes: the toggle's children function gets `visible` |
 | `translations.visibilityTrigger` | One fixed `aria-label` on the toggle, which you now have to write |
 | `invalid` | The `Field` around it |
 | `ignorePasswordManagers` | No matching prop: put the managers' own attributes, such as `data-1p-ignore`, on `PasswordInputControl` |
@@ -95,7 +95,7 @@ Five behaviors change without a type error:
 - **The language follows the page.** With no `locale`, Ark always shows a US date. UI SDK takes the page's `lang` once it hydrates, and its server HTML still shows a US date, so pass `locale`.
 - **Reset works.** Ark's segments ignore it; UI SDK goes back to `defaultValue`.
 - **Enter submits the form** from a segment. In Ark it does nothing.
-- **Segments are `input` elements.** Ark's are editable spans, so tests read `value` where they read text, and global `input` styles now reach the segments.
+- **Segments are `input` elements.** Ark's are editable spans, so tests that read a segment's text now read its `value`, and global `input` styles now reach the segments.
 
 ## File Input
 
@@ -149,7 +149,7 @@ Ark calls it `FileUpload`.
 | `FileUpload.ClearTrigger`, `clearFiles()` | `clear()` on a controller |
 | `transformFiles` | No matching prop: change the files before you upload them |
 
-The field name and file entries stay the same, but Ark can submit files the page doesn't show. In Ark, the native input holds the last pick, rejected files included; after a reset it's empty while the list stays. UI SDK submits exactly the listed files. A server that filtered out bad files still has to.
+The field name and file entries stay the same, but Ark can submit files the page doesn't show. In Ark, a pick where every file is rejected leaves those files in the native input, in place of the listed ones; after a reset the native input is empty while the list stays. UI SDK submits exactly the listed files. A server that filtered out bad files still has to.
 
 Four more behaviors change without a type error:
 
@@ -185,20 +185,25 @@ Four more behaviors change without a type error:
 |---|---|
 | `src` on `ImageCropper.Image` | `src` on `ImageCropper` |
 | Handles inside `ImageCropper.Selection` | Handles beside the selection, in the viewport |
-| `cropShape` | `shape` |
+| `cropShape="circle"`, which also locks the crop to a square | `shape="circle"` with `aspectRatio={1}`; alone, it can be an oval |
 | `fixedCropArea` | `mode="frame"` |
 | `initialCrop` in screen pixels | `defaultCrop` in the photo's own pixels |
 | `onCropChange({ crop })` in screen pixels, `api.getCropData()` in photo pixels | `onCropChange(crop, details)` in photo pixels, with `rotation`, `flipX` and `flipY` |
 | `api.getCroppedImage({ type, quality })` | `cropImage(src, crop, { type, quality, width })` |
 | `rotation` in any degrees | Quarter turns only |
 | `zoom`, `onZoomChange`, `minZoom` | No zoom value to control: `setZoom()` on a controller, `maxZoom`, or `ImageCropperZoom` |
+| `minWidth`, `minHeight` in screen pixels | The same names, in the photo's own pixels |
 | `maxWidth`, `maxHeight`, `nudgeStep` | No matching prop |
 
-Neither one submits a form value. Convert saved crops: Ark's `onCropChange` numbers depend on how wide the cropper was on that screen, so only values from `getCropData()` carry over, with `rotate` renamed `rotation`.
+Neither one submits a form value. Convert saved crops: Ark's `onCropChange` numbers depend on how wide the cropper was on that screen, so only values from `getCropData()` carry over. Ark measures them on the photo before it's turned or flipped, UI SDK after:
+
+- **Not turned or flipped:** pass `x`, `y`, `width` and `height` as they are.
+- **Flipped:** keep `flipX` or `flipY` and mirror the box. For `flipX`, `x` becomes the photo's width minus `x` minus `width`; for `flipY`, do the same with `y` and the heights.
+- **Turned:** ask the user for a new crop.
 
 Four behaviors change without a type error:
 
 - **The file gets bigger.** Ark's `getCroppedImage()` is the size of the selection on screen: 200 by 100 for a region of 600 by 300 in the photo. `cropImage` returns 600 by 300. Pass `width` to keep the upload small.
-- **You get a named `File`**, `photo.png` for `photo.png`, where Ark returns a `Blob` with no name. Set `name` when the server keeps it.
+- **You get a named `File`**, where Ark returns a `Blob` with no name. It's `image` when you pass a URL and the picked file's name when you pass that `File`, with the output type's extension: `photo.png` cut as WebP is `photo.webp`. Set `name` when the server keeps it.
 - **You write the names.** Ark names the cropper itself and hides the image from screen readers. UI SDK needs `aria-label` on the cropper and `alt` on the image.
-- **Each handle is a Tab stop** that the arrows resize. Ark resizes with Alt and an arrow on the selection. `+` and `-` now change the crop, not only the view.
+- **Each handle is a Tab stop** that the arrows resize. Ark resizes with Alt and an arrow on the selection. `+` and `-` now call `onCropChange`; in Ark they change the saved region without calling it.

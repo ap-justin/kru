@@ -38,7 +38,7 @@ Test cancellation on an uncontrolled part: refuse the first attempt, check that 
 
 ## Reset a controlled part
 
-Pass `defaultValue` beside `value` on a controlled part inside a form. A form reset then runs `onValueChange` with that default and the reason `reset`, just after the `reset` event, so a test has to wait for it. Without it, the callback never runs and your state keeps the old value. On File Input, the page then lists files the form no longer submits.
+Pass `defaultValue` beside `value` on a controlled part inside a form. A form reset then runs `onValueChange` with that default and the reason `reset`, just after the `reset` event, so a test has to wait for it. Without `defaultValue`, the callback never runs and your state keeps the old value. On File Input, the page then lists files the form no longer submits.
 
 ## Write the text for the page's language
 

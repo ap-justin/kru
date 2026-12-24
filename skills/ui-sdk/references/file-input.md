@@ -12,7 +12,7 @@ import { useState } from "react"
 const why: Record<string, string> = {
   "file-type": "isn't an image",
   "file-too-large": "is over 5 MB",
-  "too-many-files": "is more than the three photos allowed",
+  "too-many-files": "is over the limit of 3 photos",
 }
 
 export function PhotoField() {
@@ -37,13 +37,13 @@ export function PhotoField() {
         </FileInputItem>
       </FileInputList>
     </FileInput>
-    {problems.length > 0 && <ul role="alert">{problems.map((problem) => <li key={problem}>{problem}</li>)}</ul>}
+    {problems.length > 0 && <div role="alert"><ul>{problems.map((problem, i) => <li key={i}>{problem}</li>)}</ul></div>}
     <FieldError />
   </Field>
 }
 ```
 
-`FileInputList` repeats the one `FileInputItem` inside it, so the children function goes on the item. When one pick has both good and bad files, `onValueChange` runs before `onReject`, so clearing the messages there keeps the new ones.
+`FileInputList` repeats the one `FileInputItem` inside it, so the children function goes on the item. When one pick has both good and bad files, `onValueChange` runs before `onReject`, so clearing the messages in `onValueChange` keeps the new ones.
 
 Only the trigger and the label open the picker. A click on the rest of the drop area does nothing, so keep a trigger inside it.
 
