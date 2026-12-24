@@ -40,6 +40,8 @@ Test cancellation on an uncontrolled part: refuse the first attempt, check that 
 
 Pass `defaultValue` beside `value` on a controlled part inside a form. A form reset then runs `onValueChange` with that default and the reason `reset`, just after the `reset` event, so a test has to wait for it. Without `defaultValue`, the callback never runs and your state keeps the old value. On File Input, the page then lists files the form no longer submits.
 
+React resets a `<form action={fn}>` itself each time the action finishes, even when the server refused the data, so the next send carries the defaults. To keep what the user entered, call the action from `onSubmit`: `event.preventDefault()`, read the `FormData`, then run the action inside `startTransition`.
+
 ## Write the text for the page's language
 
 `locale` changes how values look. It doesn't translate the text a part writes itself, and much of that is only heard by screen readers. An empty `FieldError` shows English or the browser's language, not the page's. When the page's language is fixed or isn't English, write these yourself:

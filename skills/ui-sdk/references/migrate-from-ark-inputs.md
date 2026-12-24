@@ -62,7 +62,7 @@ Form data is the same. Three behaviors change without a type error:
 // UI SDK
 <Field>
   <FieldLabel>Due date</FieldLabel>
-  <DateInput name="due" locale="en-GB" defaultValue="2026-11-02" onValueChange={(value) => save(value)} />
+  <DateInput name="due" locale="en-GB" defaultValue="2026-11-02" min="2000-01-01" onValueChange={(value) => { if (value && value >= "2000-01-01") save(value) }} />
   <FieldError />
 </Field>
 ```
@@ -84,14 +84,16 @@ Form data changes, so change the code that reads it in the same pull request:
 | One date, `en-US` | `due=11/2/2026` | `due=2026-11-02` |
 | The same date, `de-DE` | `due=2.11.2026` | `due=2026-11-02` |
 | Range, both set | `due[0]=11/2/2026` and `due[1]=11/9/2026` | Two inputs, two names |
-| Empty, or half typed | `due=`, but still a date when only part of a saved one was erased | `due=` when empty; a half-typed date stops the submit |
+| Empty, or half typed | `due=`, but still a date when only part of a saved one was erased | `due=` when empty; a date with only some segments filled stops the submit |
+| Year typed as `26`, `en-US` | `due=11/2/26` | `due=0026-11-02`, unless a `min` stops the submit |
 | Disabled | nothing | nothing |
 
 An Ark field with its own `format` may already send ISO: read what it submits before changing the server.
 
-Five behaviors change without a type error:
+Six behaviors change without a type error:
 
-- **Rules now stop the form.** Ark's `required` never does, and on blur Ark changes a date outside `min` and `max` to a different one, with no message. UI SDK keeps the typed date, marks it invalid and refuses to submit. Add a `FieldError` so the user sees why.
+- **Rules now stop the form.** Ark's `required` never does, and on blur Ark changes a date outside `min` and `max` to a different one, with no message. UI SDK keeps the typed date, marks it invalid and refuses to submit. Add a `FieldError` so the user sees why. The example's `min` is new: set it to the earliest day you accept.
+- **A callback that saves needs its own check.** `min` stops only the form. `onValueChange` still runs with a date before it, and with `null` as soon as one segment of a date is erased, where Ark waits until all are. The example saves neither, so a date cleared on purpose reaches the server only through the form.
 - **The language follows the page.** With no `locale`, Ark uses its `LocaleProvider`, or a US date without one. UI SDK takes the page's `lang` once it hydrates, and its server HTML still shows a US date, so pass `locale`: the provider's, if the app has one.
 - **Reset works.** Ark's segments ignore it; UI SDK goes back to `defaultValue`.
 - **Enter submits the form** from a segment. In Ark it does nothing.
@@ -172,7 +174,7 @@ Four more behaviors change without a type error:
 </ImageCropper.Root>
 
 // UI SDK
-<ImageCropper src={src} aria-label="Crop your photo" aspectRatio={1} shape="circle" onCropCommit={(crop) => save(crop)}>
+<ImageCropper src={src} aria-label="Crop your photo" aspectRatio={1} shape="circle" onCropCommit={(crop, { reason }) => { if (reason !== "image-load") save(crop) }}>
   <ImageCropperViewport className="crop-view">
     <ImageCropperImage alt="Your photo" />
     <ImageCropperSelection />

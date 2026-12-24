@@ -45,7 +45,8 @@ Render it as `<AvatarForm key={src} src={src} onSave={…} />`. Without the `key
 
 - It's in the photo's own pixels, after turning and flipping. Resizing the page doesn't change it, and `cropImage` keeps full resolution unless you pass `width` or `height`. A phone photo's stored rotation is already applied.
 - With no `defaultCrop`, `onCropChange` and `onCropCommit` run once when the photo loads. With one, they stay silent until the user moves something: start your state from the same crop.
-- `onCropChange` runs through a drag, and `onCropCommit` once at the end. To save as the user crops, without a button, use `onCropCommit`.
+- Use a stored crop only with the photo it was made on. On a smaller photo, `cropImage` returns an empty or partly empty image with no error. The crop is also set before the photo loads, so move the save button inside the children function, take `loading` beside `error`, and use `disabled={loading || error || !crop}`.
+- `onCropChange` runs through a drag, and `onCropCommit` once at the end. To save as the user crops, without a button, use `onCropCommit` and skip the reason `image-load`: that one is the photo loading.
 - Moving the photo under a fixed selection is `mode="frame"`. It has no handles, so keep the zoom input.
 - For a file the user picked, pass `src` a `URL.createObjectURL(file)` and revoke it when the file changes. Leave `name` off that file input, or the uncropped photo is submitted too.
 - A photo from another origin needs CORS headers, or `cropImage` can't read it.
