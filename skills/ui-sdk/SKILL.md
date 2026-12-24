@@ -40,7 +40,7 @@ Test cancellation on an uncontrolled part: refuse the first attempt, check that 
 
 Pass `defaultValue` beside `value` on a controlled part inside a form. A form reset then runs `onValueChange` with that default and the reason `reset`, just after the `reset` event, so a test has to wait for it. Without `defaultValue`, the callback never runs and your state keeps the old value. On File Input, the page then lists files the form no longer submits.
 
-React resets a `<form action={fn}>` itself each time the action finishes, even when the server refused the data, so the next send carries the defaults. To keep what the user entered, call the action from `onSubmit`: `event.preventDefault()`, read the `FormData`, then run the action inside `startTransition`.
+React resets a `<form action={fn}>` itself each time the action finishes, even when the server refused the data, so the next send carries the defaults. To keep what the user entered, cancel that reset and leave the action on the form: `<form action={fn} onReset={(event) => event.preventDefault()}>`. A `type="reset"` button then does nothing either. Return a refusal from the action: one that throws replaces the form with the error page. To clear the form, after a save that worked or from a button, change the `key` of the component that holds the form and its state. Pass it the saved values first, and keep the "saved" message outside it.
 
 ## Write the text for the page's language
 

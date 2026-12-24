@@ -47,7 +47,7 @@ Form data is the same. Three behaviors change without a type error:
 
 ```tsx
 // Ark UI
-<DateInput.Root name="due" locale="en-GB" defaultValue={[parseDate("2026-11-02")]} onValueChange={({ value }) => save(value[0]?.toString() ?? null)}>
+<DateInput.Root name="due" locale="en-GB" defaultValue={[parseDate("2026-11-02")]} onValueChange={({ value }) => setDue(value[0]?.toString() ?? null)}>
   <DateInput.Label>Due date</DateInput.Label>
   <DateInput.Control>
     <DateInput.SegmentGroup>
@@ -62,7 +62,7 @@ Form data is the same. Three behaviors change without a type error:
 // UI SDK
 <Field>
   <FieldLabel>Due date</FieldLabel>
-  <DateInput name="due" locale="en-GB" defaultValue="2026-11-02" min="2000-01-01" onValueChange={(value) => { if (value && value >= "2000-01-01") save(value) }} />
+  <DateInput name="due" locale="en-GB" defaultValue="2026-11-02" min="2000-01-01" onValueChange={setDue} />
   <FieldError />
 </Field>
 ```
@@ -93,7 +93,7 @@ An Ark field with its own `format` may already send ISO: read what it submits be
 Six behaviors change without a type error:
 
 - **Rules now stop the form.** Ark's `required` never does, and on blur Ark changes a date outside `min` and `max` to a different one, with no message. UI SDK keeps the typed date, marks it invalid and refuses to submit. Add a `FieldError` so the user sees why. The example's `min` is new: set it to the earliest day you accept.
-- **A callback that saves needs its own check.** `min` stops only the form. `onValueChange` still runs with a date before it, and with `null` as soon as one segment of a date is erased, where Ark waits until all are. The example saves neither, so a date cleared on purpose reaches the server only through the form.
+- **A half-erased date is `null` at once.** Ark waits until every segment is erased. In both, `onValueChange` also runs with the dates in between while the user types over one, and `min` doesn't stop it. If the Ark code saves from that callback, move the save to the form, or to [when focus leaves the date](date-input.md#example--save-without-a-button).
 - **The language follows the page.** With no `locale`, Ark uses its `LocaleProvider`, or a US date without one. UI SDK takes the page's `lang` once it hydrates, and its server HTML still shows a US date, so pass `locale`: the provider's, if the app has one.
 - **Reset works.** Ark's segments ignore it; UI SDK goes back to `defaultValue`.
 - **Enter submits the form** from a segment. In Ark it does nothing.
