@@ -26,7 +26,7 @@ A part is moved when its name, keyboard path, form data and server HTML match st
 | `lazyMount`, `unmountOnExit` | Closed content unmounts by default; `keepMounted` keeps it. Tooltip content always stays, hidden |
 | `onExitComplete` | `onOpenChangeComplete={(open) => { if (!open) … }}`, because it also runs after opening |
 | `X.RootProvider` with `useX()` | `controller={…}` on the part, from `create<Part>Controller()`. Its reads don't re-render, so keep state you display in React state |
-| `X.Context` | A children function on the part, which receives that part's state |
+| `X.Context` | A children function on a part that renders an element, such as `Tabs` or `PopoverContent`; it receives that part's state. The root of a popup (`Popover`, `Dialog`, `Select`, `Tooltip`) takes no function |
 | `data-scope` and `data-part` selectors | `data-slot`, or the class you pass |
 
 ### State attributes
