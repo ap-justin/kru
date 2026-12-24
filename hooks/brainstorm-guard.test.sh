@@ -34,6 +34,10 @@ bs="<command-message>kru:$n</command-message>
 { user "$bs"; assistant_text "Q1 …"; user "brief it"; } > "$tx/brief-it.jsonl"
 { user "$bs"; assistant_text "Q1 …"; user "<command-name>/kru:brief</command-name>"; } > "$tx/brief-cmd.jsonl"
 { user "$bs"; assistant_text "Q1 …"; assistant_read "$root/skills/brief/SKILL.md"; } > "$tx/read-brief.jsonl"
+{ user "$bs"; assistant_read "$root/skills/brief/SKILL.md"; assistant_text "Q1 …"; user "go"; } > "$tx/read-brief-go.jsonl"
+{ user "$bs"; assistant_text "Q1 …"; user "write the brief"; } > "$tx/write-brief.jsonl"
+{ user "$bs"; assistant_text "Q1 …"; user "persist the brief"; } > "$tx/persist-exact.jsonl"
+{ user "$bs"; assistant_text "Q1 …"; user "park it"; } > "$tx/park-it.jsonl"
 { user "brainstorm signup. write the brief"; assistant_read "$root/skills/brainstorm/SKILL.md"; assistant_text "Q1"; } > "$tx/invoke-write-brief.jsonl"
 { user "I refuse to write the brief"; assistant_read "$root/skills/brainstorm/SKILL.md"; assistant_text "Q1"; } > "$tx/refuse-write-brief.jsonl"
 { user "write the brief? no"; assistant_read "$root/skills/brainstorm/SKILL.md"; assistant_text "Q1"; } > "$tx/write-brief-question.jsonl"
@@ -59,7 +63,7 @@ trunc='{"type":"assistant","message":{"content":[{"type":"te'
 { printf '%s\n' "$trunc"; } > "$tx/truncated-only.jsonl"
 
 pass=0 fail=0
-REFUSE_MSG='kru: brainstorm writes nothing until the caller unlocks'
+REFUSE_MSG='kru: brainstorm writes nothing until the user approves it'
 # check <expect> <tool> <command-or-empty> <transcript>
 check() {
   local expect=$1 tool=$2 cmd=$3 transcript=$4
@@ -102,7 +106,12 @@ check allow Bash "grep -rn foo src | head -5" "$tx/open.jsonl"
 
 check allow Write "" "$tx/go.jsonl"
 check allow Write "" "$tx/brief-it.jsonl"
-check allow Write "" "$tx/read-brief.jsonl"
+check allow Write "" "$tx/write-brief.jsonl"
+check allow Write "" "$tx/persist-exact.jsonl"
+check allow Write "" "$tx/park-it.jsonl"
+# the grill itself reads the brief skill, so that read approves nothing
+check refuse Write "" "$tx/read-brief.jsonl"
+check allow Write "" "$tx/read-brief-go.jsonl"
 check allow Write "" "$tx/invoke-write-brief.jsonl"
 check allow Write "" "$tx/ok-write-brief.jsonl"
 check allow Write "" "$tx/please-persist-invoke.jsonl"

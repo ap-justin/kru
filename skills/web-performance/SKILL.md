@@ -71,7 +71,7 @@ The variant script runs after first paint, so the original shows first. The old 
 2. Keep that script small (under about 100 ms) and have it set one attribute on `<html>`, with the variant's CSS keyed to it. Load analytics separately without `blocking`.
 3. Where `blocking` is unsupported, add the opacity snippet gated on `!Object.hasOwn(HTMLScriptElement.prototype, 'blocking')`. Using both everywhere stacks the delays.
 
-Traps: a slow or down third-party host delays first paint and no developer-set timeout applies; `blocking="render"` is Limited, so some browsers show the flicker without step 3. A server-rendered variant removes both, and is the first choice where feasible.
+Traps: a slow or down third-party host delays first paint and no developer-set timeout applies; `blocking="render"` is Newly available, so older browsers show the flicker without step 3. A server-rendered variant removes both, and is the first choice where feasible.
 
 ## What is outside this skill
 - Server caching, CDN, rendering strategy and bundler config are the stack seat's; `vercel-perf-optimizer` for Next.js on Vercel.
