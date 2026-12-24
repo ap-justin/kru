@@ -4,7 +4,7 @@ Compared on `@ark-ui/react@5.37.2` and `@ui-sdk/react@0.1.0-beta.26`. The common
 
 ## Order the move
 
-1. List every `@ark-ui/*` import and the wrapper it sits behind. Record what each wrapper promises its callers: props, `data-*` selectors in CSS and tests, form field names, and the delay or placement people see today.
+1. List every `@ark-ui/*` import and the wrapper it sits behind. Record what each wrapper promises its callers: props, `data-*` selectors in CSS and tests, the submitted form data, and the delay or placement people see today. Record each part's accessible name, keyboard path and server HTML too.
 2. Move an overlay together with every popup opened from inside it. The two libraries stack differently, and each mixed pairing breaks:
    - An Ark popup in a `Portal`, opened inside a modal UI SDK `Dialog`, lands in the part of the page the dialog makes inert. It paints behind the dialog and takes no clicks or keys. If the popup must stay on Ark for now, drop its `Portal` so it renders inside the dialog.
    - A UI SDK popup inside an Ark dialog opens and works, but one Escape closes both.
@@ -36,7 +36,7 @@ A part is moved when its name, keyboard path, form data and server HTML match st
 Key animations by how they're written:
 
 - **Transition:** put the values it enters from on `data-starting-style` and the values it leaves to on `data-ending-style`.
-- **Keyframes,** such as `animate-in`: enter on `data-open` and exit on `data-ending-style`. `data-starting-style` lasts one frame, so a keyframe animation there never plays. Give the exit its own keyframes; the enter's name reused in reverse doesn't restart.
+- **Keyframes,** such as `animate-in`: enter on `data-open` and exit on `data-ending-style`. `data-starting-style` lasts one frame, so a keyframe animation there never plays. Give the exit its own keyframes: reusing the enter's keyframe name in reverse doesn't restart the animation.
 
 An exit keyed to `data-closed` doesn't hold the content on the page while it plays.
 
