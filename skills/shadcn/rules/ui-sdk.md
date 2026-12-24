@@ -341,6 +341,6 @@ UI SDK has primitives the shadcn registry has no component for. Date picker, dat
 1. `npx shadcn@latest view <name>`. If it returns an item, `add` it and stop here.
 2. If it doesn't, look for `node_modules/@ui-sdk/react/docs/components/<name>.md`. When the page exists, build the component on `@ui-sdk/react/<name>` in the project's `ui` directory, the way the installed files are built: one wrapper per part, `cn()` and semantic tokens. The parts come unstyled, so `add` the nearest shadcn components first and reuse their classes: `Input` for a text field, `Popover` for popup content, `Calendar` for a date grid. `${CLAUDE_PLUGIN_ROOT}/skills/ui-sdk/SKILL.md` covers choosing and testing the parts.
 
-Build a date picker's grid from the calendar parts that `@ui-sdk/react/date-picker` exports. shadcn's `CalendarDay` works among them. The whole shadcn `Calendar` keeps its own value, so inside a picker it ignores the picker's date.
+Build a date picker's grid from the calendar parts that `@ui-sdk/react/date-picker` exports. shadcn's `CalendarDay` works among them. It reads `--cell-size` and `--cell-radius`, which only shadcn's `Calendar` root sets, so set both on the picker's content. The whole shadcn `Calendar` keeps its own value, so inside a picker it ignores the picker's date.
 
 shadcn's Date Picker docs page is a `Popover` + `Calendar` recipe written for the other bases. Its `selected` and `onSelect` don't exist here, and it leaves out the typed input that UI SDK's `DatePicker` has.

@@ -215,22 +215,22 @@ Displays project info and `components.json` configuration. Run this first to dis
 
 **Components.json fields:**
 
-| Field                | Type      | Meaning                                                                                    |
-| -------------------- | --------- | ------------------------------------------------------------------------------------------ |
-| `base`               | `string`  | Primitive library (`base`, `radix`, `aria`, `ui-sdk`). Determines component APIs and props |
-| `style`              | `string`  | Visual style (e.g. `nova`, `vega`)                                                         |
-| `rsc`                | `boolean` | RSC flag from config                                                                       |
-| `tsx`                | `boolean` | TypeScript flag                                                                            |
-| `tailwind.config`    | `string`  | Tailwind config path                                                                       |
-| `tailwind.css`       | `string`  | Global CSS path — this is where custom CSS variables go                                    |
-| `iconLibrary`        | `string`  | Icon library — determines icon import package (e.g. `lucide-react`, `@tabler/icons-react`) |
-| `aliases.components` | `string`  | Component import alias (e.g. `@/components`)                                               |
-| `aliases.utils`      | `string`  | Utils import alias (e.g. `@/lib/utils`)                                                    |
-| `aliases.ui`         | `string`  | UI component alias (e.g. `@/components/ui`)                                                |
-| `aliases.lib`        | `string`  | Lib alias (e.g. `@/lib`)                                                                   |
-| `aliases.hooks`      | `string`  | Hooks alias (e.g. `@/hooks`)                                                               |
-| `resolvedPaths`      | `object`  | Absolute file-system paths for each alias                                                  |
-| `registries`         | `object`  | Configured custom registries                                                               |
+| Field                          | Type      | Meaning                                                                                    |
+| ------------------------------ | --------- | ------------------------------------------------------------------------------------------ |
+| `base`                         | `string`  | Primitive library (`base`, `radix`, `aria`, `ui-sdk`). Determines component APIs and props |
+| `style`                        | `string`  | Visual style, prefixed with the base (e.g. `base-nova`, `ui-sdk-vega`)                     |
+| `rsc`                          | `boolean` | RSC flag from config                                                                       |
+| `typescript`                   | `boolean` | TypeScript flag                                                                            |
+| `resolvedPaths.tailwindConfig` | `string`  | Tailwind config path                                                                       |
+| `resolvedPaths.tailwindCss`    | `string`  | Global CSS path — this is where custom CSS variables go                                    |
+| `iconLibrary`                  | `string`  | Icon library — determines icon import package (e.g. `lucide-react`, `@tabler/icons-react`) |
+| `aliases.components`           | `string`  | Component import alias (e.g. `@/components`)                                               |
+| `aliases.utils`                | `string`  | Utils import alias (e.g. `@/lib/utils`)                                                    |
+| `aliases.ui`                   | `string`  | UI component alias (e.g. `@/components/ui`)                                                |
+| `aliases.lib`                  | `string`  | Lib alias (e.g. `@/lib`)                                                                   |
+| `aliases.hooks`                | `string`  | Hooks alias (e.g. `@/hooks`)                                                               |
+| `resolvedPaths`                | `object`  | Absolute file-system paths for each alias                                                  |
+| `registries`                   | `object`  | Configured custom registries                                                               |
 
 **Links fields:**
 
