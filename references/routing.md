@@ -115,7 +115,8 @@ TanStack Table). So adding a skill here is a row plus the skill, and the seat fi
 | `react-hook-form` | `react-hook-form` |
 | `effect` resolves to v4 in the target workspace | `effect-v4` · since v0.286.0 |
 | Effect v4 with imports from `effect/ui` or its subpaths, or a task explicitly adopting Effect UI | `effect-ui` alongside `effect-v4` — Effect's own HTML/DOM UI framework, separate from React, Svelte and `@ui-sdk/*` · since v0.286.0 |
-| `@ui-sdk/*` or a task explicitly adopting Vercel Labs UI SDK | `ui-sdk` — the repo has settled its primitive library (brownfield defers to `@ui-sdk/*` over ambient `ark-ui`, and a repo on `shadcn`/`base-ui`/`ark-ui` keeps its existing library unless adopting UI SDK) · since v0.286.0 |
+| `@ui-sdk/*` or a task explicitly adopting Vercel Labs UI SDK | `ui-sdk` — the repo has settled its primitive library (brownfield defers to `@ui-sdk/*` over ambient `ark-ui`, and a repo on Ark UI, Base UI or another shadcn base keeps its library unless adopting UI SDK). A shadcn repo on the UI SDK base answers yes here and at `components.json`, and the brief names both `ui-sdk` and `shadcn` · since v0.286.0 |
+| Both `@ark-ui/*` and `@ui-sdk/*` | `ui-sdk` for new and moved components, `ark-ui` for the ones not moved yet — the repo is mid-move, so the brief for a move, or for a popup crossing the two libraries, names `skills/ui-sdk/references/migrate-from-ark.md` · since v0.302.0 |
 | Binding a UI SDK primitive, replacing a slot or repairing a wrapper over `@ui-sdk/core` | `ui-sdk-primitives` — brief-named alongside `ui-sdk` when extending or repairing primitives/wrappers · since v0.286.0 |
 | `xstate` | `xstate` |
 | `@xstate/react` | `xstate-react` |
