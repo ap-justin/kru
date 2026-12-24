@@ -13,12 +13,18 @@ const corners = ["nw", "ne", "sw", "se"] as const
 
 export function AvatarForm({ src, onSave }: { src: string; onSave: (data: FormData) => Promise<void> }) {
   const [crop, setCrop] = useState<ImageCrop | null>(null)
+  const [saving, setSaving] = useState(false)
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!crop) return
+    if (!crop || saving) return
     const data = new FormData(event.currentTarget)
-    data.set("avatar", await cropImage(src, crop, { width: 256, shape: "circle", type: "image/webp" }))
-    await onSave(data)
+    setSaving(true)
+    try {
+      data.set("avatar", await cropImage(src, crop, { width: 256, shape: "circle", type: "image/webp" }))
+      await onSave(data)
+    } finally {
+      setSaving(false)
+    }
   }
   return <form onSubmit={save}>
     <ImageCropper src={src} aria-label="Crop your photo" aspectRatio={1} shape="circle" onCropChange={(next) => setCrop(next)}>
@@ -37,7 +43,7 @@ export function AvatarForm({ src, onSave }: { src: string; onSave: (data: FormDa
 }
 ```
 
-`shape="circle"` on the cropper only sets `data-shape`. The `borderRadius` on the selection is what draws it round. The crop is still a square, so `cropImage` needs `shape` too, with PNG or WebP for the clear corners.
+`shape="circle"` on the cropper only sets `data-shape`. The `borderRadius` on the selection is what draws it round. The crop is still a square, so `cropImage` needs `shape` too, with PNG or WebP for the clear corners. Without `saving`, a double click uploads the photo twice.
 
 Render it as `<AvatarForm key={src} src={src} onSave={…} />`. Without the `key`, the old photo's crop stays while a new one loads, and for good when it fails to load.
 
