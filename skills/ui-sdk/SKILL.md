@@ -46,7 +46,7 @@ Pass `defaultValue` beside `value` on a controlled part inside a form. A form re
 
 | Text | Set it with |
 |---|---|
-| Validation messages | `<FieldError match="valueMissing">` and one more for every other problem the field can have. A problem with no matching error blocks the submit and says nothing |
+| Validation messages | `<FieldError match="valueMissing">` and one more for every other problem the field can have. A problem with no matching error blocks the submit, and your page shows nothing. The user gets at most the browser's own bubble, in English or the browser's language |
 | Names, role descriptions and spoken values the part gives its own controls | `aria-label`, `aria-roledescription` and `aria-valuetext` on that part |
 | What a change announces, such as "1 file accepted." | the part's `announcement` prop |
 

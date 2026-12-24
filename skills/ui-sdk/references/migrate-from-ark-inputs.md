@@ -91,8 +91,8 @@ An Ark field with its own `format` may already send ISO: read what it submits be
 
 Five behaviors change without a type error:
 
-- **Rules now stop the form.** Ark's `required` never does, and Ark moves a date outside `min` and `max` to the nearest allowed one on blur. UI SDK keeps the typed date, marks it invalid and refuses to submit. Add a `FieldError` so the user sees why.
-- **The language follows the page.** With no `locale`, Ark always shows a US date. UI SDK takes the page's `lang` once it hydrates, and its server HTML still shows a US date, so pass `locale`.
+- **Rules now stop the form.** Ark's `required` never does, and on blur Ark changes a date outside `min` and `max` to a different one, with no message. UI SDK keeps the typed date, marks it invalid and refuses to submit. Add a `FieldError` so the user sees why.
+- **The language follows the page.** With no `locale`, Ark uses its `LocaleProvider`, or a US date without one. UI SDK takes the page's `lang` once it hydrates, and its server HTML still shows a US date, so pass `locale`: the provider's, if the app has one.
 - **Reset works.** Ark's segments ignore it; UI SDK goes back to `defaultValue`.
 - **Enter submits the form** from a segment. In Ark it does nothing.
 - **Segments are `input` elements.** Ark's are editable spans, so tests that read a segment's text now read its `value`, and global `input` styles now reach the segments.
@@ -143,13 +143,13 @@ Ark calls it `FileUpload`.
 | `onFileChange`, `onFileAccept` | `onValueChange(files, details)` |
 | `onFileReject({ files })` | `onReject(rejected, details)`, each with `file` and `reasons` |
 | Errors `TOO_MANY_FILES`, `FILE_INVALID_TYPE`, `FILE_TOO_LARGE`, `FILE_TOO_SMALL` | Reasons `too-many-files`, `file-type`, `file-too-large`, `file-too-small` |
-| Error `FILE_EXISTS` | No built-in check: return your own reason from `validate` |
+| Error `FILE_EXISTS` | No built-in check: in `validate`, compare with the files in your state and return your own reason |
 | `validate` returns an array of errors | Returns one reason or `null` |
 | `FileUpload.ItemPreviewImage` | An `img` with an object URL you create and revoke |
 | `FileUpload.ClearTrigger`, `clearFiles()` | `clear()` on a controller |
 | `transformFiles` | No matching prop: change the files before you upload them |
 
-The field name and file entries stay the same, but Ark can submit files the page doesn't show. In Ark, a pick where every file is rejected leaves those files in the native input, in place of the listed ones; after a reset the native input is empty while the list stays. UI SDK submits exactly the listed files. A server that filtered out bad files still has to.
+The field name and file entries stay the same, but Ark can submit files the page doesn't show. In Ark, a pick where every file is rejected leaves those files in the native input, in place of the listed ones; after a reset the native input is empty while the list stays. UI SDK submits exactly the listed files, except after a reset of a controlled field with no `defaultValue`. A server that filtered out bad files still has to.
 
 Four more behaviors change without a type error:
 

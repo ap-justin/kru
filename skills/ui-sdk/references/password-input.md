@@ -26,7 +26,7 @@ Keep the word and the `aria-label` the same in both states: `aria-pressed` says 
 
 ## Values and forms
 
-- `name`, `required`, `disabled`, `readOnly`, `value` and `defaultValue` go on `PasswordInput` or its `Field`. `id`, `placeholder` and `aria-label` go on `PasswordInputControl`.
+- `name`, `required`, `disabled`, `readOnly`, `value` and `defaultValue` go on `PasswordInput`. Its `Field` can carry `name` and `disabled` instead, and ignores the other four. `id`, `placeholder` and `aria-label` go on `PasswordInputControl`.
 - `disabled` leaves the value out of the form and stops the toggle. `readOnly` submits it, and the toggle still works.
 - A controlled `visible` that ignores `onVisibleChange` stays shown after a submit. The field is still a password field while the browser reads the form.
 

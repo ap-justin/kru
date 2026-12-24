@@ -49,7 +49,7 @@ Only the trigger and the label open the picker. A click on the rest of the drop 
 
 ## Values and forms
 
-- With `multiple`, each pick adds to the list, and picking the same file again adds it twice. Refuse duplicates in `validate`. Without `multiple`, a new file replaces the old one.
+- With `multiple`, each pick adds to the list, and picking the same file again adds it twice. To refuse duplicates, compare with the files in your state in `validate`: its `accepted` holds only the files of the same pick. Without `multiple`, a new file replaces the old one.
 - Over `maxFiles`, the first files that fit are kept and the rest are rejected.
 - A native form needs `encType="multipart/form-data"`; without it, only the file names are sent.
 - An empty field still submits one file with no name and size 0. Skip it on the server, and check type and size there too.

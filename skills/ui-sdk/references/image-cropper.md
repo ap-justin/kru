@@ -37,7 +37,7 @@ export function AvatarForm({ src, onSave }: { src: string; onSave: (data: FormDa
 }
 ```
 
-`shape="circle"` only draws the selection round. The crop is still a square, so `cropImage` needs `shape` too, with PNG or WebP for the clear corners.
+`shape="circle"` on the cropper only sets `data-shape`. The `borderRadius` on the selection is what draws it round. The crop is still a square, so `cropImage` needs `shape` too, with PNG or WebP for the clear corners.
 
 Render it as `<AvatarForm key={src} src={src} onSave={…} />`. Without the `key`, the old photo's crop stays while a new one loads, and for good when it fails to load.
 
