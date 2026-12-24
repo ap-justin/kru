@@ -81,6 +81,7 @@ Render it as `<DueDate key={task.id} due={task.due} onSave={…} />`. Without th
 
 - It saves when focus leaves the date, and on Enter. Switching to another window doesn't count as leaving, hence the `document.activeElement` check: the date may be half typed.
 - Keep `queueMicrotask` and `flushSync` together. Leaving a segment finishes a short entry such as `3`, and React has to render that date before the form checks and saves it. `flushSync` alone does nothing when an effect moves the focus, as an opening dialog does.
+- Keep the form on the page when its popover or dialog closes: put `keepMounted` on `PopoverContent` or `DialogContent`. Without it, Escape or a press outside can remove the form before it saves, and the date is lost with no message. With it, both save the date.
 - A cleared date saves `null`. One with an empty segment, or one before `min`, shows the message and isn't saved.
 - Write one `FieldError` for every problem: `invalid` on the `Field` turns off each one with a `match`.
 - It saves only a date the user changed. When `due` changes elsewhere on the page, the field follows, unless the user has already changed it. A date only partly typed into an empty field, or a single digit typed over a full one, is replaced. Saving on every leave would write the old date back.
@@ -104,4 +105,4 @@ Style the root as the field's box. `[data-type="literal"]` is the text between s
 
 ## Check
 
-Click the label: the first segment takes focus. Type a date without separators, then paste `2026-11-02` into any segment. Press Up on a month, then Backspace: the value is `null`. Submit an empty date, one with an empty segment and one with the year typed as `26`: each required field refuses with its own message. Submit a valid one in a second locale: the form data is the same ISO string. If it saves without a button, type `15/03/2027` over a full date and leave: one save, with that date. Then change only the day to `3` and leave: that date is saved too.
+Click the label: the first segment takes focus. Type a date without separators, then paste `2026-11-02` into any segment. Press Up on a month, then Backspace: the value is `null`. Submit an empty date, one with an empty segment and one with the year typed as `26`: each required field refuses with its own message. Submit a valid one in a second locale: the form data is the same ISO string. If it saves without a button, type `15/03/2027` over a full date and leave: one save, with that date. Then change only the day to `3` and leave: that date is saved too. In a popover or dialog, change the date and press outside, then change it again and press Escape: both are saved.
