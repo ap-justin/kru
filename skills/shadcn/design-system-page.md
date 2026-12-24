@@ -76,7 +76,7 @@ When the repo's design system names APCA — in `## Design system` (`AGENTS.md`,
 
 ### Palette
 
-Swatches grouped the way the DESIGN.md groups them (brand, surfaces, text, status, accents). Label each with its DESIGN.md name and token, for example "Warm Stone · `surface-warm`". Show `border`, `input`, `ring`, `chart-1…5` and `sidebar-*` here too.
+Swatches grouped the way the DESIGN.md groups them (brand, surfaces, text, status, accents). Label each with its DESIGN.md name, and its token on the line below: "Warm Stone", then `surface-warm`. Show `border`, `input`, `ring`, `chart-1…5` and `sidebar-*` here too.
 
 ### Typography
 
@@ -97,7 +97,7 @@ The base unit and the scale as labeled horizontal bars (Carbon, Atlassian), then
 
 ### Radius
 
-The same box at every step, labeled with the token, the value and what uses it (Material 3). Example: `md · 8px · buttons, inputs`.
+The same box at every step, labeled with the token, the value and what uses it (Material 3), one per line: `md`, `8px`, "Buttons and inputs".
 
 ### Elevation
 
