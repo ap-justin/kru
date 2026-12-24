@@ -32,7 +32,7 @@ unlocked=$(jq -Rrn \
     any(typed; test($re_cmd)) or
     (.type == "assistant" and (.message.content | type) == "array" and
       any(.message.content[]?; .type == "tool_use" and (
-        (.name == "Skill" and ((.input.skill? // "") | test("brainstorm")))
+        (.name == "Skill" and ((.input.skill? // "") | test("^/?(kru:)?brainstorm$")))
         or (.name == "Read" and ((.input.path? // .input.file_path? // "") | test($brainstorm)))
       )));
   def exact_unlock($t):

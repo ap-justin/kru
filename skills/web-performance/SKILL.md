@@ -6,7 +6,7 @@ user-invocable: false
 
 <!-- the *Picture bytes* lines are technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/perf.md` and `references/photos.md`, MIT © 2026 Leonxlnx. -->
 
-The recipe layer over Chrome's Modern Web Guidance performance guides (`guides/performance/<id>` in `GoogleChrome/modern-web-guidance-src`, Apache-2.0), which are the source. Every claim cites its guide id in `[brackets]`; `[taste]` marks a line adapted from taste-skill's page notes. Platform status was read from `api.webstatus.dev` on 2026-11-14 (`reference/baseline.md`); the three Baseline states and the aging rule are `modern-css`'s.
+The recipe layer over Chrome's Modern Web Guidance performance guides (`guides/performance/<id>` in `GoogleChrome/modern-web-guidance-src`, Apache-2.0), which are the source. Every claim cites its guide id in `[brackets]`; `[taste]` marks a line adapted from taste-skill's page notes. Platform status was read from `api.webstatus.dev` on the dates in `reference/baseline.md`; the three Baseline states and the aging rule are `modern-css`'s.
 
 Start from the symptom, measure before the first edit, and take the fixes in the order written: each one makes the next one measurable.
 
