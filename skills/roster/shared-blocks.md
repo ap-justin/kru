@@ -327,7 +327,7 @@ Reaching to hand-write something — {four examples from this seat's surface} �
 - ⚠ `What you hand-write, this repo owns, tests, and keeps in sync` — the **price**, and the clause that flips how the hand-roll reads. Unpriced, a hand-rolled retry loop reads as diligence; priced, it reads as a second implementation of something already maintained.
 - ⚠ `Name the gap and what you built instead in your return` — the escape hatch, same shape as Block F's. Without it a seat facing a real gap either stalls or hand-rolls silently, and the lead never learns the library fell short.
 
-**Tailored slots**: the heading noun and the four examples only. The examples are what make the trigger concrete, so they name surfaces this seat meets in the file it is writing (`postgres-architect`: a constraint, a generated column, `ON CONFLICT`, a partial index) — a generic list fires on nothing.
+**Tailored slots**: the heading noun and the four examples; on `hono-ui-builder` and `motion-designer`, also the text between `already ships` and `What you hand-write`, which names where that seat looks and keeps `use what ships`. The examples are what make the trigger concrete, so they name surfaces this seat meets in the file it is writing (`postgres-architect`: a constraint, a generated column, `ON CONFLICT`, a partial index) — a generic list fires on nothing.
 
 **The read side** is one bullet in `code-reviewer` → *What to hunt*, sharing this block's `ships` token. A block with no reviewer bullet binds only the seats a build happens to route through, and nothing catches the hand-roll after it lands.
 

@@ -1,10 +1,10 @@
 ---
 name: brainstorm
-description: Grill an idea like brief does, grounded in the current codebase, and write nothing until the task approves persist.
+description: Grill an idea like brief does, grounded in the current codebase, and write nothing until the user approves it.
 disable-model-invocation: true
 ---
 
-`brief` without the pen. Same grill, same codebase grounding, **nothing written** until the task approves persist — so an idea can be tried on and dropped at no cost.
+`brief` without the pen. Same grill, same codebase grounding, **nothing written** until the user approves it — so an idea can be tried on and dropped at no cost.
 
 The invoking task carries the idea. If it names none, return one line asking what to grill.
 
@@ -18,6 +18,6 @@ When the frontier is empty, or the PM stops answering, one line: *nothing's save
 
 ## Persist
 
-Approval is a user message that is exactly `go`, `brief it`, `write the brief` or `persist the brief`, or a starting request that already asked to write the brief. `hooks/brainstorm-guard.sh` refuses every write until then, so when approval comes in other words, ask for one of those. `park it` approves too, and runs `skills/todo/SKILL.md` instead of the brief.
+Approval is a user message sent after the grill starts that is exactly `go`, `brief it`, `write the brief` or `persist the brief`; the starting request approves nothing, even one that asks for the brief. `hooks/brainstorm-guard.sh` refuses every write until then, so when approval comes in other words, ask for one of those. `park it` approves too, and runs `skills/todo/SKILL.md` instead of the brief.
 
-On approval, run the brief's §1 writes, then §3 and §4, with the grill's settled answers as `Decisions resolved` — none re-asked. A frontier still open at persist runs as brief rounds first.
+On any approval but `park it`, run the brief's §1 writes, then §3 and §4, with the grill's settled answers as `Decisions resolved` — none re-asked. A frontier still open at persist runs as brief rounds first.

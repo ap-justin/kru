@@ -15,15 +15,21 @@ mkdir -p "$home" "$tx"
 
 # transcript fixtures, in the jsonl shape the hook reads (jq -c: no spaces)
 user() { jq -nc --arg t "$1" '{type:"user", message:{role:"user", content:$t}}'; }
-user_parts() { jq -nc --arg t "$1" '{type:"user", message:{role:"user", content:[{type:"text", text:$t}]}}'; }
+# one turn, one text part per argument, the way an ide sends its own part first
+user_parts() { jq -nc '{type:"user", message:{role:"user", content:[$ARGS.positional[] | {type:"text", text:.}]}}' --args -- "$@"; }
+# a message sent while the agent works, stored as a string or as parts
+queued() { jq -nc --arg t "$1" '{type:"attachment", attachment:{type:"queued_command", commandMode:"prompt", prompt:$t}}'; }
+queued_parts() { jq -nc --arg t "$1" '{type:"attachment", attachment:{type:"queued_command", commandMode:"prompt", prompt:[{type:"text", text:$t}]}}'; }
+notification() { jq -nc --arg t "$1" '{type:"attachment", attachment:{type:"queued_command", commandMode:"task-notification", prompt:$t}}'; }
 tool_result() { jq -nc --arg t "$1" '{type:"user", message:{role:"user", content:[{type:"tool_result", tool_use_id:"t1", content:$t}]}}'; }
 assistant_text() { jq -nc --arg t "$1" '{type:"assistant", message:{content:[{type:"text", text:$t}]}}'; }
-assistant_read() { jq -nc --arg p "$1" '{type:"assistant", message:{content:[{type:"tool_use", name:"Read", input:{path:$p}}]}}'; }
+assistant_read() { jq -nc --arg p "$1" '{type:"assistant", message:{content:[{type:"tool_use", name:"Read", input:{file_path:$p}}]}}'; }
 
 n=brainstorm
 bs="<command-message>kru:$n</command-message>
 <command-name>/kru:$n</command-name>
 <command-args>dark mode</command-args>"
+ide="<ide_opened_file>The user opened src/app.tsx in the IDE.</ide_opened_file>"
 
 { user "build the form"; assistant_text "on it"; } > "$tx/plain.jsonl"
 { user "$bs"; assistant_text "Q1 …"; } > "$tx/open.jsonl"
@@ -34,26 +40,23 @@ bs="<command-message>kru:$n</command-message>
 { user "$bs"; assistant_text "Q1 …"; user "brief it"; } > "$tx/brief-it.jsonl"
 { user "$bs"; assistant_text "Q1 …"; user "<command-name>/kru:brief</command-name>"; } > "$tx/brief-cmd.jsonl"
 { user "$bs"; assistant_text "Q1 …"; assistant_read "$root/skills/brief/SKILL.md"; } > "$tx/read-brief.jsonl"
-{ user "$bs"; assistant_read "$root/skills/brief/SKILL.md"; assistant_text "Q1 …"; user "go"; } > "$tx/read-brief-go.jsonl"
+{ user "$bs"; assistant_read "$root/skills/brief/SKILL.md"; tool_result "brief text"; assistant_text "Q1 …"; user "go"; } > "$tx/read-brief-go.jsonl"
 { user "$bs"; assistant_text "Q1 …"; user "write the brief"; } > "$tx/write-brief.jsonl"
 { user "$bs"; assistant_text "Q1 …"; user "persist the brief"; } > "$tx/persist-exact.jsonl"
-{ user "$bs"; assistant_text "Q1 …"; user "park it"; } > "$tx/park-it.jsonl"
-{ user "brainstorm signup. write the brief"; assistant_read "$root/skills/brainstorm/SKILL.md"; assistant_text "Q1"; } > "$tx/invoke-write-brief.jsonl"
-{ user "I refuse to write the brief"; assistant_read "$root/skills/brainstorm/SKILL.md"; assistant_text "Q1"; } > "$tx/refuse-write-brief.jsonl"
-{ user "write the brief? no"; assistant_read "$root/skills/brainstorm/SKILL.md"; assistant_text "Q1"; } > "$tx/write-brief-question.jsonl"
-{ user "ok. write the brief"; assistant_read "$root/skills/brainstorm/SKILL.md"; assistant_text "Q1"; } > "$tx/ok-write-brief.jsonl"
-{ user "please persist the brief"; assistant_read "$root/skills/brainstorm/SKILL.md"; assistant_text "Q1"; } > "$tx/please-persist-invoke.jsonl"
+{ user "$bs"; assistant_text "Q1 …"; user " Park it "; } > "$tx/park-it.jsonl"
+{ user "brainstorm signup. write the brief"; assistant_read "$root/skills/brainstorm/SKILL.md"; tool_result "brainstorm text"; assistant_text "Q1"; } > "$tx/start-asks.jsonl"
+{ user "$bs"; assistant_text "Q1 …"; user_parts "$ide" "write the brief"; } > "$tx/ide-write-brief.jsonl"
+{ user "$bs"; assistant_text "Q1 …"; queued "write the brief"; } > "$tx/queued.jsonl"
+{ user "$bs"; assistant_text "Q1 …"; queued_parts "write the brief"; } > "$tx/queued-parts.jsonl"
+{ user "$bs"; assistant_text "Q1 …"; notification "go"; } > "$tx/notification-go.jsonl"
 { user "$bs"; user "go"; user "$bs"; assistant_text "Q1 …"; } > "$tx/relock.jsonl"
 { user "$bs"; tool_result "go"; } > "$tx/result-go.jsonl"
-{ user "$bs"; assistant_text "go ahead, answer by number"; } > "$tx/assistant-go.jsonl"
+{ user "$bs"; assistant_text "go"; } > "$tx/assistant-go.jsonl"
 { user "$bs"; user "gone too far, rethink 2"; } > "$tx/gone.jsonl"
 { user "$bs"; user "I'd go with postgres"; assistant_text "Q1"; } > "$tx/go-postgres.jsonl"
 { user "$bs"; user "do not persist yet"; assistant_text "Q1"; } > "$tx/no-persist.jsonl"
 { user "$bs"; user "the persistence layer can wait"; assistant_text "Q1"; } > "$tx/persistence-layer.jsonl"
 { user "$bs"; user "write briefly about the idea"; assistant_text "Q1"; } > "$tx/write-briefly.jsonl"
-{ user "do not write the brief, just brainstorm"; assistant_read "$root/skills/brainstorm/SKILL.md"; assistant_text "Q1"; } > "$tx/negate-do-not-write.jsonl"
-{ user "brainstorm pricing — never write the brief tonight"; assistant_read "$root/skills/brainstorm/SKILL.md"; } > "$tx/negate-never-write.jsonl"
-{ user "brainstorm without writing the brief"; assistant_read "$root/skills/brainstorm/SKILL.md"; } > "$tx/negate-without-write.jsonl"
 { user "build the form"; tool_result "$bs"; } > "$tx/quoted-result.jsonl"
 { user "build the form"; assistant_text "$bs"; } > "$tx/quoted-assistant.jsonl"
 { user "the docs mention kru:brainstorm"; assistant_text "/kru:brainstorm is a skill"; } > "$tx/prose.jsonl"
@@ -103,6 +106,16 @@ check refuse Bash "git commit -m wip" "$tx/open.jsonl"
 
 check allow Bash "git log --oneline -5" "$tx/open.jsonl"
 check allow Bash "grep -rn foo src | head -5" "$tx/open.jsonl"
+# the reads the grill runs on the store and on git
+check allow Bash "bash \"$root/scripts/kru-store.sh\" path todos" "$tx/open.jsonl"
+check allow Bash "bash $root/scripts/kru-store.sh where" "$tx/open.jsonl"
+check allow Bash "git rev-list --count origin/main..main" "$tx/open.jsonl"
+check allow Bash "gh pr list" "$tx/open.jsonl"
+check refuse Bash "bash $root/scripts/verify.sh" "$tx/open.jsonl"
+check refuse Bash "bash $root/scripts/kru-store.sh path todos; rm -rf build" "$tx/open.jsonl"
+check refuse Bash "gh pr merge 3" "$tx/open.jsonl"
+check refuse Bash "git rev-list --output=notes.md HEAD" "$tx/open.jsonl"
+check refuse Bash "gh pr list <(rm notes.md)" "$tx/open.jsonl"
 
 check allow Write "" "$tx/go.jsonl"
 check allow Write "" "$tx/brief-it.jsonl"
@@ -112,11 +125,12 @@ check allow Write "" "$tx/park-it.jsonl"
 # the grill itself reads the brief skill, so that read approves nothing
 check refuse Write "" "$tx/read-brief.jsonl"
 check allow Write "" "$tx/read-brief-go.jsonl"
-check allow Write "" "$tx/invoke-write-brief.jsonl"
-check allow Write "" "$tx/ok-write-brief.jsonl"
-check allow Write "" "$tx/please-persist-invoke.jsonl"
-check refuse Write "" "$tx/refuse-write-brief.jsonl"
-check refuse Write "" "$tx/write-brief-question.jsonl"
+# the starting request approves nothing, whatever it asks for
+check refuse Write "" "$tx/start-asks.jsonl"
+check allow Write "" "$tx/ide-write-brief.jsonl"
+check allow Write "" "$tx/queued.jsonl"
+check allow Write "" "$tx/queued-parts.jsonl"
+check refuse Write "" "$tx/notification-go.jsonl"
 check allow Bash "rm -rf build" "$tx/go.jsonl"
 
 check refuse Write "" "$tx/brief-cmd.jsonl"
@@ -130,9 +144,6 @@ check refuse Write "" "$tx/go-postgres.jsonl"
 check refuse Write "" "$tx/no-persist.jsonl"
 check refuse Write "" "$tx/persistence-layer.jsonl"
 check refuse Write "" "$tx/write-briefly.jsonl"
-check refuse Write "" "$tx/negate-do-not-write.jsonl"
-check refuse Write "" "$tx/negate-never-write.jsonl"
-check refuse Write "" "$tx/negate-without-write.jsonl"
 
 check allow Bash "rm -rf build" "$tx/truncated-go.jsonl"
 check allow Write "" "$tx/truncated-go.jsonl"
