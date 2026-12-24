@@ -5,13 +5,13 @@ user-invocable: false
 allowed-tools: Bash(npx shadcn@latest *), Bash(pnpm dlx shadcn@latest *), Bash(bunx --bun shadcn@latest *)
 ---
 
-<!-- vendored from `shadcn-ui/ui` (main @ 1ce6afd, the `skills/shadcn` path head) → `skills/shadcn`. shadcn's own first-party skill, MIT. Body verbatim minus `agents/openai.yml` (Codex metadata), `evals/` (fixtures) and `assets/*.png` (branding) — none referenced by the prose. Frontmatter needs no port: `user-invocable: false`, `allowed-tools`, and the `!`cmd`` injection under *Current Project Context* are all native Claude Code fields, so `npx shadcn@latest info --json` really does run before the body is read. Six deviations, all re-applied after any re-sync: (1) the `description`, rewritten to one trigger per branch; (2) **blocks** named as a capability in *Workflow* step 3, plus the `--chart-*` tokens on the *Charts* row; (3) the contrast lines in `design-system.md` (the report list) and `design-system-page.md` (*Color roles* paragraph and checklist), which defer to the repo's design system when it names APCA; (4) the *CLI* rule on where `init` reads the alias; (5) *Components shadcn Doesn't Ship* in `rules/ui-sdk.md`, with its *Contents* line and the end of its *References* line here; (6) the `inline-start` sentence under *Popup Side* there. `SOURCES.md` carries the reasoning for each — this comment loads on every invocation, so it holds only what a re-sync has to re-apply. Re-sync: re-download `SKILL.md` + `cli.md` + `customization.md` + `design-system.md` + `design-system-page.md` + `mcp.md` + `registry.md` + `rules/*.md` + `scripts/*` + `assets/showcase/*` from https://github.com/shadcn-ui/ui/tree/main/skills/shadcn. -->
+<!-- vendored from `shadcn-ui/ui` (main @ 1ce6afd, the `skills/shadcn` path head) → `skills/shadcn`. shadcn's own first-party skill, MIT. Body verbatim minus `agents/openai.yml` (Codex metadata), `evals/` (fixtures) and `assets/*.png` (branding) — none referenced by the prose. Frontmatter needs no port: `user-invocable: false`, `allowed-tools`, and the `!`cmd`` injection under *Current Project Context* are all native Claude Code fields, so `npx shadcn@latest info --json` really does run before the body is read. Seven deviations, all re-applied after any re-sync: (1) the `description`, rewritten to one trigger per branch; (2) **blocks** named as a capability in *Workflow* step 3, plus the `--chart-*` tokens on the *Charts* row; (3) the contrast lines in `design-system.md` (the report list) and `design-system-page.md` (*Color roles* paragraph and checklist), which defer to the repo's design system when it names APCA; (4) the *CLI* rule on where `init` reads the alias; (5) *Components shadcn Doesn't Ship* in `rules/ui-sdk.md`, with its *Contents* line and the end of its *References* line here; (6) the `inline-start` sentence under *Popup Side* there; (7) the `info` field names and where the package manager is read, in every file that names them. `SOURCES.md` carries the reasoning for each — this comment loads on every invocation, so it holds only what a re-sync has to re-apply. Re-sync: re-download `SKILL.md` + `cli.md` + `customization.md` + `design-system.md` + `design-system-page.md` + `mcp.md` + `registry.md` + `rules/*.md` + `scripts/*` + `assets/showcase/*` from https://github.com/shadcn-ui/ui/tree/main/skills/shadcn. -->
 
 # shadcn/ui
 
 A framework for building ui, components and design systems. Components are added as source code to the user's project via the CLI.
 
-> **IMPORTANT:** Run all CLI commands using the project's package runner: `npx shadcn@latest`, `pnpm dlx shadcn@latest`, or `bunx --bun shadcn@latest` — based on the project's `packageManager`. Examples below use `npx shadcn@latest` but substitute the correct runner for the project.
+> **IMPORTANT:** Run all CLI commands using the project's package runner: `npx shadcn@latest`, `pnpm dlx shadcn@latest`, or `bunx --bun shadcn@latest` — based on the project's lockfile or the `packageManager` field in `package.json`. Examples below use `npx shadcn@latest` but substitute the correct runner for the project.
 
 ## Current Project Context
 
@@ -155,15 +155,14 @@ These are the most common patterns that differentiate correct shadcn/ui code. Fo
 The injected project context contains these key fields:
 
 - **`aliases`** → use the actual alias prefix for imports (e.g. `@/`, `~/`), never hardcode.
-- **`isRSC`** → when `true`, components using `useState`, `useEffect`, event handlers, or browser APIs need `"use client"` at the top of the file. Always reference this field when advising on the directive.
+- **`rsc`** → when `true`, components using `useState`, `useEffect`, event handlers, or browser APIs need `"use client"` at the top of the file. Always reference this field when advising on the directive.
 - **`tailwindVersion`** → `"v4"` uses `@theme inline` blocks; `"v3"` uses `tailwind.config.js`.
-- **`tailwindCssFile`** → the global CSS file where custom CSS variables are defined. Always edit this file, never create a new one.
+- **`tailwindCss`** → the global CSS file where custom CSS variables are defined. Always edit this file, never create a new one.
 - **`style`** → component visual treatment (e.g. `nova`, `vega`).
 - **`base`** → primitive library (`base`, `radix`, `aria` or `ui-sdk`). Affects component APIs and available props. For `ui-sdk`, read [rules/ui-sdk.md](./rules/ui-sdk.md) before writing code.
 - **`iconLibrary`** → determines icon imports. Use `lucide-react` for `lucide`, `@tabler/icons-react` for `tabler`, etc. Never assume `lucide-react`.
 - **`resolvedPaths`** → exact file-system destinations for components, utils, hooks, etc.
-- **`framework`** → routing and file conventions (e.g. Next.js App Router vs Vite SPA).
-- **`packageManager`** → use this for any non-shadcn dependency installs (e.g. `pnpm add date-fns` vs `npm install date-fns`).
+- **`frameworkName`** → routing and file conventions (e.g. `next-app` vs `vite`).
 - **`preset`** → resolved preset code and values for the current project. Use `npx shadcn@latest preset resolve --json` when you only need preset information.
 
 See [cli.md — `info` command](./cli.md) for the full field reference.
@@ -203,7 +202,7 @@ When the user asks for a design system from a `DESIGN.md` (or a brand spec), wit
 
 1. `init --preset <code> --template <vite|next> --name <app> --no-monorepo -y`. Without a preset code, pick the closest style and pass `--base base --preset <style>`. Use `--base ui-sdk` when the user asks for UI SDK. Then `add --all -y`.
 2. Read the DESIGN.md frontmatter, Do's and Don'ts, and Known Gaps before editing.
-3. Map its tokens onto the shadcn variables in `tailwindCssFile`. Pin the radius scale, shadows, fonts and `type-*` utilities.
+3. Map its tokens onto the shadcn variables in `tailwindCss`. Pin the radius scale, shadows, fonts and `type-*` utilities.
 4. Restyle components by editing their `cva` variants. Change control heights together.
 5. Build the design system page per [design-system-page.md](./design-system-page.md): contrast-checked color roles, type specimens, pinned state matrices, edge cases, do/don't pairs, recipes. Check coverage with `scripts/showcase-coverage.mjs`.
 6. Verify in a browser: typecheck, no console errors, loads at the top, no horizontal overflow, dark mode.
