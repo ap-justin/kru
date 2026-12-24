@@ -218,7 +218,7 @@ Displays project info and `components.json` configuration. Run this first to dis
 | Field                          | Type      | Meaning                                                                                    |
 | ------------------------------ | --------- | ------------------------------------------------------------------------------------------ |
 | `base`                         | `string`  | Primitive library (`base`, `radix`, `aria`, `ui-sdk`). Determines component APIs and props |
-| `style`                        | `string`  | Visual style, prefixed with the base (e.g. `base-nova`, `ui-sdk-vega`)                     |
+| `style`                        | `string`  | Visual style, usually prefixed with the base (e.g. `base-nova`, `ui-sdk-vega`)             |
 | `rsc`                          | `boolean` | RSC flag from config                                                                       |
 | `typescript`                   | `boolean` | TypeScript flag                                                                            |
 | `resolvedPaths.tailwindConfig` | `string`  | Tailwind config path                                                                       |
