@@ -84,7 +84,7 @@ Form data changes, so change the code that reads it in the same pull request:
 | One date, `en-US` | `due=11/2/2026` | `due=2026-11-02` |
 | The same date, `de-DE` | `due=2.11.2026` | `due=2026-11-02` |
 | Range, both set | `due[0]=11/2/2026` and `due[1]=11/9/2026` | Two inputs, two names |
-| Empty, or half typed | `due=` | `due=` when empty; a half-typed date stops the submit |
+| Empty, or half typed | `due=`, but still a date when only part of a saved one was erased | `due=` when empty; a half-typed date stops the submit |
 | Disabled | nothing | nothing |
 
 An Ark field with its own `format` may already send ISO: read what it submits before changing the server.
@@ -153,7 +153,7 @@ The field name and file entries stay the same, but Ark can submit files the page
 
 Four more behaviors change without a type error:
 
-- **The drop area is no longer a button.** Ark's is focusable and opens the picker with a click or Enter. UI SDK's only takes drops, so an area without a trigger inside can't be used.
+- **The drop area is no longer a button.** Ark's is focusable and opens the picker with a click or Enter. UI SDK's takes dropped and pasted files, but a click or Enter does nothing there, so keep a trigger inside it.
 - **A pick over the limit is partly kept.** Ark rejects the whole pick; UI SDK keeps the first files that fit.
 - **Duplicates are accepted.** Ark rejects a file already in the list.
 - **Remove buttons leave the Tab order.** The list is one stop, with arrows and Delete inside it.
