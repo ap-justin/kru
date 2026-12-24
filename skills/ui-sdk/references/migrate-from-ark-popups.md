@@ -305,6 +305,7 @@ The dialog rows above apply too.
 
 - **A wrong date stops the form.** Ark clears or reinterprets text it can't read, and moves a date outside `min` and `max` to the nearer one. UI SDK keeps the text, marks it invalid and refuses to submit. Add a `FieldError` so the user sees why.
 - **Ark can have saved ranges backwards.** It swaps a range typed backwards on Enter, but submits it as typed after Tab. UI SDK refuses such a range, so swap the saved ones first.
+- **A half-filled optional range can submit both ends empty,** though the page still shows the date. Ark submits the end that is filled. Keep `required`, or use two Date Inputs, as in [Date Picker](date-picker.md).
 - **Enter submits the form** after it takes the typed date. In Ark, Enter only takes the date.
 - Reset goes back to `defaultValue`. Ark keeps the date that is there.
 - After a pick, focus goes to the calendar button. In Ark it goes to the input.

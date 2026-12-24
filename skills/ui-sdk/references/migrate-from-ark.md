@@ -174,7 +174,7 @@ These were open in `vercel-labs/ui` when this file was written. The first three 
 
 - **Modal Dialog** ([#2342](https://github.com/vercel-labs/ui/issues/2342)): a script that adds its own overlay to `body`, such as a card check or bank login, can't be seen or used over an open modal dialog, whatever its `z-index`. Close the dialog before the script starts and open it again after, with `keepMounted` on the content to keep what was typed.
 - **Date Input, Date Picker** ([#2343](https://github.com/vercel-labs/ui/issues/2343)): the segmented input takes one date. `mode="range"` with two dates is a type error on `DateInput`, and when forced it shows one empty date, submits an empty string and logs nothing. Use two inputs, or the Date Picker with its free-text inputs.
-- **Menu item** ([#2117](https://github.com/vercel-labs/ui/issues/2117)): when an async handler fails, the error reaches neither the console nor error tracking, in development or production. Call `reportError(error)` in the handler and throw it again. The report also names Button and the toast action, which weren't tried here.
+- **Menu item** ([#2117](https://github.com/vercel-labs/ui/issues/2117)): when an async handler fails, the error reaches neither the console nor error tracking, in development or production. Catch the error in the function, call `reportError(error)` and show a message. Don't return its promise to the item: see [Menu](menu.md#actions-that-take-time). The report also names Button and the toast action, which weren't tried here.
 
 **Not reproduced**
 
