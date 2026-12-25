@@ -154,7 +154,7 @@ An error is an instruction, and it belongs beside what failed. There are two kin
 | Oops! Something went wrong. | Unable to save. Check your connection and try again. |
 | Payment failed | Payment declined. Your bank declined the card. Try a different card or contact your bank. |
 
-Where such an error gets its own block on the screen, write what happened, what to do next and any code or quoted words as separate strings, each drawn in its own style: `ui-patterns` → `reference/lists-and-rows.md` → *Each fact about an item gets its own place*.
+Where such an error gets its own block on the screen, write what happened and why, what to do next, and any code or quoted words as separate strings, each drawn in its own style: `ui-patterns` → `reference/lists-and-rows.md` → *Each fact about an item gets its own place*.
 
 Give the why only when the code knows it. When the cause or the result is unknown, say so ("Unable to save. The cause isn't known yet. Try again or contact support."); never write a guessed cause as fact, because a confident wrong cause sends the person down the wrong fix.
 

@@ -192,7 +192,7 @@ Text only a screen reader gets, such as a live-region announcement or a visually
 ## A notice is one still line
 
 **Trigger:** a short notice a visitor must not miss: a delivery cut-off, changed or holiday hours, a closure.
-**Pattern:** one line of text that does not move, placed with the fact it changes (beside the hours, under the order button). Two notices are two lines, both shown.
+**Pattern:** one line of text per fact, none of it moving, placed with the fact it changes (beside the hours, under the order button). Two notices are two lines, both shown.
 **Default it corrects:** a ticker or a rotating bar that cycles notices on a timer across the top of the page.
 **Why:** a rotating notice is gone before it is read, and the one a visitor needed may be the one off screen. A still line placed with its fact is read when the fact is.
 **Applies when:** the notice is short and true for everyone. A page-pushing banner's shift is `modern-css` → `reference/layout-shift.md`.
