@@ -1,12 +1,12 @@
 ---
 name: acp
-description: "Agent Client Protocol (ACP), agent side. Use when writing or reviewing an agent an editor or client launches over stdio: initialize and capabilities, auth methods and the registry check, session/new with client MCP servers, prompt turns, permissions, cancel. v1; v2 is draft."
+description: "Agent Client Protocol (ACP), agent side. Use when writing or reviewing an agent an editor or client launches over stdio: initialize and capabilities, auth methods and the registry check, session/new with client MCP servers, prompt turns, permissions, cancel. v1; v2 is in Preview."
 user-invocable: false
 ---
 
 **ACP's dangerous failure is the agent that works against its author's test client and fails against everyone else's.** The handshake is small; what breaks is the part each real client checks differently: a capability the client never sent, a cancel that returns an error, a login that needs credentials before `initialize` can answer, a byte on stdout that is not a message. Three consequences drive the file: an omitted capability means *unsupported* · the prompt request's response is what ends a turn · the registry's auth check runs `initialize` with no credentials and reads only the result.
 
-Read against ACP **v1** (`agentclientprotocol.com/protocol/v1/*`: initialization, authentication, session setup, prompt turn, cancellation, terminals and errors on 2026-12-25, the rest on 2026-11-07) and the registry's checker source (`agentclientprotocol/registry` `main`: `AUTHENTICATION.md`, `.github/workflows/client.py`, 2026-12-25). Nothing here was run against a live client or the registry CI. v2 is a separate, draft protocol (last section).
+Read against ACP **v1** (`agentclientprotocol.com/protocol/v1/*`: initialization, authentication, session setup, prompt turn, cancellation, terminals and errors on 2026-12-25, the rest on 2026-11-07) and the registry's checker source (`agentclientprotocol/registry` `main`: `AUTHENTICATION.md`, `.github/workflows/client.py`, 2026-12-25). Nothing here was run against a live client or the registry CI. v2 is a separate protocol in Preview (last section).
 
 ## The wire
 - **stdio, one JSON-RPC message per line.** The client launches the agent; stdout carries only ACP messages (no embedded newlines), and logs go to stderr. A debug `print` on stdout breaks the framing. Both sides number their own requests, so one id can be live in both directions.
@@ -22,10 +22,10 @@ Read against ACP **v1** (`agentclientprotocol.com/protocol/v1/*`: initialization
   - `initialize` answers differently with and without credentials. It answers the same either way; the missing login shows up as the `authMethods` entry and as `-32000` on `session/new`.
   - `"authMethods": []`.
   - The login hanging `initialize` on a browser or a prompt; the checker's handshake has a 120 s timeout and no terminal.
-- **A terminal-only agent passes the registry and still locks out clients without a terminal**: it may not advertise that method to them, so they get `"authMethods": []`. Offer an `agent` method (the default) as well, with the instruction a person needs (`Run … login`) in its `name` and `description`.
+- **A terminal-only agent passes the registry and still locks out every client that doesn't send `auth.terminal`** (`terminal: true` is a different capability): it may not advertise that method to them, so they get `"authMethods": []`. Offer an `agent` method (the default) as well, with the instruction a person needs (`Run … login`) in its `name` and `description`.
 
 ## `session/new`: the client hands the agent its MCP servers
-- Params are `cwd` (absolute, and the session's root whatever the process's own working directory is) and `mcpServers`. The agent connects to each itself, so it is an MCP client (the `mcp` skill). The result is `{ sessionId }`; a later request naming an unknown id gets `-32002` with `data.sessionId`.
+- Params are `cwd` (absolute, and the session's root whatever the process's own working directory is) and `mcpServers`. The agent connects to each itself, so it is an MCP client (the `mcp` skill). The result is `{ sessionId }`; a later request naming an unknown id gets `-32002` with `data.sessionId`, except `session/close` and `session/delete`, which succeed with an empty result.
 - **Two shapes carry `env`/headers, and neither is an object:** a stdio server is `{ name, command, args, env: [{ name, value }] }` (`command` an absolute path); an HTTP server is `{ type: "http", name, url, headers: [{ name, value }] }`. Stdio support is mandatory; `http` and `sse` are used only when `mcpCapabilities` advertised them (`sse` is deprecated upstream). Reading `env` as a map is the mistake, since the terminal auth method's `env` *is* one.
 
 ## The prompt turn
@@ -41,4 +41,4 @@ Read against ACP **v1** (`agentclientprotocol.com/protocol/v1/*`: initialization
 `agentclientprotocol/acp-tck` drives an agent over stdio through initialization, sessions, prompt turns, cancellation, errors and transport hygiene. Its own page calls it experimental and not a conformance statement.
 
 ## v2 is a different protocol
-v2 (`protocolVersion: 2`, `agentclientprotocol.com/protocol/v2/*`) is labelled draft in its own migration guide. It changes what this file relies on: `session/prompt` only acknowledges, and the turn ends with a `state_update` notification; `authenticate` becomes `auth/login`; the client `fs/*` and `terminal/*` methods and session modes are removed in favor of client-provided MCP servers; `session/load` becomes `session/resume`. A client may offer 2 to an agent that speaks only 1; the agent answers 1 and the client decides. Build v1, keep the version answer honest, and read the migration guide before any v2 work.
+v2 (`protocolVersion: 2`, `agentclientprotocol.com/protocol/v2/*`) is in Preview: its migration guide calls it ready to build on and not frozen. It changes what this file relies on: `session/prompt` only acknowledges, and the turn ends with a `state_update` notification; `authenticate` becomes `auth/login`; the client `fs/*` and `terminal/*` methods are removed in favor of client-provided MCP servers; session modes become config options (`session/set_config_option`); `session/load` becomes `session/resume`. A client may offer 2 to an agent that speaks only 1; the agent answers 1 and the client decides. Build v1 first and keep the version answer honest. To serve v2, read the migration guide and add it beside v1, chosen per connection.

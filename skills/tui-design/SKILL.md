@@ -4,7 +4,7 @@ description: Terminal UI recipes for Bubble Tea (Go), Ratatui (Rust), Textual (P
 user-invocable: false
 ---
 
-Verified against docs, not run, on 2026-12-25 — Ratatui 0.30.2 · Bubble Tea v1.3.11 + v2.4.1 · Lip Gloss v1.1.0 + v2.1.1 · Textual 8.2.8.
+Verified against docs, not run, on 2026-12-25 — Ratatui 0.30.2 · Bubble Tea v1.3.11 + v2.4.1 · Lip Gloss v1.1.1 + v2.1.1 · Textual 8.2.8.
 Reproduced on **`ink@8.0.0`** (the Ink claims) with `react@19.3.0` and `ink-testing-library@4.0.0`, 2026-10-10.
 Re-verify after a major bump; the per-stack currency check is `reference/frameworks.md`. What's below is the layer the docs don't carry.
 
@@ -22,7 +22,7 @@ Measure and truncate with the library's own cell-aware helper, which is a differ
 | Python | `rich.cells.cell_len` | Textual widgets measure themselves; raw `Static` content doesn't |
 | Node | `string-width` | Ink's Yoga layout measures `<Text>`; strings you slice yourself are yours |
 
-**The gotcha no config confesses:** `go-runewidth` (under Lip Gloss, so under every Charm app) reads the locale, and an East-Asian one — `zh_CN.UTF-8`, `ja_JP.UTF-8` — flips *ambiguous-width* characters to two cells. Box-drawing and arrows are ambiguous-width. The same binary renders a clean frame in one shell and a shredded one in another, with no code difference. Set `RUNEWIDTH_EASTASIAN=0` in the process when the layout assumes narrow ambiguous glyphs.
+**The gotcha no config confesses:** Lip Gloss counts *ambiguous-width* characters (box-drawing, arrows) as one cell in any locale, but Bubbles' `textinput`, and v1's `textarea` and `table`, measure with `go-runewidth`, which reads the locale: under `zh_CN.UTF-8` or `ja_JP.UTF-8` it counts two. The same binary renders a clean frame in one shell and a shredded one in another, with no code difference. Set `RUNEWIDTH_EASTASIAN=0` in the environment that starts the process, or `runewidth.DefaultCondition.EastAsianWidth = false` in code; `os.Setenv` in `main` is too late.
 
 **Budget** columns before styling: a bordered pane is content width minus 2 for the border and minus its horizontal padding on both sides, derived from the stored terminal width.
 

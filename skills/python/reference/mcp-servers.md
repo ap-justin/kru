@@ -50,7 +50,7 @@ And the schema is **enforced on the way out**: a tool annotated `-> int` that re
 
 ## Which exceptions reach the model
 
-On 2.x (verified on 2.4.1):
+On 2.1 and later (verified on 2.4.1):
 
 ```python
 raise ValueError("secret-ish detail")   # caller sees: UnexpectedToolError: Error executing tool <name>
@@ -59,10 +59,10 @@ raise ToolError("message for the model")  # caller sees: ToolError: Error execut
 
 `from mcp.server.mcpserver.exceptions import ToolError`. An ordinary exception is swallowed into a generic string with the tool name and nothing else — the model cannot see what went wrong, cannot retry differently, and cannot report it to the user. The full traceback still goes to the server's stderr.
 
-**1.x does the opposite**: the exception's own text reaches the model (`Error executing tool <name>: secret-ish detail`, verified on 1.30.0). There, catch before a message that carries a path, a query or a token gets out. So:
+**1.x and 2.0.x do the opposite**: the exception's own text reaches the model (`Error executing tool <name>: secret-ish detail`, verified on 1.30.0; 2.0.x read in source). Standalone `fastmcp` 4.x does too, unless you pass `FastMCP(..., mask_error_details=True)`. There, catch before a message that carries a path, a query or a token gets out. So:
 
 - **Expected failures**: return a value in your documented shape (with an annotation that admits it), or raise `ToolError` with a message written *for the model*.
-- **Programming errors**: let them escape on 2.x. The generic wrapper is the right behavior there, and it keeps a stack trace out of the transcript.
+- **Programming errors**: let them escape on `mcp` 2.1+. The generic wrapper is the right behavior there, and it keeps a stack trace out of the transcript.
 - **Pick one error shape and use it everywhere**, and document that callers must check for it. The common inconsistency: a single-item tool collects per-item errors while its "do this across a directory" sibling silently `continue`s past files that fail to load. For automation that is invisible data loss — every batch tool returns both results and a per-item `skipped`/`errors` list.
 
 ## Sync tools and the event loop — gated on the SDK major
@@ -112,7 +112,7 @@ This also avoids **double registration**: a module-level registration loop *plus
 
 ## Sampling is an optional client capability
 
-`ctx.sample(...)` is not guaranteed to work just because the tool was called. The client may not support sampling, or its handler may raise — different failures at the framework layer, the same outcome at the tool layer. Catch at the sampling boundary *inside* the tool and convert to your normal error shape; by the time the framework's outer wrapper sees it, the caller gets an opaque error instead of your documented contract. Keep the `try` narrow so unrelated bugs aren't mislabeled, and test both branches — a client with no sampling support, and a handler that raises.
+`ctx.sample(...)` exists only on standalone `fastmcp` 3.x and older: 4.x removed it, and the official SDK's `Context` has none. On 4.x, call a model from the tool directly, or return an `InputRequiredResult` holding a `CreateMessageRequest`. On 3.x the call is not guaranteed to work just because the tool was called. The client may not support sampling, or its handler may raise — different failures at the framework layer, the same outcome at the tool layer. Catch at the sampling boundary *inside* the tool and convert to your normal error shape; by the time the framework's outer wrapper sees it, the caller gets an opaque error instead of your documented contract. Keep the `try` narrow so unrelated bugs aren't mislabeled, and test both branches — a client with no sampling support, and a handler that raises.
 
 ## Distribution
 

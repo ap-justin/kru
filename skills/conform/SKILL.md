@@ -8,7 +8,7 @@ user-invocable: false
 
 Reproduced on **`@conform-to/react@1.21.5`** + **`@conform-to/zod@1.21.5`** (npm `latest`, 2026-12-25) with `zod@4.6.7`, `react@19.3.1`, jsdom 31. Re-verify after a minor bump — the `future` half of this package breaks on those by policy.
 
-**Run 1.21.5 or later.** It is a security release for the server parse: older versions let a crafted request name deep paths and huge list indexes. What it now refuses, and how: *Hostile input throws*, below.
+**Run 1.21.5 or later of every `@conform-to/*` package.** Each pins its own copy of the parser, so bumping only `react` leaves `parseWithZod` exposed. It is a security release: older versions let a crafted request exhaust the server through deep names, huge list indexes or form state, or modify `Array.prototype`. What it now refuses, and how: *Hostile input throws*, below.
 
 ## Two APIs ship in one package, and the docs teach both
 | | classic — `@conform-to/react` | preview — `@conform-to/react/future` |
@@ -76,10 +76,11 @@ None of these is a validation error, so without a `try` around the parse each is
 | request | thrown |
 |---|---|
 | `__intent__=x` or `__state__=x` | raw `SyntaxError` from `JSON.parse` |
+| `__state__` that is JSON of the wrong shape, like `{}` | `Error: Unknown form state` |
 | an intent with no `payload` object | `Error: Unknown form control intent` |
 | a list with a gap: `tags[0]`, `tags[2]` | `ParseError`, `code: 'MISSING_LIST_ITEM'` |
 
-The gap also comes from your own form when a row's inputs are all disabled or conditionally unmounted: keep the indexes contiguous. `parseWithZod(…, { allowMissingItems: { tags: 10 } })` lets it through and is already deprecated. A name deeper than 32 segments or longer than 1,024 characters doesn't throw; it is dropped from the payload. Both reserved names are conform's; a field of yours gets another.
+The gap also comes from your own form when a row posts nothing: its inputs are disabled, unmounted, or all unchecked checkboxes. With `onValidate` wired it throws in the browser instead: the submit is prevented and the button looks dead, so the server's `try` never runs. Keep the indexes contiguous and give each row a hidden input (`rows[0].id`), which posts even when blank. `parseWithZod(…, { allowMissingItems: { tags: 10 } })` lets it through and is already deprecated. A **field** name deeper than 32 segments or longer than 1,024 characters is dropped from the payload; the same name inside an intent can throw. Both reserved names are conform's; a field of yours gets another.
 
 ## A message keyed to no control has nowhere to report
 Conform focuses the first invalid **input element** when a submit fails — it resolves errors through the form's own named controls. A form-level or array-level key (`fields.recipients.errors` on the array itself, the schema's root error) matches no `name` in the form, so the walk passes over it: the press refuses, focuses nothing, scrolls nothing, and reads as a button that did nothing. Where such a message goes instead: `ui-patterns` → `forms-and-mutations`. Where a real control exists but conform can't reach it — a custom select wrapping its own input — that's focus delegation instead: `useInputControl`'s docs carry the hidden-input shape.

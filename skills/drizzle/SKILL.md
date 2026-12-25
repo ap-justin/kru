@@ -22,7 +22,7 @@ Read `package.json` before writing a line. On 0.45.x, these v1 APIs **do not exi
 - **`db.query` filters take callbacks**, not objects — `where: (t, { eq }) => eq(t.id, 1)`, not `where: { id: 1 }`.
 - `getTableColumns`, not `getColumns` · `.array().array()`, not `.array('[][]')` · `.enableRLS()`, not `pgTable.withRLS()` · `drizzle({ casing })`, not per-table casing · validators are the separate `drizzle-zod`/`drizzle-valibot` packages, not `drizzle-orm/zod`.
 
-**Pass the driver as `drizzle({ client })` on both versions.** 0.45 also accepts the bare handle. 1.0's better-sqlite3 driver doesn't, and nothing says so: `drizzle(sqlite)` opens a new, empty temporary database, and every query fails with `no such table`.
+**Pass the driver as `drizzle({ client })` on both versions.** 0.45 also accepts the bare handle. 1.0 doesn't, and at runtime nothing says so: `drizzle(sqlite)` over better-sqlite3 opens a new, empty temporary database, where every query fails with `no such table`, and `drizzle(pool)` builds a new pool from the `PG*` variables or localhost.
 
 Writing v1 code against 0.45 fails at import. Writing 0.45 code and pasting a v1 doc snippet beside it is the likelier accident — it type-checks in isolation and breaks at the seam. If a project wants v1, that is a deliberate upgrade to an **RC**, with the migration-folder format change (v3, no `_journal.json`) attached — not a default.
 
@@ -42,7 +42,7 @@ Writing v1 code against 0.45 fails at import. Writing 0.45 code and pasting a v1
 ## SQLite: the generated table rebuild deletes child rows
 The single most dangerous interaction in this skill, verified end-to-end and not covered by any community source.
 
-Any SQLite constraint or type change, even a `NOT NULL` or `CHECK` that SQLite 3.53+ can alter in place, makes drizzle-kit emit the create-copy-drop-rename rebuild, wrapped in its own pragma toggle:
+On SQLite, changing an existing column's type, default, `NOT NULL`, `CHECK`, primary key or foreign key, even one SQLite 3.53+ can alter in place, makes drizzle-kit emit the create-copy-drop-rename rebuild, wrapped in its own pragma toggle:
 
 ```sql
 PRAGMA foreign_keys=OFF;                  -- a no-op where the migrator puts it
@@ -55,7 +55,7 @@ PRAGMA foreign_keys=ON;
 
 The migrator runs every statement of the file inside `BEGIN … COMMIT` (`drizzle-orm/sqlite-core/dialect.js`, `migrate()`). **`PRAGMA foreign_keys` is a no-op inside a transaction** — so foreign keys are live during the `DROP TABLE`, and every child row with `ON DELETE CASCADE` is deleted. Reproduced: 3 child rows before the migration, **0 after**, migration reported success, and `PRAGMA foreign_key_check` came back clean afterwards because the cascade removed the evidence.
 
-It fires precisely when the connection is set up correctly — `foreign_keys = ON` is mandatory (see the `sqlite` skill) and is what arms the cascade. Drizzle also never emits step 11 of the official rebuild, `PRAGMA foreign_key_check` before the commit.
+It fires precisely when the connection is set up correctly — `foreign_keys = ON` is mandatory (see the `sqlite` skill) and is what arms the cascade. Drizzle also never emits step 10 of the official rebuild, `PRAGMA foreign_key_check` before the commit.
 
 **The fix — toggle the pragma on the connection, outside the transaction, around the migrator:**
 

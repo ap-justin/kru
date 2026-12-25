@@ -6,7 +6,7 @@ user-invocable: false
 
 **Node's dangerous failure is the one the process never reports.** Output lost after the last line ran, a socket held after the code moved on, a crash quietly turned into exit 0. Three consequences drive the file: a listener *replaces* a default (signals, `unhandledRejection`, stream `'error'`) · exit is not synchronized with I/O (stdout, sockets and child buffers drain after your last statement) · a resource you didn't finish (a body, a stream, a connection) is held, not freed.
 
-Reproduced on **Node v24.24.0** and **Node v26.15.1** (`linux/x64`, 2026-12-25), every claim on both. Re-verify at a new Node major, or when a minor's notes name a section below. Each behavior is documented under nodejs.org/api; the page is named per section.
+Reproduced on **Node v24.24.0** and **Node v26.15.1** (`linux/x64`, 2026-12-25), every claim on both except the body timeout and the symlinked workspace package: those ran on 24.22.2 and were read in source for these two. Re-verify at a new Node major, or when a minor's notes name a section below. Each behavior is documented under nodejs.org/api; the page is named per section.
 
 ## Environment — `--env-file` (`cli.html#--env-filefile`)
 - **The shell wins.** A variable already in the environment beats the file, for `--env-file` and `process.loadEnvFile()` alike — `FOO=shell node --env-file=.env` reads `shell`. A stale `export` in the terminal makes an edit to `.env` look like it did nothing; `env | grep` before debugging the file. Among several `--env-file` flags, the later file wins.
@@ -15,7 +15,7 @@ Reproduced on **Node v24.24.0** and **Node v26.15.1** (`linux/x64`, 2026-12-25),
 
 ## `fetch` (undici) — `globals.html#fetch`
 - **An unread body pins its connection.** Twenty requests that check `res.ok` and never read a 200 kB body opened 18 to 20 sockets, held until garbage collection; reading each (`await res.text()`) reused two. A body small enough to arrive with the headers (20 kB) pins nothing, so a test against a small response passes. Every response is read or `await res.body?.cancel()`'d — the error path too, where `if (!res.ok) throw …` is the leak. `cancel()` on a body still arriving frees the socket by closing it, so a body you'll reuse the connection after is cheaper read.
-- **The only default timeout is undici's 300 s on headers** — measured: `UND_ERR_HEADERS_TIMEOUT` at 302 s. Pass `signal: AbortSignal.timeout(ms)`; it covers the body read too, and it rejects with a `DOMException` named **`TimeoutError`** — a `catch` testing `err.name === 'AbortError'` (what a manual `controller.abort()` gives) misses every timeout.
+- **The default timeouts are long, and none caps the whole request**: undici allows 10 s to connect, 300 s for headers (`UND_ERR_HEADERS_TIMEOUT`, measured at 302 s) and 300 s of silence between body chunks (`TypeError: terminated`, cause `UND_ERR_BODY_TIMEOUT`), which also ends a quiet SSE stream. Pass `signal: AbortSignal.timeout(ms)`; it covers the body read too, and it rejects with a `DOMException` named **`TimeoutError`** — a `catch` testing `err.name === 'AbortError'` (what a manual `controller.abort()` gives) misses every timeout.
 - **A network failure is `TypeError: fetch failed`** with the reason only in `err.cause` (`ECONNREFUSED`, `UND_ERR_CONNECT_TIMEOUT`). Log `err.cause`, or every outage reads the same.
 
 ## Streams and stdout — `stream.html`

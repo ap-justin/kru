@@ -11,7 +11,7 @@ vp migrate --no-interactive   # CI and agents; --strict exits 1 when the report 
 vp migrate --hooks --agent claude --editor zed   # one setup action each; --no-hooks, --no-agent, --no-editor skip
 ```
 
-- **Before**: Vite 7+ and Vitest 4+ already (upgrade them first). It stops before changing a file on `@cloudflare/vitest-pool-workers`, which has no Vitest 5 support (move to its successor `@cloudflare/vitest-plugin` 1.4.3+), and on electron-vite before 6. Run from the **workspace root**; a monorepo cannot migrate one member. `vp upgrade` first, so the global CLI has the current rules.
+- **Before**: Vite 7+ and Vitest 4+ already (upgrade them first). It stops with no file changed when the repo uses `@cloudflare/vitest-pool-workers`, which has no Vitest 5 support (move to its successor, `@cloudflare/vitest-plugin` `^1.6.1`, with Cloudflare's codemod `@cloudflare/codemods vitest:pool-workers-to-vitest-plugin`), that plugin below 1.4.3, or electron-vite before 6. Run from the **workspace root**; a monorepo cannot migrate one member. `vp upgrade` first, so the global CLI has the current rules.
 - **It does**: updates dependencies, rewrites imports (`vitest` → `vite-plus/test`), merges tool config into `vite.config.ts`, rewrites `package.json` scripts to `vp` commands, optionally sets up hooks and agent/editor files, and formats the result. It is idempotent: a second run on a migrated repo makes no diff.
 - **After**: `vp install`, `vp check`, the repo's typecheck script, `vp test`, `vp build` (`vp pack` for a library), then review every changed manifest, config and lockfile. Most projects need manual fixes.
 - **An existing Vite+ repo**: `vp migrate` upgrades the toolchain only. `--full` also redoes setup (hooks, editor, agent files, ESLint, Prettier, tsup, tsx).
@@ -66,7 +66,7 @@ A cached task runs in a clean environment (`vp build` and `vp test` report `VITE
 
 `vp migrate` re-pins `vite-plus`, the `vite` alias and the `vitest` pin together. A manual bump reads the alias with `npm view vite-plus@<version> dependencies.vite`. The global CLI updates with `vp upgrade`; a local-only install updates through the package manager. The Vitest 5 breaking changes are in `/guide/vitest-v5`; read it before a bump that changes the bundled Vitest major.
 
-Every bump also moves Oxlint and Oxfmt, so `vp check` can report or reformat code that passed before: run `vp check --fix --continue-on-error` in the same change. Oxfmt now formats `.astro` and `.svelte` files itself; keep some out with `fmt.ignorePatterns`.
+A minor bump also moves Oxlint and Oxfmt, so `vp check` can report or reformat code that passed before: run `vp check --fix --continue-on-error` in the same change. Oxfmt now formats `.astro` and `.svelte` files itself; keep some out with `fmt.ignorePatterns`.
 
 ## CI
 

@@ -6,7 +6,7 @@ user-invocable: false
 
 **Every request MSW doesn't answer goes somewhere, and the test can't tell where.** A mocked request proves only what its handler checked; everything the handlers don't claim — an unmatched URL, a resolver that returns nothing, a request sent after a second server's `close()` — leaves for the real network or fails inside app code that catches it, and the test stays green. Each trap below is one of those exits. Make every exit fail the test (the setup file below), then read a failure as a report on which handler didn't answer.
 
-Reproduced on **`msw@3.0.13`** (npm `latest`, 2026-12-25) with `vitest@5.1.2` (`environment: 'jsdom'`), `jsdom@31.3.0`, `axios@1.23.0`, TypeScript 7.1.2, Node 24.22.2. Re-verify after a minor bump. MSW 3 is ESM-only, needs Node ≥ 22.12 and TypeScript ≥ 5.9. `graphql` exists only at `msw/graphql`, needs the `graphql` package installed, and hangs its handlers off `graphql.link(url)`.
+Reproduced on **`msw@3.0.13`** (npm `latest`, 2026-12-25) with `vitest@5.1.2` (`environment: 'jsdom'`), `jsdom@31.3.0`, `axios@1.23.0`, TypeScript 7.1.2, Node 24.22.2; the setup file's guard ran on 3.0.4, and 3.0.13's source emits the same events. Re-verify after a minor bump. MSW 3 is ESM-only, needs Node ≥ 22.12 and TypeScript ≥ 5.9. `graphql` exists only at `msw/graphql`, needs the `graphql` package installed, and hangs its handlers off `graphql.link(url)`.
 
 ## The setup file: make every unanswered request a failure
 ```ts
@@ -17,21 +17,27 @@ import { handlers } from './handlers'
 
 export const server = setupServer(...handlers)
 export const unanswered = new Map<string, Request>()
+const finished = new Set<string>()
 const threw: string[] = []
 server.events.on('request:start', ({ request, requestId }) => { unanswered.set(requestId, request) })
 server.events.on('response:mocked', ({ requestId }) => { unanswered.delete(requestId) })
+server.events.on('request:end', ({ requestId }) => { finished.add(requestId) })
+server.events.on('request:unhandled', ({ requestId }) => { finished.add(requestId) })   // an unmatched request never emits request:end
 server.events.on('unhandledException', ({ request, error }) => { threw.push(`handler threw on ${request.method} ${request.url}: ${error}`) })
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => {
   server.resetHandlers()
-  const open = [...unanswered.values()].filter((r) => !r.signal.aborted).map((r) => `unanswered ${r.method} ${r.url}`)
-  unanswered.clear()
+  const open: string[] = []
+  for (const [id, r] of unanswered) {
+    if (r.signal.aborted) unanswered.delete(id)
+    else if (finished.has(id)) { unanswered.delete(id); open.push(`unanswered ${r.method} ${r.url}`) }
+  }
   expect([...threw.splice(0), ...open], 'requests no handler answered').toEqual([])
 })
 afterAll(() => server.close())
 ```
-A request that started and never got a mocked response is a leak, whichever exit it took: an unmatched URL, a no-return resolver, `passthrough()`. `unhandledException` adds the resolver that threw, which MSW answers with a 500. **Listening for `response:bypass` instead misses the common case**: it fires only when the network *answers*, so a no-return resolver on `https://api.test` fails DNS, emits nothing, and passes the guard (reproduced). A request the app aborted is filtered out. Export `unanswered` so a test that means to pass a request through can clear it. One server, one setup file — see the last trap.
+A request MSW finished with and never mocked is a leak, whichever exit it took: an unmatched URL, a no-return resolver, `passthrough()`. A handler still running when the test ends (a `delay('infinite')` loading state) is not one. Its entry stays, so a late leak fails a later test, or under `concurrent` whichever ends next; one that finishes after the file's last test is missed. `unhandledException` adds the resolver that threw, which MSW answers with a 500. **Listening for `response:bypass` instead misses the common case**: it fires only when the network *answers*, so a no-return resolver on `https://api.test` fails DNS, emits nothing, and passes the guard (reproduced). A request the app aborted is filtered out. Export `unanswered` so a test that means to pass a request through can clear it. One server, one setup file — see the last trap.
 
 ## `onUnhandledRequest` is not an option
 ```ts

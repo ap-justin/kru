@@ -10,14 +10,14 @@ Reproduced on **`@pandacss/dev@2.8.0`** (npm `latest`, 2026-12-25) with `@pandac
 
 ## The gate: warnings and stale artifacts exit 0 unless you ask
 ```sh
-panda --max-warnings 0     # codegen + CSS; exits 1 on any panda_call_unextractable / unknown_condition warning, unless jsxFramework is set (below)
+panda --max-warnings 0     # codegen + CSS; exits 1 on any unknown_condition warning, and on panda_call_unextractable unless jsxFramework is set (below)
 panda check                # exits 1 when styled-system/ is stale against the config ("missing 0, stale 3"); run it after `panda`, not `codegen`
 panda analyze              # "analyze: scanned N files" is the only file count the CLI prints
 tsc --noEmit               # after `panda`: styled-system/ is gitignored, so typecheck needs it generated first
 ```
 `panda doctor` validates setup, not extraction. It prints `doctor: ok (0 diagnostics)` while the build warns, and its `sources` / `sourceCount` is the number of `include` globs, not files (it reported 1 for a glob matching 10 files). Its `utilities` and `conditions` counts are still worth reading (the `presets` trap below). `panda` writes both outputs: `panda codegen` writes only the code in `styled-system/` and `panda cssgen` only the CSS. `panda check` counts `styled-system/styles.css` too, so after `codegen` alone it fails with `missing 1`.
 
-**With `jsxFramework` set, that gate checks nothing.** Under `jsxFramework: 'react'` Panda reports no `panda_call_unextractable` at all: files that warn without it give `diagnostics: 0` and exit 0. Gate on a copy of the config without it, writing the CSS to a throwaway file (`cssgen` leaves `styled-system/` alone):
+**With `jsxFramework` set, that gate misses every unextractable call.** It still fails on `unknown_condition`, but under `jsxFramework: 'react'` Panda reports no `panda_call_unextractable` at all: files that warn without it give `diagnostics: 0` and exit 0. Gate on a copy of the config without it, writing the CSS to a throwaway file (`cssgen` leaves `styled-system/` alone):
 ```ts
 // panda.gate.config.ts
 import config from './panda.config'
@@ -92,7 +92,7 @@ css({ color: 'brand', bg: 'red.500', px: '4', _hover: { color: 'brand' } })
 // .color_brand { color: brand }  .bg_red\.500 { bg: red.500 }  .px_4 { px: 4px }
 // warns only: unknown condition `_hover`
 ```
-No preset is added implicitly. Without `@pandacss/preset-base` there are no shorthands, no token-aware utilities and no conditions, so a token name becomes a literal value and a shorthand becomes a property name. The only warnings are the conditions. `panda doctor` says `ok` with `utilities: 1, conditions: 1` (507 and 275 with the presets). `panda init` writes `presets: ['@pandacss/preset-base', '@pandacss/preset-panda']`. A hand-written or merged config must list them too. Under pnpm add both as direct dev dependencies: they are not hoisted from `@pandacss/dev`, and every command stops with `preset_resolution_failed`.
+No preset is added implicitly. Without `@pandacss/preset-base` there are no shorthands, no token-aware utilities and no conditions, so a token name becomes a literal value and a shorthand becomes a property name. The only warnings are the conditions. `panda doctor` says `ok` with `utilities: 1, conditions: 1` (507 and 275 with the presets). `panda init` writes `presets: ['@pandacss/preset-base', '@pandacss/preset-panda']`. A hand-written or merged config must list them too. Install both as direct dev dependencies, whatever the package manager: `@pandacss/dev` doesn't depend on them, and without them every command stops with `preset_resolution_failed`. `panda init` installs them for you.
 
 ## A semantic token's value references other tokens with `{}`
 ```ts

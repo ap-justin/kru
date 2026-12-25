@@ -25,6 +25,8 @@ Each change below has a one-statement form that locks or rewrites the table, and
 alter table t add constraint t_col_nn not null col not valid;
 alter table t validate constraint t_col_nn;      -- scans under SHARE UPDATE EXCLUSIVE, writes keep flowing
 ```
+**Commit between the two**: the `add` holds `ACCESS EXCLUSIVE` until its transaction ends, so in one migration file the validate scans with reads and writes blocked. Drizzle's migrator runs every pending file in one transaction, so there they need two deploys, or the validate runs outside the migrator. The same holds for the first two statements below.
+
 On 12 to 17, a validated `CHECK (col IS NOT NULL)` lets Postgres skip the scan:
 ```sql
 alter table t add constraint t_col_nn check (col is not null) not valid;

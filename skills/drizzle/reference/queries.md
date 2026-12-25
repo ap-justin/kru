@@ -74,10 +74,10 @@ The error is the driver's, and 0.45 and 1.0 hand it over in different shapes (be
 | `.code` | `SQLITE_CONSTRAINT_FOREIGNKEY` | `undefined` |
 | `.cause` | absent | the driver's `SqliteError`, carrying `.code` |
 
-On 1.0's `node-sqlite` driver `.cause.code` is the generic `ERR_SQLITE_ERROR` and the extended code is the number in `.cause.errcode` (`787` foreign key, `1299` not null). The Postgres drivers wrap in `DrizzleQueryError` on 0.45 too, with the SQLSTATE in `.cause.code`.
+On 1.0's `node-sqlite` driver `.cause.code` is the generic `ERR_SQLITE_ERROR` and the extended code is the number in `.cause.errcode` (`787` foreign key, `1299` not null). The Postgres drivers wrap in `DrizzleQueryError` on 0.45 too, with the SQLSTATE in `.cause.code`; there the message always includes the bound values, so log `.cause`, not the message.
 
 ```ts
-const code = (e: any) => e.code ?? e.cause?.code;   // sqlite 0.45 on the error; pg and 1.0 on the cause
+const code = (e: any) => e.code ?? e.cause?.code;   // better-sqlite3 on 0.45: on the error; pg, libsql, D1 and 1.0: on the cause
 let err: any; try { insert(); } catch (e) { err = e; }   // the sqlite drivers are sync
 expect(code(err)).toBe('SQLITE_CONSTRAINT_FOREIGNKEY');
 ```
