@@ -31,7 +31,7 @@ Claude Code ships most weekdays, and a release can change the ground under a plu
 
    Read the kept entries; the rest of the range is done.
 5. **Confirm each candidate is reachable**, before it earns a verdict:
-   - a **frontmatter or manifest key** — run it. The program is compiled (seen on 2.1.358), so its schema is no longer readable text, and a name found in it proves only that the word exists. Its setting descriptions are still text, and often give the shape:
+   - a **frontmatter or manifest key** — run it. The program is compiled since 2.1.339, so its schema is no longer readable text, and a name found in it proves only that the word exists. Its setting descriptions are still text, and often give the shape:
 
      ```bash
      R=$(readlink -f "$(which claude)"); LC_ALL=C command grep -aoE '[ -~]{0,200}<words from the changelog entry>[ -~]{0,200}' "$R" | head -2
