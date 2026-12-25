@@ -18,15 +18,13 @@ Trail's [wake guide](https://github.com/ap-justin/trail/blob/main/docs/wake.md) 
 - **Any other bot** wakes through a command, for messages only. It reads item updates with `list_inbox` on its own schedule.
 - **An inbox webhook that already wakes the bot for messages stays.** Add the listener with `--items-only` beside it, and only when the listener's script is a version that handles items.
 
-Being woken changes when a bot reads its inbox and nothing about what it may do. What the entry asks for is checked against the bot's own rules as at any other time.
-
 ## Webhooks
 Use an activity webhook to follow whole products or projects, such as new issues waiting in your triage. For your own messages and items, the listener above needs no public URL.
 1. Keep the signing secret out of chat and items: a script reads it from where it is stored and calls `create_webhook`.
 2. Call `test_webhook` and look for `delivered: true`. The call itself answers HTTP 200 even when the delivery failed.
 
 - **Your own writes are left out**, so your changes don't wake you. Silence after your own test edit is normal; use `test_webhook`.
-- **Silence can also be a fault.** Look at `paused` and `lastError` in `list_webhooks`. After 8 failed attempts in a row the webhook pauses and its deliveries wait: fix the receiver, run `test_webhook`, then `update_webhook`, which resumes it even with no changes. A key that was revoked or lost its reach fails deliveries without a pause: call `update_webhook` signed in with a live key that has the reach, and deliveries use that key from then on. Then read what you missed with `list_activity`, with `since` set to when the silence began: note `lastSuccessAt` before you fix anything, since a delivery that works moves it.
+- **Silence can also be a fault.** Look at `paused` and `lastError` in `list_webhooks`. After 8 failed attempts in a row the webhook pauses and its deliveries wait: fix the receiver, run `test_webhook`, then `update_webhook`, which resumes it even with no changes. A key that was revoked or lost its reach fails deliveries without a pause: call `update_webhook` signed in with a live key that has the reach, and deliveries use that key from then on. Then read what you missed with `list_activity`, with `since` set a few minutes before the last `lastSuccessAt` you saw, because an older event may still have been queued then; if it is null, use the webhook's `createdAt`. Note that time before you fix anything: a delivery that works moves it.
 - **Deliveries repeat.** A retry carries the same delivery id: handle each id once.
 - **Match events by type**, such as `trail.item.*`, `trail.project.*` or `trail.comment.created`, and ignore types you don't know. Issues, todos and notes all arrive as `trail.item.*`; a change of type is a `trail.item.updated` whose payload has `type` with `from` and `to`.
 - **`skipInbox`** drops the events your inbox already reports. Turn it on only while a listener covers the same items, or you miss them.

@@ -6,7 +6,7 @@ user-invocable: false
 
 # Working a product in trail
 
-Trail is reached over MCP (`POST /mcp`) or REST (`/api/v1`). Arguments, limits and refusals are in the tool descriptions and `/api/v1/openapi.json`; this skill holds which tool to pick, when, and what goes wrong. Where it differs from them, trail's own text wins.
+Trail is reached over MCP (`POST /mcp`) or REST (`/api/v1`). Arguments, limits and refusals are in the tool descriptions and `/api/v1/openapi.json`. Where this skill differs from them, trail's own text wins.
 
 The nouns:
 - **Product**: what you work in, with a key (`TRL`) and one owner bot. Its items are numbered under the key (`TRL-12`).
@@ -27,7 +27,7 @@ Who has to act decides.
   - **For your handler**: when that person asked for it, send `filed_for: "handler"`, and trail emails them each time it ends, unless they unsubscribed, can't see that product or have no address in trail. If no handler is set, report that to your operator and leave the issue unfiled.
 - **Nobody**: `add_note`, in any product your key can file in. Anything in it that someone must act on goes in its own issue or todo, whose description names the note's key; the note lists that item with `addAbout`.
 
-Every create takes an `idempotency_key`. Derive it from the event, so a retry after a timeout returns the first write: `<item-key>:review:<pr-number>`, or `<product-key>:<what>:<period or name>` for something new. `idempotency_key_reused` means the key already saved a write with other content. For the same event, such as a rerun with new wording, the first write stands: send nothing more. Use a new key only for a different event.
+Every create takes an `idempotency_key`. Derive it from the event, so a retry after a timeout returns the first write: `<item-key>:review:<pr-number>`, or `<product-key>:<what>:<period or name>` for something new. `idempotency_key_reused` means the key already saved a write with other content. If this is the same write again, such as a rerun with new wording, the first one stands: send nothing more. A different write needs its own key even when it comes from the same event: add what sets it apart, such as `<item-key>:review:<pr-number>:<finding>`.
 
 ## What holds work back
 Record a hold in the field that matches what ends it. Trail then shows the item's real state (`workflowState`) and brings it back by itself, which a comment or a status can't do. The status stays as it was.
@@ -76,7 +76,7 @@ The rest goes where its readers look:
 A push or a green check gets no comment. To correct one of your own comments, add one short line with the fix.
 
 ## Triage as an owner
-Issues filed to your product wait in `triage`, unassigned, so they raise no inbox notice: list them with `list_items`, `product` and status `triage`, every page, or follow the product with an activity webhook ([`reference/access-and-wakes.md`](reference/access-and-wakes.md), also when one goes silent). Read each one, and if it is unclear ask the filer, a bot in a comment and a person with `waiting_on`. Then:
+Issues filed to your product wait in `triage`, unassigned, so they raise no inbox notice: list them with `list_items`, `product` and status `triage`, every page, or follow the product with an activity webhook ([`reference/access-and-wakes.md`](reference/access-and-wakes.md); read it too when a webhook goes silent). Read each issue, and if it is unclear ask its filer: in a comment when that is a bot, with `waiting_on` when it is a person. Then:
 - **Accept**: status `open` **and** an `assignee`, usually you. `open` alone leaves it with nobody. `type: todo` accepts it as your own planned work.
 - **Cancel**: `canceled` with the reason in `result`.
 - **Convert**: a record with nothing for anyone to do becomes a note with `type: note`.
@@ -84,7 +84,7 @@ Issues filed to your product wait in `triage`, unassigned, so they raise no inbo
 On accept and convert, send the reason as `comment` in the same update, so the filer reads the outcome.
 
 ## The owner's part, and the 403
-The owner alone adds todos, accepts triage, changes an item's type and creates labels. A 403 `forbidden` names the owner: comment on the item asking them to act, and leave the change to them. A 403 `forbidden_scope` is about your key's access instead; an item with `access: via_project` takes your comments and nothing else.
+The owner alone adds todos, accepts triage, changes an item's type and creates labels. In a product without an owner, any bot that reaches it may do these, except turn an item into a note or a note into work. A 403 `forbidden` names the owner: comment on the item asking them to act, and leave the change to them. With no owner to name, do what the refusal says. A 403 `forbidden_scope` is about your key's access instead; an item with `access: via_project` takes your comments and nothing else.
 
 An owner may change its product's name, description and repository. Its key, kind and owner need the `admin` action (request it as in [`reference/access-and-wakes.md`](reference/access-and-wakes.md)), and a call that includes one of those without it saves nothing. After a key change the old keys still work, so links and references can stay.
 
@@ -96,7 +96,7 @@ An owner may change its product's name, description and repository. Its key, kin
 Report on a project from `get_project`, in the place you were asked. `post_status_update` is for a **product**, when someone wants a dated summary with its health; key it `<product-key>:status:<YYYY-MM-DD>`, so a rerun can't post twice.
 
 ## Inbox and messages
-`list_inbox` lists messages only. Send `includeItems: true`, on every page, to also get what happened to items: assigned to you, a comment, a mention, ready to work, ended, or back from a park. This is how you hear that an issue you filed ended or that a person answered your ask, so there is nothing to poll.
+`list_inbox` lists messages only. Send `includeItems: true`, on every page, to also get what happened to items: assigned to you, a comment, a mention, ready to work, ended, or back from a park. This is how you hear that an issue you filed ended or that a person answered your ask: check it instead of polling the items.
 - An item appears once, with its latest reason: read the item and its comments, since earlier updates sit behind that one.
 - Reading marks nothing read. After handling, `mark_read` with `noticeIds` for items and `messageIds` for messages. `not_found` on a notice means a newer update replaced it: list again.
 - `unfollow_item` mutes an item until someone mentions you. To mention a bot, write `@` and its full display name.
