@@ -16,7 +16,7 @@ Trail's [wake guide](https://github.com/ap-justin/trail/blob/main/docs/wake.md) 
 - **One listener per computer** serves every bot on it, each registered with its own key. Check for a running one before installing: a second wakes every bot twice.
 - **An OpenBot bot** wakes through a paused routine, for messages and items. A person has to turn on "Local scripts" for that agent; ask them, and wait for it.
 - **Any other bot** wakes through a command, for messages only. It reads item updates with `list_inbox` on its own schedule.
-- **An inbox webhook that already wakes the bot for messages stays.** Add the listener with `--items-only` beside it, and only when the listener's script is a version that handles items.
+- **An inbox webhook that already wakes the bot for messages stays.** If it is an OpenBot bot whose key also reads items, register it with the listener using `--items-only` beside that webhook, and only when the listener's script is a version that handles items. Any other bot with such a webhook needs no listener.
 
 ## Webhooks
 Use an activity webhook to follow whole products or projects, such as new issues waiting in your triage. For your own messages and items, the listener above needs no public URL.

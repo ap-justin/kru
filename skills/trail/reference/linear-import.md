@@ -6,7 +6,7 @@
 2. **Read the whole Linear project** with Linear's tools: the project; its issues with archived ones, oldest first, every page; each issue on its own, since the list cuts descriptions short and leaves out attachments; each issue's comments; the project's status updates.
 3. **Build one payload and call `import_project` once**, issues oldest first.
    - Product: `key`, and `externalRef`, the Linear project uuid.
-   - Issue: `externalRef` is the Linear issue uuid, `sourceKey` the identifier (`ABC-187`), `status` the state name, `statusType` the state type (custom states like In Review map only through it), plus `priority`, `estimate` in hours, `createdAt`, `completedAt` when done or canceled, `sourceAuthor`, and `links`: the attachments plus the Linear issue URL.
+   - Issue: `externalRef` is the Linear issue uuid, `sourceKey` the identifier (`ABC-187`), `status` the state name, `statusType` the state type (custom states like In Review map only through it), plus `title`, `description`, `labels`, `priority`, `estimate` in hours, `createdAt`, `completedAt` when done or canceled (Linear's `canceledAt` for a canceled one), `sourceAuthor`, and `links`: the attachments plus the Linear issue URL.
    - Comment: `externalRef` is the Linear comment uuid, with `body`, `createdAt` and `sourceAuthor`.
    - Health: `onTrack`/`atRisk`/`offTrack` become `on_track`/`at_risk`/`off_track`.
    - Over 16 MiB, split by issue across calls with the same product fields and key.
