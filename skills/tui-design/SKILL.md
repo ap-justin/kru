@@ -4,8 +4,8 @@ description: Terminal UI recipes for Bubble Tea (Go), Ratatui (Rust), Textual (P
 user-invocable: false
 ---
 
-Verified against docs on 2026-09-11 — Ratatui 0.30.2 · Bubble Tea v1.3.10 + v2.0.9 · Lip Gloss v1.1.0 + v2.0.6 · Textual 8.2.8.
-Ink claims reproduced on **`ink@8.0.0`** with `react@19.3.0` and `ink-testing-library@4.0.0`, 2026-10-10.
+Verified against docs, not run, on 2026-12-25 — Ratatui 0.30.2 · Bubble Tea v1.3.11 + v2.4.1 · Lip Gloss v1.1.0 + v2.1.1 · Textual 8.2.8.
+Reproduced on **`ink@8.0.0`** (the Ink claims) with `react@19.3.0` and `ink-testing-library@4.0.0`, 2026-10-10.
 Re-verify after a major bump; the per-stack currency check is `reference/frameworks.md`. What's below is the layer the docs don't carry.
 
 **You borrow the terminal; you don't own it.** Its width changes mid-frame, its background may be white, its color depth may be four bits, its user may be piping you into `less`, and every mode you switch on is theirs to get back. Every recipe here follows from that, and the visual craft in `reference/visual.md` sits on top of it — a frame that survives the terminal comes first, which is the order most TUIs get wrong.
@@ -62,7 +62,7 @@ A TUI that works is one that worked in the author's terminal, which is one theme
 ## Consult current docs (official sources first)
 Framework APIs here move faster than this file: Bubble Tea and Lip Gloss both have a v2 on a new import path, Ratatui's `run()` is recent, Ink gained `alternateScreen`. Resolve the call you're about to write, and treat this skill as the layer on top.
 
-- **Go** — `go doc github.com/charmbracelet/bubbletea` off the installed module first; it answers for the version in `go.mod`, which Context7's Bubble Tea coverage (`/websites/pkg_go_dev_github_com_charmbracelet_bubbletea`, the only entry) does not reliably distinguish across the v1/v2 split.
+- **Go** — `go doc` on the import path in `go.mod` first (`charm.land/bubbletea/v2`, or `github.com/charmbracelet/bubbletea` for v1); it answers for the version in `go.mod`, which Context7's Bubble Tea coverage (`/websites/pkg_go_dev_github_com_charmbracelet_bubbletea`, the only entry) does not reliably distinguish across the v1/v2 split.
 - **Rust** — `/websites/ratatui_rs` on Context7, or docs.rs pinned to the version in `Cargo.toml` (`docs.rs/ratatui/<version>`), since the terminal-lifecycle API has moved across minors.
 - **Python** — `/textualize/textual`, or `textual.textualize.io`.
 - **Node** — `/vadimdemedes/ink`.

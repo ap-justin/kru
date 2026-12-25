@@ -1,6 +1,6 @@
 # The action half
 
-Everything the server does with a Conform submission. Classic API (`@conform-to/react` + `@conform-to/zod/v4`); the future shape is the last section. Values below are reproduced on 1.21.1; *Constraints* on 1.21.2 with `zod@4.6.7`.
+Everything the server does with a Conform submission. Classic API (`@conform-to/react` + `@conform-to/zod/v4`); the future shape is the last section. Values below are reproduced on 1.21.5 with `zod@4.6.7`.
 
 ## The action, and its guard ladder
 ```ts
@@ -30,8 +30,8 @@ Before hydration, `form.insert.getButtonProps({ name, defaultValue })` is just `
 - **`insert` / `remove` / `reorder`** apply to the payload before validation — `insert` on `tags` returns the payload with the new item appended, `remove` with it gone.
 - **`update`** replaces the named path — or, with no `name`, the **entire payload**. It's client-supplied; it decides only what is echoed back, never what you write, because there's no `value` on this branch.
 - **`reset`** empties the payload.
-- **`validate`** parses and reports errors for the named field.
-- An unrecognised `type` is ignored, and the request still returns the intent branch.
+- **`validate`** changes nothing in the payload; the reply carries the errors of every field, not just the named one.
+- An unrecognised `type` with a `payload` object is ignored, and the request still returns the intent branch. Without a `payload` it throws (`SKILL.md` → *Hostile input throws*).
 
 So the action's correct response to any of them is `submission.reply()` — the same line the failure branch already returns. Skip it and a no-JS "Add item" click does nothing visible.
 
@@ -87,3 +87,5 @@ const result = coerceFormValue(schema).safeParse(submission.payload)
 if (!result.success) return report(submission, { error: formatResult(result) })
 ```
 `parseSubmission` does no validation and no coercion — the payload is raw strings, so a schema used without `coerceFormValue` fails every non-string field. `formatResult` returns `null` on success, which is what `report` wants. `report(submission, { hideFields })` mutates the payload the same way `reply` does, and `report(submission, { reset: true })` is the reset signal.
+
+`parseSubmission` is stricter than the classic parse about names: `user[name]` throws `ParseError` with `code: 'INVALID_NAME'`, where `parseWithZod` drops it. Catch with `isParseError(error)` from the same entry and answer 400, or pass `ignoreInvalidFields` to skip such fields (documented, not reproduced).
