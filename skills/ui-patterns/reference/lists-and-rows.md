@@ -132,7 +132,7 @@ The focus ring moves to the card, since the link's own box is just the title.
 <p class="text-small mono">Account Period Closed</p>
 ```
 **Search:** `grep -niE '·|•|&(middot|centerdot|bull(et)?);|&#(0*(183|8226)|x0*(b7|2022));|\\(u\{?|x)?0*(b7|2022)'` over the UI lines you wrote finds the dots; read each meta line for the other separators, and each message for facts told apart only by quote marks, parentheses or full stops. Leave a list bullet, a masked value (`•••• 4242`) and maths.
-**Applies when:** always, for facts of different kinds. Where a neighbouring screen, the mockup or approved copy joins them, build yours apart and name the divergence in your return. A breadcrumb's separator carries order, so it stays. Like items take commas ("Tags: a, b, c") or an element each. A page's `<title>` holds no elements, so one `|` may set the page apart from the site. A design system that settles label styling in writing wins over how a label is set apart.
+**Applies when:** always, for facts of different kinds. Where a neighbouring screen, the mockup or approved copy joins them, build yours apart and name the divergence in your return. A breadcrumb's separator carries order, so it stays. Like items take commas ("Tags: a, b, c") or an element each. A page's `<title>` holds no elements, so one `|` may set the page apart from the site. A design system that settles label or message styling in writing wins over how a label or a message's facts are set apart.
 
 ## A status's explanation is a (!) tooltip beside it, never an extra row
 

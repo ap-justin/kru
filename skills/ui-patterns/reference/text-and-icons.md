@@ -1,5 +1,5 @@
 <!-- the copy button's write-confirmed success and timer rules are technique adapted from `jakubkrehel/make-interfaces-feel-better` (main, sha 2a1d3affe5ba207b68e084feef52b3254e9f7485) → `feedback.md`, MIT © 2026 Jakub Krehel. -->
-<!-- *A chevron on a nav item means it opens a menu* and *A notice is one still line* are technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/sections-library.md` and `sections.md`, MIT © 2026 Leonxlnx. -->
+<!-- *A chevron on a nav item means it opens a menu* and *A notice is still, one line per fact* are technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/sections-library.md` and `sections.md`, MIT © 2026 Leonxlnx. -->
 # Text and icons
 
 ## A mark beside a label aligns to the label's first line
@@ -189,7 +189,7 @@ Text only a screen reader gets, such as a live-region announcement or a visually
 **Why:** a control that cannot work there is a promise broken at the moment of the press.
 **Applies when:** the environment decides whether the act is possible. Name each such condition in the build spec's render conditions (`references/design-spec.md`).
 
-## A notice is one still line
+## A notice is still, one line per fact
 
 **Trigger:** a short notice a visitor must not miss: a delivery cut-off, changed or holiday hours, a closure.
 **Pattern:** one line of text per fact, none of it moving, placed with the fact it changes (beside the hours, under the order button). Two notices are two lines, both shown.

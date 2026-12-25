@@ -7,7 +7,7 @@ Does the wording match the user's world, not the system's? Every entry here flag
 
 ## Speak the user's language, not the system's
 
-**Principle:** user-facing text is written in the vocabulary of the user's task, never the system's internal vocabulary — error codes, enum values, database column names.
+**Principle:** user-facing text is written in the vocabulary of the user's task, never the system's internal vocabulary — enum values, database column names, an error code standing in for the message.
 **Mechanism:** users map interface text onto their own mental model of the task; a raw system token has no such mapping, so it reads as noise they must decode or escalate to support instead of act on.
 **Code signal:**
   - an error message rendered straight from a caught error's `.message`/`.code` with no mapping — `{error.message}`, `<p>{err.code}</p>`

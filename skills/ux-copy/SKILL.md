@@ -13,7 +13,8 @@ user-invocable: false
        already says); a button confirming an errand is named for what the person did (Verb-first buttons).
      - field errors are `ui-patterns` → `reference/forms-and-mutations.md` → *A field's error is the predicate its label
        completes*: a lowercase instruction in the operator's figures, no full stop, never restating the label. Upstream's
-       full-sentence field error is that predicate; system-level errors keep the fix and where.
+       full-sentence field error is that predicate; system-level errors keep the fix and where, and are written as
+       separate strings where they get their own block (`ui-patterns` → `reference/lists-and-rows.md`).
      - control status follows `ui-patterns` → *The control that caused the mutation reports its outcome*; upstream's status
        table stays for what the control doesn't carry (background saves, partial counts).
      - confirmations follow `ui-patterns` → *A confirm dialog itemises only what the press will touch* and `ux-principles` →
