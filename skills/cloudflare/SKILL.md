@@ -13,8 +13,10 @@ user-invocable: false
      the MCP row's `references/mcp.md` written repo-rooted for the path check;
      the description's error-page trigger shortened;
      33 table rows (Programmable Flow Protection, and Data Localization through Agent Lee) moved to `references/need-to-product-continued.md`, and
-     `## Troubleshoot HTTP errors on a proxied site` moved to `references/http-errors.md`, to keep the body under the 24,000-byte limit;
-     the `cf` CLI is 1.0 GA (2026-12-08), and `## Choose the CLI` is Kru's: a Wrangler project moves only when the user asks, where upstream advises migrating. every skill pointer that names `cf-cli` or `wrangler` names `cf`. -->
+     `## Troubleshoot HTTP errors on a proxied site` moved to `references/http-errors.md`, for the 24,000-byte body limit;
+     the `cf` CLI is 1.0 GA (2026-12-08), and `## Choose the CLI` is Kru's: a Wrangler project moves only when the user asks, where upstream advises migrating. every skill pointer that names `cf-cli` or `wrangler` names `cf`;
+     Kru's own: the *Start a Worker project* and *Run locally* rows; the Artifacts row's availability (GA 2026-12-10; upstream says open beta);
+     the `references/containers/` links (upstream's go to the deprecated `Container` class). -->
 
 # Discover and build with Cloudflare
 
@@ -27,7 +29,7 @@ Default to [Vite+](https://developers.cloudflare.com/workers/vite-plugin/vite-pl
 Use the Cloudflare CLI (`cf`) and Vite+ for a Cloudflare-deployed product. Wrangler stays supported for projects that already use it; new work uses `cf`.
 
 - **No `cloudflare.config.ts` (new project, or no Cloudflare config):** use `cf`. Start with `cf init`, which generates the Vite+ toolchain and keeps `cf dev`/`cf build`/`cf deploy`. Do not install Wrangler or add a Wrangler configuration file.
-- **`wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` and no `cloudflare.config.ts`:** mid-migration, not wrong. Keep its Wrangler `dev`/`build`/`deploy` working. When the user asks to move it, use `cf migrate --dry-run`, `cf migrate`, and the follow-up `TODO(@cloudflare)` items. Do not run `cf dev`/`build`/`deploy` there before migrating: they offer to run `cf migrate`, and accepting migrates the project unasked.
+- **`wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` and no `cloudflare.config.ts`:** mid-migration, not wrong. Keep its Wrangler `dev`/`build`/`deploy` working. When the user asks to move it, use `cf migrate --dry-run`, `cf migrate`, and the follow-up `TODO(@cloudflare)` items. Do not run `cf init .` or `cf dev`/`build`/`deploy` there before migrating: they offer to run `cf migrate`, and accepting migrates the project unasked.
 
 Many docs pages show only Wrangler commands and config. In a `cf` project, translate them: find the equivalent with `cf cli search` or the [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/index.md), never from memory. Load the `cf` skill for commands, config, and migration.
 
@@ -71,7 +73,7 @@ Find the row closest to the user's task. Products can appear in multiple rows, a
 | Connect to an existing PostgreSQL or MySQL database | Hyperdrive | Keep the existing database and optimize connections from Workers | [Hyperdrive](references/hyperdrive/README.md) |
 | Distribute configuration or other key-value data | KV | Read-heavy key-value access fits the workload's consistency requirements | [KV](references/kv/README.md) |
 | Store uploads, downloads, or large objects | R2 | Store files by object key; pair with D1 when searchable metadata needs SQL | [R2](references/r2/README.md) |
-| Store versioned file trees, agent checkpoints, or repositories | Artifacts | Files need versioning and Git-compatible access; currently in open beta | `artifacts` skill; [Artifacts docs](https://developers.cloudflare.com/artifacts/index.md) |
+| Store versioned file trees, agent checkpoints, or repositories | Artifacts | Files need versioning and Git-compatible access; available on Workers Free and Paid | `artifacts` skill; [Artifacts docs](https://developers.cloudflare.com/artifacts/index.md) |
 | Ingest event streams into R2 | Basin Pipelines | Transform and deliver streaming records into R2 | `basin` skill; [Basin Pipelines](https://developers.cloudflare.com/basin-pipelines/index.md) |
 | Manage Iceberg tables in R2 | Basin Catalog | Organize tables for analytics and compatible query engines | `basin` skill; [Basin Catalog](https://developers.cloudflare.com/basin-catalog/index.md) |
 | Query Iceberg tables with SQL | Basin SQL | Analyze tables in Basin Catalog | `basin` skill; [Basin SQL](https://developers.cloudflare.com/basin-sql/index.md) |

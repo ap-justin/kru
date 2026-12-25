@@ -17,7 +17,7 @@ Primary source is the **`vercel:*` skills + Vercel MCP**, not training data:
 - `vercel:env-vars` — `.env`, `vercel env`, OIDC tokens, per-environment config.
 - `vercel:vercel-functions` — Serverless/Edge Functions, Fluid Compute, runtime config.
 - `vercel:vercel-schedules` — scheduled work. Vercel Schedules (beta) replaces Cron Jobs; existing `crons` entries keep working, and moving them is the owner's call.
-- `vercel:domains` — connecting a domain, DNS records, ownership checks, transfers. Buying, renewing or transferring one is a purchase: price it, then hand the decision back.
+- `vercel:domains` — connecting a domain, DNS records, ownership checks, transfers. Buying or renewing one, transferring one in from another registrar, or turning on auto-renew spends the owner's money: get the price, then hand the decision back.
 - `vercel:vercel-firewall` — WAF custom rules, rate limiting, Attack Mode, bot management.
 - `vercel:routing-middleware` — request interception, rewrites/redirects, personalization.
 - `vercel:bootstrap` — the **order** provisioning happens in for a repo depending on Vercel-linked resources: link, provision, pull env, first db/dev run. Load it before standing up a new project's resources; out of order, the setup half-works.

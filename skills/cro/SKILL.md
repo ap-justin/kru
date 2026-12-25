@@ -12,7 +12,7 @@ metadata:
      pages/forms that ship in the build, NOT paid-channel/campaign optimization. Kept verbatim; cross-skill
      mentions (signup/popups/ab-testing) point at unvendored marketing skills and degrade gracefully.
      re-sync: re-download SKILL.md + references/* + scripts/* from the raw source (`evals/` left out).
-     description trimmed locally — keep on re-sync. -->
+     description trimmed locally, and the condition on the "Most Popular" row in `references/experiments.md` is Kru's — keep both on re-sync. -->
 
 # Conversion Rate Optimization (CRO)
 

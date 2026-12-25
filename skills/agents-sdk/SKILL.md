@@ -10,7 +10,8 @@ user-invocable: false
      deviations, re-applied on re-sync: upstream's `## Skill feedback` section and `references/skill-feedback.md`
      left out (a seat can't get the user's approval for the public issue it drafts);
      the *Config form* note here and in `references/configuration.md`, with "worker configuration" for upstream's
-     "Wrangler configuration" where the text names the topic. -->
+     "Wrangler configuration" where the text names the topic;
+     the *Configuration* row's *Use for* cell is Kru's. -->
 
 # Cloudflare Agents SDK
 
@@ -24,7 +25,7 @@ Cloudflare docs: https://developers.cloudflare.com/agents/index.md
 |-------|----------|---------|
 | Getting started | [Quick start](https://developers.cloudflare.com/agents/getting-started/quick-start/index.md) | First agent, project setup |
 | Adding to existing project | [Add to existing project](https://developers.cloudflare.com/agents/getting-started/add-to-existing-project/index.md) | Install into existing Workers app |
-| Configuration | [Quick start](https://developers.cloudflare.com/agents/getting-started/quick-start/index.md) (Configure Wrangler) | bindings, config, assets, deployment |
+| Configuration | [Quick start](https://developers.cloudflare.com/agents/getting-started/quick-start/index.md) (Configure Wrangler) | AI and Durable Object bindings, compatibility flags, deployment |
 | Agent class | [Agents API](https://developers.cloudflare.com/agents/agent-class/index.md) | Agent lifecycle, patterns, pitfalls |
 | State | [Store and sync state](https://developers.cloudflare.com/agents/agent-class/state/index.md) | `setState`, `validateStateChange`, persistence |
 | Routing | [Routing](https://developers.cloudflare.com/agents/agent-class/routing/index.md) | URL patterns, `routeAgentRequest` |
