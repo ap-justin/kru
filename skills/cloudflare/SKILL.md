@@ -15,7 +15,7 @@ user-invocable: false
      33 table rows (Programmable Flow Protection, and Data Localization through Agent Lee) moved to `references/need-to-product-continued.md`, and
      `## Troubleshoot HTTP errors on a proxied site` moved to `references/http-errors.md`, for the 24,000-byte body limit;
      the `cf` CLI is 1.0 GA (2026-12-08), and `## Choose the CLI` is Kru's: a Wrangler project moves only when the user asks, where upstream advises migrating. every skill pointer that names `cf-cli` or `wrangler` names `cf`;
-     Kru's own: the *Start a Worker project* and *Run locally* rows; the Artifacts row's availability (GA 2026-12-10; upstream says open beta);
+     Kru's own: the *Start a Worker project* and *Run locally* rows; the Artifacts row's availability (GA 2026-12-10; upstream says open beta); the config files named under *Working principles*;
      the `references/containers/` links (upstream's go to the deprecated `Container` class). -->
 
 # Discover and build with Cloudflare
@@ -117,7 +117,7 @@ Find the row closest to the user's task. Products can appear in multiple rows, a
 | Store a Worker's API keys and credentials | Workers secrets | Bind secrets to a Worker without committing values to source | `cf` skill; [secrets docs](https://developers.cloudflare.com/workers/configuration/secrets/index.md) |
 | Share managed secrets across services | Secrets Store | Manage reusable account-level secrets | [Secrets Store](references/secrets-store/README.md) |
 
-**`${CLAUDE_PLUGIN_ROOT}/skills/cloudflare/references/need-to-product-continued.md`** holds the rest of this table — custom UDP packet filtering, data localization, Privacy Pass, images, stored and live video, calls and real-time media (RealtimeKit, SFU, TURN, MoQ), email, Zaraz, the `cf` CLI and local tooling, testing, builds, previews and releases, Terraform and the REST API, logs, traces, profiling and analytics, Agent Lee. Open it for the CLI or local tooling, previews, versions and rollback, Workers Builds, logs and traces, email, or any other area it names.
+Open **`${CLAUDE_PLUGIN_ROOT}/skills/cloudflare/references/need-to-product-continued.md`** for the rest of this table: custom UDP packet filtering, data localization, Privacy Pass, images, stored and live video, calls and real-time media (RealtimeKit, SFU, TURN, MoQ), email, Zaraz, the `cf` CLI and local tooling, testing, Workers Builds, previews, versions and rollback, Terraform and the REST API, logs, traces, profiling and analytics, Agent Lee.
 
 For example, a file-upload app can use Workers for its API, R2 for files, D1 for metadata, and Queues for processing. A document assistant can start with Workers and AI Search; use Vectorize and Workers AI when it needs custom retrieval. Recommend only the pieces the requested behavior needs.
 
