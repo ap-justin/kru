@@ -18,7 +18,8 @@ Your engineering department. Draft your team from a pool of skills and agents.
 terminal on CLI 2.1.273 or newer. A marketplace install outranks a synced one, so a machine that has
 kru installed keeps running its own copy.
 
-Per repo instead, for everyone who clones it on their own machine, committed to `.claude/settings.json`:
+Per repo instead, committed to `.claude/settings.json`. It names kru for everyone who clones the repo; since
+Claude Code 2.1.349 each person still installs it once (`/plugin install kru@kru`) or runs `/reload-plugins`:
 ```json
 {
   "extraKnownMarketplaces": {
@@ -44,7 +45,7 @@ Two things about a cloud session worth knowing before the first run:
   through Anthropic's servers rather than the session's network.
 
 ## Requirements
-- **Claude Code 2.1.354 or newer.** It is the first release that serves `claude-opus-5-6` and `claude-sonnet-5-6`, the models the seats pin. Below 2.1.248 the CLI also silently drops the newer settings the seats carry. Below 2.1.311 it fires `SubagentStop` about twice a minute for a seat still running, and the return-pass hook reads each fire as a return missing its `Return pass:` line.
+- **Claude Code 2.1.354 or newer.** It is the first release that serves `claude-opus-5-6` and `claude-sonnet-5-6`, the models the seats pin. Below 2.1.248 the CLI also silently drops the newer settings the seats carry. Below 2.1.311 it fires `SubagentStop` about twice a minute for a seat still running, and the return-pass hook reads each fire as a return missing its `Return pass:` line. From 2.1.323 an older Claude Code refuses to install or load kru and names the version it needs; an update it can't run is skipped, and the copy you have stays.
 - **Recommended: the built-in *You should know* mod** (`claude plugin enable cc-plugin-you-should-know@builtin`, Claude Code 2.1.287+). A side agent flags what you or the lead missed while seats are still running; it needs telemetry on.
 - **`jq`**, for the hooks. Without it every hook fails open and the team still runs, ungated.
 - **The task tools switched on.** Newer models ship with them off, and the lead tracks its work in them.
