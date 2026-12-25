@@ -1,9 +1,14 @@
-# Need-to-product map, continued — realtime media, email, tag management, tooling, releases, observability
+# Need-to-product map, continued — UDP filtering, data location, images, video, realtime media, email, tag management, tooling, releases, observability
 
 The rest of the table in `${CLAUDE_PLUGIN_ROOT}/skills/cloudflare/SKILL.md` → *What are you trying to build?*. Same use: find the row closest to the user's task, read the linked reference or docs before implementing, and load named skills when installed. Local links open bundled references; if a named skill is unavailable, use the product docs through the [Cloudflare directory](https://developers.cloudflare.com/directory/index.md).
 
 | What you need to do | Product or tool to consider | When to choose it | Skill or reference |
 | --- | --- | --- | --- |
+| Filter UDP traffic for a custom protocol with your own program | Programmable Flow Protection | Magic Transit traffic needs packet logic that managed DDoS rules cannot express | [programmable-flow-protection skill](../../programmable-flow-protection/SKILL.md); [Programmable Flow Protection docs](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/programmable-flow-protection/index.md) |
+| Control where data is processed and stored | Data Localization Suite | Evaluate regional processing and storage controls against the actual requirements | [Data Localization docs](https://developers.cloudflare.com/data-localization/index.md) |
+| Prove a claim without identifying or tracking the user | Privacy Pass | Use privacy-preserving tokens in a supported integration | [Privacy Pass docs](https://developers.cloudflare.com/privacy-pass/index.md) |
+| Store, resize, transform, and deliver images | Cloudflare Images | Use managed image processing and delivery | [Images](images/README.md) |
+| Encode, store, and deliver live or on-demand video | Stream | Use managed video infrastructure | [Stream](stream/README.md) |
 | Build an audio/video calling application with SDKs | RealtimeKit | Use application-level SDKs for calls and meetings | [RealtimeKit docs](https://developers.cloudflare.com/realtime/realtimekit/index.md) |
 | Build custom real-time media infrastructure | Realtime SFU | Control the application while using a selective forwarding unit for media | [Realtime SFU docs](https://developers.cloudflare.com/realtime/sfu/index.md) |
 | Relay WebRTC connections through restrictive networks | TURN Service | Clients need a connectivity relay | [TURN docs](https://developers.cloudflare.com/realtime/turn/index.md) |
@@ -20,10 +25,10 @@ The rest of the table in `${CLAUDE_PLUGIN_ROOT}/skills/cloudflare/SKILL.md` → 
 | Build and deploy whenever code is pushed | Workers Builds | Connect a Git repository to automated builds and deployments | [Builds docs](https://developers.cloudflare.com/workers/ci-cd/builds/index.md) |
 | Test a branch or pull request in an isolated environment | Workers Previews | Create a branch environment under the same Worker with its own settings and URLs; check which bound resources are isolated or shared | [Previews docs](https://developers.cloudflare.com/workers/previews/index.md); `cf` skill |
 | Inspect an uploaded version, release it gradually, or roll back code | Workers versions and deployments | Manage application releases that use production resources; rollback does not restore connected resource data | [Deployment docs](https://developers.cloudflare.com/workers/versions-and-deployments/index.md); `cf` skill |
-| Release a feature gradually or target user groups | Flagship | Change feature availability with targeting and percentage rollouts | [Flagship docs](https://developers.cloudflare.com/flagship/index.md) |
+| Release a feature gradually or target user groups | Flagship | Change feature availability with targeting and percentage rollouts | `flagship` skill; [Flagship docs](https://developers.cloudflare.com/flagship/index.md) |
 | Manage infrastructure as code | Terraform or Pulumi | Use Terraform for declarative configuration or Pulumi for infrastructure in programming languages | [Terraform docs](https://developers.cloudflare.com/terraform/index.md); [Pulumi docs](https://developers.cloudflare.com/pulumi/index.md) |
 | Automate account or product configuration through an API | Cloudflare REST API | Manage resources programmatically; prefer bindings for supported operations inside Workers | [REST API docs](https://developers.cloudflare.com/fundamentals/api/index.md) |
-| Debug failures and trace application requests | Workers Logs and Traces | Investigate runtime errors and execution paths | [Observability](observability/README.md) |
+| Debug failures and trace application requests | Local Explorer; Workers Logs and Traces | Inspect binding data and traces locally, or investigate deployed runtime errors | `workers-development` skill; [Observability](observability/README.md) |
 | Profile CPU usage or memory allocations in deployed Workers or Durable Objects | Workers profiling | Investigate CPU and memory issues in production | [workers-profiling skill](../../workers-profiling/SKILL.md) |
 | Process Worker execution events in code | Tail Workers | Build custom log or exception processing | [Tail Workers](tail-workers/README.md) |
 | Export Worker logs to another system | Workers Logpush | Deliver logs to a supported external destination | [Logpush docs](https://developers.cloudflare.com/workers/observability/logs/logpush/index.md) |
