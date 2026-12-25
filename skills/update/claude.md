@@ -1,6 +1,6 @@
 # claude — what shipped to Claude Code
 
-Claude Code ships most weekdays, and a release can change the ground under a plugin. The installed CLI is the authority: a shipped entry can be gated to early access or to a plan the user isn't on, so a candidate is confirmed against `claude --version` and the binary (Step 5) before it earns a verdict.
+Claude Code ships most weekdays, and a release can change the ground under a plugin. The installed CLI is the authority: a shipped entry can be gated to early access or to a plan the user isn't on, so a candidate is confirmed against `claude --version` and by running it (Step 5) before it earns a verdict.
 
 ## Do
 
@@ -22,7 +22,7 @@ Claude Code ships most weekdays, and a release can change the ground under a plu
    | skill / slash-command frontmatter (`disable-model-invocation` · `allowed-tools` · `context` · `background` · `argument-hint`) | `skills/*/SKILL.md` |
    | plugin + marketplace manifest, install, loading, `${CLAUDE_PLUGIN_ROOT}` | `.claude-plugin/*.json`, README → *Install* |
    | subagent dispatch — concurrency caps, spawn depth, partial results, worktree isolation, `SendMessage` | `lead` SKILL.md → Steps 3–4 |
-   | the built-ins the team delegates to — `Explore`, `Plan`, the built-in code-review skill, `/run`, `/skill-doctor`, `/doctor prompt-audit` | `lead` SKILL.md, `ROSTER.md` → *Reused, not owned* |
+   | the built-ins the team delegates to — `Explore`, `Plan`, the built-in code-review and `simplify` skills, `/run`, `/skill-doctor`, `/doctor prompt-audit` | `lead` SKILL.md, `agents/code-reviewer.md`, `skills/tdd/SKILL.md`, `skills/roster/audit.md`, `ROSTER.md` → *Reused, not owned* |
    | hook events and their payloads | `agents/*.md` frontmatter, target-repo gates |
    | tool and permission names a seat lists | every `tools:` / `allowed-tools:` line |
    | MCP config for `chrome-devtools` and `context7` | README → *Requirements*, `SOURCES.md` |

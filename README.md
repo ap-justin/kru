@@ -19,7 +19,8 @@ terminal on CLI 2.1.273 or newer. A marketplace install outranks a synced one, s
 kru installed keeps running its own copy.
 
 Per repo instead, committed to `.claude/settings.json`. It names kru for everyone who clones the repo; since
-Claude Code 2.1.349 each person still installs it once (`/plugin install kru@kru`) or runs `/reload-plugins`:
+Claude Code 2.1.349 each person still installs it once (`/plugin install kru@kru`), because `/reload-plugins` alone
+loads it for that session only:
 ```json
 {
   "extraKnownMarketplaces": {
@@ -28,6 +29,7 @@ Claude Code 2.1.349 each person still installs it once (`/plugin install kru@kru
   "enabledPlugins": { "kru@kru": true }
 }
 ```
+A cloud session skips the marketplaces a repo lists, so it gets kru from your claude.ai account instead.
 
 Two things about a cloud session worth knowing before the first run:
 

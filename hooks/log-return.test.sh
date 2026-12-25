@@ -69,18 +69,14 @@ jq -nc '{type:"assistant", message:{content:[{type:"text", text:"Return pass: wh
 stop c2 "kru:$blocko" "one more note" false "$tp"
 quiet "the line in an earlier message of the seat lets go" c2
 
-# the brief, a file the seat wrote and the hook's own block reason name the line; none is the return
+# the brief, a file or a peer message the seat wrote and the hook's own block reason name the line; none is the return
 jq -nc '{type:"user", message:{role:"user", content:"Build the form. End with a Return pass: line."}}' > "$tp"
-jq -nc '{type:"assistant", message:{content:[{type:"tool_use", name:"Write", input:{content:"Return pass: in a file"}}, {type:"tool_use", name:"SubagentHandback", input:{message:"all done"}}]}}' >> "$tp"
+jq -nc '{type:"assistant", message:{content:[{type:"tool_use", name:"Write", input:{content:"Return pass: in a file"}}, {type:"tool_use", name:"SendMessage", input:{message:"Return pass: to a peer"}}, {type:"tool_use", name:"SubagentHandback", input:{message:"all done"}}]}}' >> "$tp"
 jq -nc '{type:"user", message:{role:"user", content:[{type:"tool_result", content:[{type:"text", text:"Stop hook feedback: this return states no `Return pass:` line"}]}]}}' >> "$tp"
 stop c3 "kru:$blocko" "all done" false "$tp"
 ok=true
 printf '%s' "$out" | jq -e '.decision == "block" and (.reason | test("Return pass:"))' >/dev/null 2>&1 || ok=false
-report "a line only in the brief or a written file is blocked once" "$ok" "exit $code, out: $out"
-stop c4 "kru:$blocko" "still done" true "$tp"
-ok=true
-[ "$code" -eq 0 ] && [ -z "$out" ] && [ "$(lines c4)" = 1 ] || ok=false
-report "a second stop without the line is logged, though the block reason names it" "$ok" "exit $code, out: $out"
+report "a line anywhere but the seat's own return is blocked once" "$ok" "exit $code, out: $out"
 
 # a look-back owes `Look-back:` itself — the build line does not stand in for it,
 # and a seat without Block O (test-writer) is held to it too

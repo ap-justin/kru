@@ -78,9 +78,11 @@ tools_case "a YAML block list can spawn" fails $'\n  - Read\n  - Grep'
 out=$(run) && ok || no "the bullet should cover a * tools value: $out"
 
 # the README floor and plugin.json engines: they agree, or the audit names both. a README without a
-# floor (a harness build's) asks for nothing
+# floor (a harness build's) asks for nothing. the raised floor goes into the real line, so a rewording
+# after the number that the audit can't read fails here
 cp "$sandbox/seat.orig" "$seat"
-echo '- **Claude Code 2.1.900 or newer.** Why.' > "$sandbox/README.md"
+sed 's/^\(- \*\*Claude Code \)[0-9.]*/\12.1.900/' "$here/README.md" > "$sandbox/README.md"
+grep -q '2\.1\.900' "$sandbox/README.md" || echo '- **Claude Code 2.1.900 or newer.** Why.' >> "$sandbox/README.md"
 out=$(run) && no "an engines range behind the README floor should fail" || {
   grep -q "engines.claude-code '.*' != README floor (>=2.1.900)" <<<"$out" && ok || no "expected both floors named: $out"
 }
