@@ -41,7 +41,7 @@ Read the result file before you count the run as done:
 - `is_error: true` means the run failed, even when `subtype` is `success`. `.result` holds the failure text; with no `.result`, read `subtype` and `errors`.
 - A non-empty `permission_denials` lists calls the run could not make. Allow them and run again, make a protected edit yourself, or report each as a gap.
 - When background work started another turn, `.result` holds only the last turn's text, and the earlier answers are in `earlier_results`.
-- An empty result file means the run was killed, often for memory. Read `git status` and the diff for the work it left on disk, commit that work, then write the next brief from what you read, with a smaller step.
+- The result file stays empty until the run exits. Still empty after that, the run never started or was killed, often for memory. A bad flag or argument is named on stderr: fix the command and run again. After a kill, read `git status` and the diff for the work it left on disk, commit that work, then write the next brief from what you read, with a smaller step.
 
 **Kru's own checks.** When the task asks for `/kru:reflect` or `/kru:text-fix`, start each as its own run after the build, `/kru:reflect` first. The slash command is the prompt, and the build's brief stays out of it:
 
@@ -49,7 +49,7 @@ Read the result file before you count the run as done:
 CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 env -u ANTHROPIC_API_KEY claude -p "/kru:reflect <branch>" --permission-mode acceptEdits --allowedTools "Bash(<command> *)" --output-format json < /dev/null > <check result file>
 ```
 
-Without the first setting, a run stops its seats 10 minutes after its last turn and drops what they had so far. A check can take longer than one foreground command may, so start it in the background. Commit all the work before each one, the first check's fixes included, because a check reads the branch you name. Only `Reflect: full pass` or `Text-fix: full pass` in the report counts; an `incomplete pass` line, or no pass line, is a gap to report.
+Without the first setting, a run stops its seats 10 minutes after its last turn and drops what they had so far. A check can take longer than one foreground command may, so start it in the background. Commit all the work before each one, the first check's fixes included, because a check reads the branch you name. Only `Reflect: full pass` or `Text-fix: full pass` in the report counts; an `incomplete pass` line, no pass line, or a seat marked `unverified:` is a gap to report.
 
 Done when the result has no error, every denied call is allowed and run again, made by you, or reported, and the done-check's proof is in it.
 
