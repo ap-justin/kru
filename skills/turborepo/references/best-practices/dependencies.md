@@ -227,7 +227,7 @@ Packages can use different versions - this is a feature, not a bug. But if you n
 Some tools expect dependencies in specific locations. Use package manager config:
 
 ```yaml
-# pnpm-workspace.yaml (pnpm 10.5+; older versions use public-hoist-pattern[] in .npmrc)
+# pnpm-workspace.yaml (pnpm 10.6+; older versions use public-hoist-pattern[] in .npmrc)
 publicHoistPattern:
   - "*eslint*"
   - "*prettier*"
