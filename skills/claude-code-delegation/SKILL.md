@@ -33,17 +33,25 @@ env -u ANTHROPIC_API_KEY claude -p --permission-mode acceptEdits --output-format
 
 - **Login.** With `-p`, an `ANTHROPIC_API_KEY` in the shell always wins over the subscription login, so `env -u` takes it out. Leave `env -u` off when the run should use the key.
 - **Permissions.** Nobody is there to approve a call, so one that needs approval is denied. `acceptEdits` covers file edits and common filesystem commands (`mkdir`, `mv`, `cp`) inside the working directory. Allow every other command the brief needs, such as the test command, with `--allowedTools "Bash(<command> *)"`, or the run stops short of its done-check. The brief says to change files with `Edit` and `Write`, since a patch made from a `python` command needs approval.
+- **Protected paths.** `acceptEdits` leaves out writes to `.claude/`, `.husky/`, `.npmrc`, `.mcp.json` and other files that configure tools, and an allow rule in settings does not approve them. Make those edits in this session.
 - **Memory.** Runs on one machine share it, so run one heavy job (a full test suite, a build) at a time.
 
 Read the result file before you count the run as done:
 
 - `is_error: true` means the run failed, even when `subtype` is `success`. `.result` holds the failure text; with no `.result`, read `subtype` and `errors`.
-- A non-empty `permission_denials` lists calls the run could not make. Allow them and run again, or report each as a gap.
+- A non-empty `permission_denials` lists calls the run could not make. Allow them and run again, make a protected edit yourself, or report each as a gap.
 - When background work started another turn, `.result` holds only the last turn's text, and the earlier answers are in `earlier_results`.
+- An empty result file means the run was killed, often for memory. Read `git status` and the diff for the work it left on disk, commit that work, then write the next brief from what you read, with a smaller step.
 
-**Kru's own checks.** When the task asks for `/kru:reflect` or `/kru:text-fix`, start each as its own run after the build, with the same command and the slash command as its prompt: `-p "/kru:reflect <branch>"`, then `-p "/kru:text-fix <branch>"`. Commit all the work before each one, the first check's fixes included, because a check reads the branch you name. Only `Reflect: full pass` or `Text-fix: full pass` in the report counts; an `incomplete pass` line, or no pass line, is a gap to report.
+**Kru's own checks.** When the task asks for `/kru:reflect` or `/kru:text-fix`, start each as its own run after the build, `/kru:reflect` first. The slash command is the prompt, and the build's brief stays out of it:
 
-Done when the result has no error, every denied call is allowed or reported, and the done-check's proof is in it.
+```
+CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 env -u ANTHROPIC_API_KEY claude -p "/kru:reflect <branch>" --permission-mode acceptEdits --allowedTools "Bash(<command> *)" --output-format json < /dev/null > <check result file>
+```
+
+Without the first setting, a run stops its seats 10 minutes after its last turn and drops what they had so far. A check can take longer than one foreground command may, so start it in the background. Commit all the work before each one, the first check's fixes included, because a check reads the branch you name. Only `Reflect: full pass` or `Text-fix: full pass` in the report counts; an `incomplete pass` line, or no pass line, is a gap to report.
+
+Done when the result has no error, every denied call is allowed and run again, made by you, or reported, and the done-check's proof is in it.
 
 ## Review before merge
 
