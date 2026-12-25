@@ -92,7 +92,7 @@ css({ color: 'brand', bg: 'red.500', px: '4', _hover: { color: 'brand' } })
 // .color_brand { color: brand }  .bg_red\.500 { bg: red.500 }  .px_4 { px: 4px }
 // warns only: unknown condition `_hover`
 ```
-No preset is added implicitly. Without `@pandacss/preset-base` there are no shorthands, no token-aware utilities and no conditions, so a token name becomes a literal value and a shorthand becomes a property name. The only warnings are the conditions. `panda doctor` says `ok` with `utilities: 1, conditions: 1` (507 and 275 with the presets). `panda init` writes `presets: ['@pandacss/preset-base', '@pandacss/preset-panda']`. A hand-written or merged config must list them too. Install both as direct dev dependencies, whatever the package manager: `@pandacss/dev` doesn't depend on them, and without them every command stops with `preset_resolution_failed`. `panda init` installs them for you.
+No preset is added implicitly. Without `@pandacss/preset-base` there are no shorthands, no token-aware utilities and no conditions, so a token name becomes a literal value and a shorthand becomes a property name. The only warnings are the conditions. `panda doctor` says `ok` with `utilities: 1, conditions: 1` (507 and 275 with the presets). `panda init` writes `presets: ['@pandacss/preset-base', '@pandacss/preset-panda']`. A hand-written or merged config must list them too. Install both as direct dev dependencies, whatever the package manager: `@pandacss/dev` doesn't depend on them, and without them every command stops with `preset_resolution_failed`. `panda init` installs them only when it writes a new config; over an existing one it installs nothing, and `--force` overwrites that config.
 
 ## A semantic token's value references other tokens with `{}`
 ```ts

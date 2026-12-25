@@ -74,13 +74,15 @@ The error is the driver's, and 0.45 and 1.0 hand it over in different shapes (be
 | `.code` | `SQLITE_CONSTRAINT_FOREIGNKEY` | `undefined` |
 | `.cause` | absent | the driver's `SqliteError`, carrying `.code` |
 
-On 1.0's `node-sqlite` driver `.cause.code` is the generic `ERR_SQLITE_ERROR` and the extended code is the number in `.cause.errcode` (`787` foreign key, `1299` not null). The Postgres drivers wrap in `DrizzleQueryError` on 0.45 too, with the SQLSTATE in `.cause.code`; there the message always includes the bound values, so log `.cause`, not the message.
+On 1.0's `node-sqlite` driver `.cause.code` is the generic `ERR_SQLITE_ERROR` and the extended code is the number in `.cause.errcode` (`787` foreign key, `1299` not null). The Postgres drivers wrap in `DrizzleQueryError` on 0.45 too, with the SQLSTATE in `.cause.code`; there the message always includes the bound values, and the cause's `.detail` can hold the row's, so log `.cause.code` and `.cause.constraint`, not the message or the whole cause.
 
 ```ts
-const code = (e: any) => e.code ?? e.cause?.code;   // better-sqlite3 on 0.45: on the error; pg, libsql, D1 and 1.0: on the cause
+const code = (e: any) => e.code ?? e.cause?.code;   // better-sqlite3 on 0.45: on the error; pg and 1.0: on the cause
 let err: any; try { insert(); } catch (e) { err = e; }   // the sqlite drivers are sync
 expect(code(err)).toBe('SQLITE_CONSTRAINT_FOREIGNKEY');
 ```
+
+That helper doesn't fit libsql or D1, which also wrap on 0.45. `@libsql/client` 0.17+ puts the base `SQLITE_CONSTRAINT` in `.cause.code` and the extended code in `.cause.extendedCode` (local files only). D1 sets no code, only the text in `.cause.message`.
 
 A test that asserts on the **message** instead fails differently per version, and the 1.0 way is the expensive one. On 0.45 no message carries the extended result code, so `toThrowError(/SQLITE_CONSTRAINT_FOREIGNKEY/)` can never match and the run reads as a missing constraint. On 1.0 that same assertion passes on the wrong error: the wrapper's message is the statement, identical for every way the statement can fail, so a typo'd table name satisfies `/Failed query/`, the error class, or a snapshot exactly as the violation would.
 

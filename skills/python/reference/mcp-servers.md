@@ -59,7 +59,7 @@ raise ToolError("message for the model")  # caller sees: ToolError: Error execut
 
 `from mcp.server.mcpserver.exceptions import ToolError`. An ordinary exception is swallowed into a generic string with the tool name and nothing else — the model cannot see what went wrong, cannot retry differently, and cannot report it to the user. The full traceback still goes to the server's stderr.
 
-**1.x and 2.0.x do the opposite**: the exception's own text reaches the model (`Error executing tool <name>: secret-ish detail`, verified on 1.30.0; 2.0.x read in source). Standalone `fastmcp` 4.x does too, unless you pass `FastMCP(..., mask_error_details=True)`. There, catch before a message that carries a path, a query or a token gets out. So:
+**1.x and 2.0.x do the opposite**: the exception's own text reaches the model (`Error executing tool <name>: secret-ish detail`, verified on 1.30.0; 2.0.x read in source). Standalone `fastmcp` 4.x does too, unless you pass `FastMCP(..., mask_error_details=True)`; there, import `ToolError` from `fastmcp.exceptions`, because the SDK's class is masked like any other exception. Where the text gets through, catch before a message that carries a path, a query or a token gets out. So:
 
 - **Expected failures**: return a value in your documented shape (with an annotation that admits it), or raise `ToolError` with a message written *for the model*.
 - **Programming errors**: let them escape on `mcp` 2.1+. The generic wrapper is the right behavior there, and it keeps a stack trace out of the transcript.

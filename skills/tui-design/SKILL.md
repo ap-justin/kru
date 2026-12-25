@@ -62,7 +62,7 @@ A TUI that works is one that worked in the author's terminal, which is one theme
 ## Consult current docs (official sources first)
 Framework APIs here move faster than this file: Bubble Tea and Lip Gloss both have a v2 on a new import path, Ratatui's `run()` is recent, Ink gained `alternateScreen`. Resolve the call you're about to write, and treat this skill as the layer on top.
 
-- **Go** — `go doc` on the import path in `go.mod` first (`charm.land/bubbletea/v2`, or `github.com/charmbracelet/bubbletea` for v1); it answers for the version in `go.mod`, which Context7's Bubble Tea coverage (`/websites/pkg_go_dev_github_com_charmbracelet_bubbletea`, the only entry) does not reliably distinguish across the v1/v2 split.
+- **Go** — `go doc` on the import path in `go.mod` first (`charm.land/bubbletea/v2`, or `github.com/charmbracelet/bubbletea` for v1); it answers for the version in `go.mod`, which Context7's Bubble Tea coverage (`/websites/pkg_go_dev_github_com_charmbracelet_bubbletea`) does not reliably distinguish across the v1/v2 split.
 - **Rust** — `/websites/ratatui_rs` on Context7, or docs.rs pinned to the version in `Cargo.toml` (`docs.rs/ratatui/<version>`), since the terminal-lifecycle API has moved across minors.
 - **Python** — `/textualize/textual`, or `textual.textualize.io`.
 - **Node** — `/vadimdemedes/ink`.

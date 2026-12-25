@@ -22,7 +22,7 @@ Read `package.json` before writing a line. On 0.45.x, these v1 APIs **do not exi
 - **`db.query` filters take callbacks**, not objects — `where: (t, { eq }) => eq(t.id, 1)`, not `where: { id: 1 }`.
 - `getTableColumns`, not `getColumns` · `.array().array()`, not `.array('[][]')` · `.enableRLS()`, not `pgTable.withRLS()` · `drizzle({ casing })`, not per-table casing · validators are the separate `drizzle-zod`/`drizzle-valibot` packages, not `drizzle-orm/zod`.
 
-**Pass the driver as `drizzle({ client })` on both versions.** 0.45 also accepts the bare handle. 1.0 doesn't, and at runtime nothing says so: `drizzle(sqlite)` over better-sqlite3 opens a new, empty temporary database, where every query fails with `no such table`, and `drizzle(pool)` builds a new pool from the `PG*` variables or localhost.
+**Pass the driver as `drizzle({ client })` on both versions**, except on `d1`, `durable-sqlite`, `expo-sqlite` and `op-sqlite`, which take only the bare handle on both: `drizzle(env.DB, { schema })`. For the other drivers 0.45 also accepts the bare handle. 1.0 doesn't, and at runtime nothing says so: `drizzle(sqlite)` over better-sqlite3 opens a new, empty temporary database, where every query fails with `no such table`, and `drizzle(pool)` builds a new pool from the `PG*` variables or localhost.
 
 Writing v1 code against 0.45 fails at import. Writing 0.45 code and pasting a v1 doc snippet beside it is the likelier accident — it type-checks in isolation and breaks at the seam. If a project wants v1, that is a deliberate upgrade to an **RC**, with the migration-folder format change (v3, no `_journal.json`) attached — not a default.
 

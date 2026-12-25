@@ -19,7 +19,7 @@ Reproduced: empty stderr, exit 0, and `set -o pipefail` stays green. The docs' v
 
 ## Prompts
 - For `input()`, write the prompt to stderr yourself (`print(q, end="", file=sys.stderr, flush=True); input()`) after checking `sys.stdin.isatty()`.
-- typer/click `confirm`/`prompt` take `err=True` to put the prompt on stderr. On typer 0.29.5 and click before 8.4 one space still reaches stdout, so skip the prompt (take `--yes`) when stdout is data. With `abort=True` and no TTY, `confirm` exits 1 with `Aborted.` on stderr.
+- typer/click `confirm`/`prompt` take `err=True` to put the prompt on stderr. On typer 0.29.5 and click before 8.4 (before 8.5 on Windows) one space still reaches stdout, so skip the prompt (take `--yes`) when stdout is data. With `abort=True` and no TTY, `confirm` exits 1 with `Aborted.` on stderr.
 - typer's `pretty_exceptions_show_locals` is `False` by default; leave it there — locals in a traceback are tokens in a CI log.
 
 ## Exit
