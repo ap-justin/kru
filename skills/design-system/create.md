@@ -9,9 +9,9 @@ An influence supplies a **step count and step semantics**. [Radix's scale compos
 Defaults when nothing is named, each because it is the cheapest thing to expand later:
 
 - **12 colour steps** — the smallest ramp separating border-at-rest from border-at-hover without a `color-mix()`.
-- **A named modular type ratio**, steps enumerated.
+- **Seven type roles**, each with a wide and a phone size (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md` → *Values*).
 - **A 4px base**, the five ladders separate from step one.
-- **4 elevation levels**, and the bundle each binds.
+- **2 elevation levels**, content and floating, and the bundle each binds.
 - **3 durations × 3 easings**, and the named transitions binding them.
 
 ## What lands

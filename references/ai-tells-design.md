@@ -1,6 +1,6 @@
 # The generic AI look in product screens
 
-The look a model reaches for when it tries to "look designed". One tell proves little; a canvas that carries several, or that could be any product's, reads as templated. A tell is judged against the product it is drawn for: the repo's design system wins where it settles the point in writing, and a brief that asks for the pattern outranks the list.
+The look a model reaches for when it tries to "look designed". One tell proves little; a canvas that carries several, or that could be any product's, reads as templated. A tell is judged against the product it is drawn for: the repo's design system wins where it settles the point in writing, and a brief that asks for the pattern outranks the list. The design base (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md`) outranks it too: its neutral ground, one accent, grouped surfaces, capsule buttons and fixed bars are the look we draw, and a screen that resembles an Apple product is no tell. What stays a tell is a screen that falls short of the base, or whose content could be any product's.
 
 `${CLAUDE_PLUGIN_ROOT}` below is the plugin's install dir: the directory above `references/`, when you `Read` this file rather than have it injected.
 
@@ -9,8 +9,8 @@ Adapted from taste-skill v2 (MIT). Cited as `v2 §n`: the `SKILL.md` of taste-sk
 ## Before the first frame
 
 - **The category's default, and its opposite**: write the audience, the primary task, the page this category usually gets, and its predictable opposite. Picking the opposite is still a rut; name what this product does that neither shows, and draw from that. `uizze` (step 1), `imp new-work`.
-- **A look someone could guess from the category alone**: four clusters read as generated when the category explains them: a warm cream ground with a high-contrast serif and a terracotta or signal-red accent; near-black with one neon accent and glowing edges; broadsheet hairlines, an italic display serif and small tracked mono labels; flat saturated ink, black boxes, hard offset shadows and a heavy condensed display. Each is fine when the brief asks for it; otherwise, if the look could be guessed from the product category, rework it. A hue chosen by category association (green for money, blue for health) is the same tell. A hue that carries the personality the direction commits (`${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/directions.md`, its levers) is the direction's call, not this tell. `imp new-work`, `imp colorize`, `imp craft-floor`.
-- **Light or dark by category** ("dark, it's a dev tool"): write one sentence on the use scene (who, where, under what light) and let it decide. `imp craft-floor`, `imp new-work`.
+- **A look someone could guess from the category alone**: four clusters read as generated when the category explains them: a warm cream ground with a high-contrast serif and a terracotta or signal-red accent; near-black with one neon accent and glowing edges; broadsheet hairlines, an italic display serif and small tracked mono labels; flat saturated ink, black boxes, hard offset shadows and a heavy condensed display. Each is fine when the brief asks for it; otherwise, if the look could be guessed from the product category, rework it. A hue chosen by category association (green for money, blue for health) is the same tell. The product's own brand color is never this tell. `imp new-work`, `imp colorize`, `imp craft-floor`.
+- **Light or dark by category** ("dark, it's a dev tool"): draw light, and dark where the brief asks for it; the product follows the person's system setting. `imp craft-floor`, `imp new-work`.
 
 `${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/directions.md` → *Ornament that reads as generated* and *A working screen dressed as a template* already cover pill badges, icon-topped feature cards, gradient fills, resting shadows, tracked caps and the template dashboard; where a line below touches one of those, that file's rule governs. The same holds for `${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/lists-and-rows.md` → *Each fact about an item gets its own place* and *A rule between neighbours needs a reason spacing can't give*, and `${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/text-and-icons.md` → *A status is bare text in its own ink, never a chip*: the dot, separator and divider lines below name the tell, and those entries say what to draw.
 
@@ -20,16 +20,16 @@ Each line: the tell, what to draw instead, the source.
 
 - **Glows and neon**: an inner border; a shadow only on what floats, tinted to the surface. `v2 §9.A`, `§4.4`.
 - **Gradient text** on a large heading: one solid color. `v2 §9.A`.
-- **A purple or blue gradient default, or an oversaturated accent**: neutral surfaces and one desaturated accent. `v2 §4.2` (max one accent, the Lila rule), `§9.A`.
+- **A purple or blue gradient default, or an oversaturated accent**: neutral surfaces and one accent, the product's brand color as it is. `v2 §4.2` (max one accent, the Lila rule), `§9.A`.
 - **More than one accent, or an accent that changes between frames**: pick one and use it on every frame of one direction. `v2 §4.2` (color consistency lock).
-- **Pure black (`#000`)**: off-black. `v2 §9.A`.
+- **Pure black (`#000`) for text**: off-black. `v2 §9.A`.
 - **A card on everything**: a card only where elevation signals hierarchy; otherwise a divider or space. `v2 §4.4`.
 - **Mixed corner radii with no rule**: one radius scale on every frame of one direction. `v2 §4.4` (shape consistency lock).
-- **A cream or beige ground by reflex** for anything "warm, bookish or for children": choose the ground from the use scene, not the subject. `imp detector cream-palette`, `imp new-work`.
-- **Glass and backdrop blur as decoration**: blur only where real content passes beneath it, such as a sticky bar over a scroller. `imp craft-floor`.
+- **A cream or beige ground by reflex** for anything "warm, bookish or for children": use the base's neutral ground unless the brand or the brief sets another. `imp detector cream-palette`, `imp new-work`.
+- **Glass and backdrop blur as decoration**: blur only where real content passes beneath it, such as a sticky bar over a scroller, and never on a group, card or row. `imp craft-floor`.
 - **A mask faking an organic outline** (a many-point `polygon()` or curved `path()` clip standing in for a torn edge, blob or silhouette): an alpha matte or a cut-out image; `clip-path` is for real geometry. `imp craft-floor`, `imp detector organic-clip-path`.
 - **A buried image** under a near-opaque wash (alpha 0.9 or more), or an image at near-zero opacity: let it show, or remove it. `imp detector buried-raster`.
-- **A default texture as backdrop** (a hairline graph-paper grid at a fixed cell, repeating diagonal stripes): a grid belongs on a canvas, map, blueprint or measuring surface. A pattern the direction chose on purpose is `composition` → `reference/directions.md`'s call. `imp detector codex-grid-background`, `imp detector repeating-stripes-gradient`.
+- **A default texture as backdrop** (a hairline graph-paper grid at a fixed cell, repeating diagonal stripes): a grid belongs on a canvas, map, blueprint or measuring surface. `imp detector codex-grid-background`, `imp detector repeating-stripes-gradient`.
 - **An instrument world as costume** (a terminal, oscilloscope or cockpit dressed onto a working screen): borrow its palette or one signature move, not its chrome. `imp craft-floor`, `imp mode-operate`.
 - **A loaded symbol as ornament** (the Rising Sun, the Confederate flag, Nazi-era insignia), even abstracted: leave it out; it reads as endorsement. `imp craft-floor`.
 
@@ -44,9 +44,9 @@ Each line: the tell, what to draw instead, the source.
 ## Layout
 
 - **Three identical cards in a row**: size and place them by what each carries. `v2 §9.C`.
-- **An empty half-screen**: a section more than a third empty inside its container reads unfinished; fill it from the product's real content or resize it. `CHANGELOG 2.5.1` (`empty-area`: warns over 35% empty, fails over 50%).
+- **An empty half-screen**: a section more than a third empty inside its container reads unfinished; fill it from the product's real content or resize it. One centered column, such as a form, is not empty. `CHANGELOG 2.5.1` (`empty-area`: warns over 35% empty, fails over 50%).
 - **A component kit left in its default state**: radii, colors, shadows and type set from this product's tokens. `v2 §9.E` (shadcn/ui).
-- **A card inside a card**: a defect unless the design system draws that nesting in writing; separate the inner group with space or a surface step, in the order `composition` → `reference/layout.md` sets. `imp craft-floor`, `imp distill`, `imp detector nested-cards`.
+- **A card inside a card**: a defect unless the design system draws that nesting in writing; separate the inner group with space or a surface step. `imp craft-floor`, `imp distill`, `imp detector nested-cards`.
 
 ## Labels and marks
 

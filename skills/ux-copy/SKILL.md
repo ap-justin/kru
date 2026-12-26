@@ -20,7 +20,6 @@ user-invocable: false
      - confirmations follow `ui-patterns` → *A confirm dialog itemises only what the press will touch* and `ux-principles` →
        reversible actions get undo, not a confirm; upstream's verb-plus-object buttons and typed-name confirmation stay.
      - no em dash or en-dash separator in any UI string, examples included; ranges take a hyphen. Only links are underlined.
-     - the empty-state example sets its title by size and colour step, not weight.
      - sibling routes: upstream's `better-*` skills are pointed at this team's owners (`accessibility-review`,
        `composition`, `ui-patterns`, `design-system`) or dropped. Upstream's `agents/openai.yaml` (Codex metadata) is left out.
      - kept from the earlier copy: where the team gets context instead of a connector, and the system-level error structure.
@@ -183,7 +182,7 @@ An empty state says what this place is and how to fill it, and offers one clear 
 <p>No results.</p>
 
 <!-- Good: orientation plus a next step -->
-<p class="text-base text-zinc-900">No projects yet</p>
+<p class="text-base font-semibold text-zinc-900">No projects yet</p>
 <p class="text-sm text-zinc-500">Projects keep your tasks and files together.</p>
 <button class="mt-4">Create a project</button>
 ```

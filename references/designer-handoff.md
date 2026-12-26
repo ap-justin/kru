@@ -19,19 +19,20 @@ Working files (artboards, `canvas.json`, images) stay **local and uncommitted** 
 
 ## Match the existing app
 
-On any canvas, in a brownfield repo, draw with the repo's design system: its token values, closed lists and closest screens. Its components and ledger come in at the part map, after the drawing. Say in one line what you matched.
+On any canvas, in a brownfield repo, draw with the repo's design system: its token values, closed lists and closest screens. Its components and ledger come in at the part map, after the drawing. The design base (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md`) supplies what that system leaves open; its *What wins* covers a brief for a new look. Say in one line what you matched.
 
 ## Draw it right
 
 Sweep every frame for these before the final message:
 
 - **Slop** — a label that repeats what the control or picture already says, duplicated information, decoration that carries nothing, a span drawn as a control, a stray or empty element, invented placeholder wording.
+- **The base** — every frame measured against `${CLAUDE_PLUGIN_ROOT}/references/design-base.md`: its values, its rules, and the recipe for its kind of screen.
 - **The generic AI look** — the visual, type, layout and content defaults a model draws to "look designed", and a canvas that could be any product's: `${CLAUDE_PLUGIN_ROOT}/references/ai-tells-design.md`.
 - **The parts people notice** — stats, footers, graphics — get the best reference you can find and the real thing built: grouped, complete, illustrated. For a new screen, look before the first frame at how two or three strong products show the same job (on doop, `search_inspiration`; when it is not set up or finds nothing, open two or three named products' public pages with `view_website`) and note what each puts first; they inform the layout comparison below, and nothing is copied.
 - **References are looked at, never remembered** — a value or behaviour recalled from memory ("their menu opens in 150ms") is where to look, not a finding. For an interaction question, cover four kinds: two or three products known for this job, one from elsewhere with the same problem (the OS, a native app, a physical object), one open-source implementation for exact values and edge cases, and the WAI-ARIA APG pattern for keyboard and focus. Note each one's states, keys, motion and words, and how you know (measured with `getComputedStyle` or `document.getAnimations()`, read in source, documented, or seen). What everyone does is a convention to keep; where they split, follow the side whose constraint you share; take a detail's reason, not its look. End on one recommendation.
 - **Real data** — the main frames are drawn on the product's real records, and a list's rows together show every shape in the why list's data range, each designed to read as what it is (`${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md` → *What and why, before anything*).
 - **First read** — run `${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 1's structure measure and its first-read test on every frame, state frames (empty, error, loading, a sign-in step) included, before you call it drawn, not only in the final pass.
-- **Composition on every artboard** — run `composition` on every artboard before publish, on any canvas; load its values files only when choosing a palette, type or depth (bootstrap or system change).
+- **Composition on every artboard** — run `composition` on every artboard before publish, on any canvas; load its color file only when choosing a palette (bootstrap or system change).
 - **Only what the product renders** — a frame shows an element only in the state where the product renders it; each element's condition and the per-state tests go in the build spec (`${CLAUDE_PLUGIN_ROOT}/references/design-spec.md`).
 - **A frame is one screen** — the product as it renders at that width, in one state, theme and mode. A component is drawn in use on a realistic page of the product, never on its own: a badge in a campaigns list, a "Saved" button in a settings form. Nothing on the frame explains the design: no title block, lede, caption, class name, state label or annotation outline. A state the screen can't show alongside another gets its own frame of the same page, named for the state ("Settings, saving"). Notes go on a notes page, or a notes frame beside the screens, naming the screen frames by id, and the build spec keeps them.
 - **UI over prose** — a label or line that says what the UI could show (what an item is, its order, its role, a rule) is cut for the mark, position, tag or control (`${CLAUDE_PLUGIN_ROOT}/skills/ui-patterns/reference/text-and-icons.md` → *A fact the interface can show is shown, not written*). Every line left, an error, confirm, empty or success state's included, says only what the rest of its frame doesn't (same file → *A line earns its place against the rest of its screen*).
@@ -42,8 +43,8 @@ Sweep every frame for these before the final message:
 
 A single layout, refined, is never compared with anything, so its first weakness ships. A new screen, a redesign, or a screen whose main layout the brief doesn't settle gets this; a revision round, and a change the brief settles (copy, a control), skip it.
 
-- Before any detail, draw 2 or 3 genuinely different layouts of the screen's main state at 1440, on the real data. Different means a different structure (table against cards against a split view), not a different spacing.
-- Compare them by first read (`${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 1) and by how each holds the data range. Pick one with a reason from the why list, and finish only that one.
+- Before any detail, draw 2 or 3 genuinely different layouts of the screen's main state at 1440, on the real data. Different means a different structure (table against cards against a split view), not a different spacing. Where the design base has a recipe for this kind of screen, one of them is that recipe.
+- Compare them by first read (`${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 1) and by how each holds the data range. Pick one with a reason from the why list, and finish only that one. A pick other than the recipe gets its reason in the part map.
 - The others stay on a `Directions` page, one line each on why not, until the PM's approval. A pick that turns on a product call goes to the open questions with a recommendation.
 
 ## Canvas and the bundled Claude Code `design` skill (designer loads)
@@ -52,7 +53,7 @@ A single layout, refined, is never compared with anything, so its first weakness
 
 Invoke the bundled Claude Code `design` skill (designer loads) for artboards and publish:
 
-- **Directions at bootstrap, screen mockups after** — 2–4 genuinely different directions when the look is unsettled; draw in the system's values once a system exists. Directions compare the look; *Compare layouts before finishing one* compares how one screen is laid out, in the system's values. Once one is picked or recommended, the others go on the `Directions` page as well.
+- **The look is settled before the first frame** — by the repo's system, else by the base. Options compare how a screen is laid out (*Compare layouts before finishing one*), in those values. A brief that asks by name for several looks gets them, the base's own among them; once one is picked or recommended, the others go on the `Directions` page as well.
 - The **screen inventory** drives the artboard list — every screen and state gets a frame at the viewports the brief names, except states the build spec marks no mockup.
 - Marketing pages: draw around the **SECTION deck** from engineering's `conversion-copywriter` (via the PM) at real length, not placeholder copy.
 - **Research and IA:** load `user-research` / `research-synthesis` when the brief needs discovery; `ux-principles` for flow critique; `ux-copy` for microcopy that ships on product screens.

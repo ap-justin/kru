@@ -7,12 +7,12 @@ user-invocable: false
 <!-- vendored from `jakubkrehel/skills` (main, sha 0a657eaee0c43cbc6ec32ccb92abe9a946c972a6) → `skills/better-typography/`, adapted.
      Jakub Krehel, MIT © 2026 (`LICENSE` in this directory, verbatim). Upstream name `better-typography`; here `typography`.
      TEAM-ADAPTED, not verbatim:
-     - hierarchy runs size and colour step first, weight last, and `composition` → `reference/hierarchy.md` owns it: upstream's "weight and size carry hierarchy" and "emphasis is one weight step up" are rewritten to that order.
+     - text rank is `composition` → `reference/hierarchy.md`'s and the type scale is `references/design-base.md`'s: upstream's starting scale, "weight and size carry hierarchy" and "emphasis is one weight step up" are left out.
      - UI text takes no em dash and ranges take a hyphen: the em-dash and en-dash rows of the punctuation table and the `--` check are dropped; curly quotes, the ellipsis character, non-breaking spaces and soft hyphens stay.
      - only links are underlined: upstream's dotted `abbr` underline is dropped; `from-font` and offset advice stays for links.
      - contrast is APCA and the design's: no measuring or ratio here; the focus colour in the 16px input recipe is the design's ring token.
      - `16px` inputs on iOS and tabular numerals in a column point at `modern-css` → `reference/defensive.md` and `ui-patterns` → `reference/lists-and-rows.md`; upstream's second recipe (a scaled input) is dropped.
-     - the measure and line-height relations stay in `composition` → `reference/text.md`, which points here for the values; the scale's steps are `design-system`'s, and the scale here is the start where it has none.
+     - the measure and line-height relations stay in `composition` → `reference/text.md`, which points here for the values; the scale is the project's, else `references/design-base.md`'s.
      - sibling `better-*` routes point at this team's owners or are dropped; `agents/openai.yaml` left out.
      - adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f, Apache-2.0), not upstream, so a re-sync keeps them: light text on dark
        (Line-height by role), the hand break (Wrap deliberately), caps only for short labels (Natural case), one family on a
@@ -38,7 +38,7 @@ Letter-spacing, pairing and scale ratios are heuristics. Report them only where 
 
 ## Fewer fonts, sizes and weights
 
-Rarely use more than three fonts; marketing pages can carry more than apps. Size and colour step carry hierarchy before weight does (`composition` → `reference/hierarchy.md`), so each extra size, ink or weight dilutes it. Pair for contrast. A serif headline over a sans body reads as deliberate, two near-identical sans-serifs read as a mistake. A working screen usually needs one UI family, and a display face never goes into labels, buttons or data, where its quirks cost legibility at small sizes.
+Rarely use more than three fonts; marketing pages can carry more than apps. Titles and headings carry their role's weight, and ink ranks the rest (`composition` → `reference/hierarchy.md`), so each extra size, ink or weight dilutes that ranking. Pair for contrast. A serif headline over a sans body reads as deliberate, two near-identical sans-serifs read as a mistake. A working screen usually needs one UI family, and a display face never goes into labels, buttons or data, where its quirks cost legibility at small sizes.
 
 Below `18px`, use weight `400` or heavier. Weights `100`–`300` belong at `28px` and up, checked against the background even there. `Display` and `Text` cuts, formats and fallback stacks are in [reference/choosing-fonts.md](reference/choosing-fonts.md).
 
@@ -54,7 +54,7 @@ Leave `font-optical-sizing` at its default `auto`. Hard-code `"opsz"` only when 
 
 ## Use a type scale with semantic names
 
-Define a small set of sizes and deviate from it as little as possible. Pair each size with its line-height and weight, so a role is one decision instead of three. The scale's steps are `design-system`'s typography rule; the [role-based starting scale](reference/spacing-and-sizing.md#type-scale) is for a project that has none.
+Define a small set of sizes and deviate from it as little as possible. Pair each size with its line-height and weight, so a role is one decision instead of three. The scale's steps are `design-system`'s typography rule; the [design base's scale](reference/spacing-and-sizing.md#type-scale) is for a project that has none.
 
 Solo, default names like `text-sm` are fine when the usage rules are clear. On a team, name sizes by use (`text-body-sm`) so the rules survive other people.
 
@@ -189,7 +189,7 @@ A standalone review takes its severity ladder and format from [reference/reporti
 ## References
 
 - [reference/choosing-fonts.md](reference/choosing-fonts.md): Display and Text cuts, fallback stacks, formats
-- [reference/spacing-and-sizing.md](reference/spacing-and-sizing.md): a starting scale, heading mapping, line-height for wrapping text, text trimming
+- [reference/spacing-and-sizing.md](reference/spacing-and-sizing.md): where the scale lives, heading mapping, line-height for wrapping text, text trimming
 - [reference/wrapping-and-punctuation.md](reference/wrapping-and-punctuation.md): measure in units, typographic characters, bidi
 - [reference/variable-fonts-and-opentype.md](reference/variable-fonts-and-opentype.md): synthesis, axes, OpenType features
 - [reference/details-and-accessibility.md](reference/details-and-accessibility.md): link underlines, selection, form text, decorative text

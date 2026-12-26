@@ -4,12 +4,13 @@
      (chroma rose toward the ramp ends and hue shifted 20-30 degrees as a lightness lever; upstream holds hue constant and peaks chroma mid-ramp).
      TEAM-ADAPTED, not verbatim:
      - contrast is APCA, never a WCAG ratio, judged by the designer and recorded per pair in `design-system`, never computed by a builder:
-       upstream's WCAG table, its "report WCAG and add APCA" default and every ratio are removed; the APCA table stays.
+       upstream's WCAG table, its "report WCAG and add APCA" default and every ratio are removed; the APCA table stays, without its Lc 15 for dividers (`references/design-base.md` gives hairlines no target).
      - Radix roles as `design-system` states them: borders on steps 6 to 8, focus ring on step 8 (upstream: ring on 7, hovered border on 8).
      - `token-naming.md` is not here: it is folded into `skills/design-system/audit.md` as checks.
-     - upstream's `better-accessibility` and `better-ui` routes point at `accessibility-review`, `design-system` and `depth.md`; `reporting.md` is kept for a standalone review.
+     - upstream's `better-accessibility` and `better-ui` routes point at `accessibility-review`, `design-system` and `references/design-base.md`; `reporting.md` is kept for a standalone review.
      - *Section grounds change on purpose* is not upstream: technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → `references/scene.md`, `grounds.md`, `sections.md`, MIT © 2026 Leonxlnx;
        its L* and screen-length thresholds are kit values and are left out, so a re-sync keeps the entry as written.
+     - upstream's one-filled-action entry is left out, since `references/design-base.md` and `hierarchy.md` hold it, and so is `color-usage.md`'s claim that a neutral interactive element misleads; there a checked segment stays neutral, where upstream lets it take the accent.
      re-sync: re-download the pinned folder from https://github.com/jakubkrehel/skills, diff against this copy, re-apply the adaptations above. -->
 
 # Color
@@ -18,7 +19,7 @@ This builds and audits color systems. It generates ramps, maps their steps to ro
 
 Never estimate a color you could compute. Notation, a tinted neutral and a gradient's interpolation space are project choices, not findings. A broken role mapping, a failing pair and an out-of-gamut step are findings. Perceived lightness throughout means OKLCH `L`, from `0` to `1`.
 
-Whether a pair is required to pass is the design's: contrast is APCA, recorded per pair by the designer in the design system, never computed by a builder, and `skills/accessibility-review/SKILL.md` leaves it unassessed. Surfaces and shadows belong to [depth.md](depth.md).
+Whether a pair is required to pass is the design's: contrast is APCA, recorded per pair by the designer in the design system, never computed by a builder, and `skills/accessibility-review/SKILL.md` leaves it unassessed. Surfaces, shadows and how much of the accent a screen spends are the design base's (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md`).
 
 ## Match the project's color system
 
@@ -50,15 +51,9 @@ A ramp holds one hue end to end, peaks in vividness mid-ramp and steps more fine
 
 Use a color for one purpose across the whole interface, treating anything within `15°` of OKLCH hue as the same color ([color/color-usage.md](color/color-usage.md)). Never let color be the only carrier of meaning. Pair it with an icon or a label, a requirement `accessibility-review` owns.
 
-## Fill exactly one action per view
-
-When filled color encodes primary emphasis, one primary action gets it and peers stay neutral. Put the color on the background, not the label. A filled button reads as primary across the room; accent-colored text on a neutral button reads as a link.
-
-Keep an established hierarchy that already signals emphasis another way. Several colored backgrounds are fine when they encode distinct states or categories rather than competing as peers.
-
 ## Judge the rendered pair
 
-A foreground is judged against the background it actually renders on, not the page background. The designer records each pair as an APCA Lc target by role (body Lc 75, preferred 90; non-body text 60; large text 45; fine icons 45; solid icons and UI 30; dividers 15; disabled 30) and a builder reuses it. When a pair misses its target, report the pair and the target it misses, then leave the colors alone. They are a design decision. Change them only when asked, and have the designer re-judge after ([color/contrast.md](color/contrast.md)).
+A foreground is judged against the background it actually renders on, not the page background. The designer records each pair as an APCA Lc target by role (body Lc 75, preferred 90; non-body text 60; large text 45; fine icons 45; solid icons and UI 30; dividers no target; disabled 30) and a builder reuses it. When a pair misses its target, report the pair and the target it misses, then leave the colors alone. They are a design decision. Change them only when asked, and have the designer re-judge after ([color/contrast.md](color/contrast.md)).
 
 ## Pick a gradient's interpolation space
 

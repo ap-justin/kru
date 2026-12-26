@@ -1,6 +1,6 @@
 # Text
 
-Relations, except *Choosing type*, which is values craft. The exact numbers a relation resolves to (measure, line-height, tracking, size floors, wrapping, numerals) are the `typography` skill's; each entry below says which half it keeps.
+Relations. The type scale is the repo's, else the design base's (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md` → *Values*). The other numbers a relation resolves to (measure, wrapping, size floors, numerals) are the `typography` skill's; each entry below says which half it keeps.
 
 ## Mixed sizes on one line share a baseline
 
@@ -29,10 +29,3 @@ Relations, except *Choosing type*, which is values craft. The exact numbers a re
 **Default it corrects:** one `line-height: 1.5` everywhere — loose on a 48px headline, tight on a wide paragraph.
 **Rule:** line-height is inverse to size — small text needs more, a large headline sits tighter — and proportional to measure: a narrow column takes the low end of the body range, a wide one the high end so the eye finds the next line. `typography` owns the values, and the `design-system` typography bundle binds them per step.
 **Check:** the artboard's display type has a tighter line-height than its body text.
-
-## Choosing type
-
-- **A scale is hand-picked, not computed.** A modular ratio produces fractional sizes and too few steps for UI; pick integer sizes by hand, packed tight at the small end and wider apart at the top. Units are `design-system`'s typography rule.
-- **A neutral sans is the safe UI face**, and the system stack is the safest. Past that, prefer families with five or more weights (a sign of care), a tall x-height for small text, and nothing condensed for body UI. Popularity and the faces of sites whose typography you admire are both fair filters; a headline-only face never becomes body text.
-- **The two UI weights** land at 400 or 500 for regular, by face, and 600 or 700 for emphasis.
-- **Tracking stays at the face's default**, with two exceptions: tighten a headline set in a face built for small sizes, and open up all-caps text, which loses the shape variety lowercase relies on. The amounts are `typography`'s.

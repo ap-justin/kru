@@ -15,7 +15,7 @@ Lc, Lightness Contrast, is APCA's measure of perceived contrast. These levels si
 | Large text, at least `36px` regular or `24px` bold | Lc 45 |
 | Fine-detail or outline icons | Lc 45 |
 | Solid icons and UI components | Lc 30 |
-| Non-text that only has to be discernible, such as dividers | Lc 15 |
+| Dividers and hairlines | No target |
 
 Disabled and placeholder text: aim for Lc 30 so they stay legible.
 

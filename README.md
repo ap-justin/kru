@@ -13,6 +13,15 @@ Your engineering department. Draft your team from a pool of skills and agents.
 /plugin marketplace add ap-justin/kru
 /plugin install kru@kru
 ```
+**This branch is a beta.** It draws every screen from one design base (`references/design-base.md`). To try it in one
+project while the live kru stays everywhere else, run these in that project's folder:
+```
+claude plugin marketplace add ap-justin/kru#beta
+claude plugin install kru@kru-beta --scope project
+claude plugin disable kru@kru --scope project
+```
+The last two each add an entry to the project's `.claude/settings.json`: keep both out of commits, and remove them to go back.
+
 **Every other machine: enable kru for your claude.ai account.** It then loads as a
 [synced plugin](https://code.claude.com/docs/en/plugins-reference#synced-plugins) in Cowork and any
 terminal on CLI 2.1.273 or newer. A marketplace install outranks a synced one, so a machine that has

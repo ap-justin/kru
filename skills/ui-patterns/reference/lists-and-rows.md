@@ -22,19 +22,27 @@
 **Applies when:** any per-viewer treatment. A name rendered purely as attribution needs no comparison at all.
 
 
-## A table wider than the viewport scrolls inside its own frame
+## A table folds into a list on a phone, in one DOM
 
 **Trigger:** a data table on a phone-width viewport.
-**Pattern:** wrap the table in one `overflow-x: auto` frame; one rendering at every width.
-**Default it corrects:** a breakpoint that swaps in a second, stacked (card) rendering of the same rows — or a table squeezed to fit because something collapsed its natural minimum.
-**Why:** two renderings are two DOMs to keep true, doubling the markup, the a11y surface and every later edit; a scroller keeps the columns readable and the DOM singular. And the squeeze is usually self-inflicted — `overflow-wrap: anywhere` on an ancestor drops min-content to one character, so the table *can* shrink and does — check what destroyed the minimum before reaching for a breakpoint.
+**Pattern:** the columns fold into one list row: the name, one second line under it, the state or one value at the trailing edge with its date beneath. The other columns wait on the detail screen the row opens. The same `<table>` serves both widths and CSS places its cells. A table whose job is comparing across columns (a price grid, a spec sheet) keeps its columns and scrolls inside its own `overflow-x: auto` frame.
+**Default it corrects:** a second, stacked rendering of the same rows behind a breakpoint, or a table squeezed until its words break.
+**Why:** a person on a phone looks for one record and opens it; a sideways scroll hides the figure they came for. Two renderings are two DOMs to keep true.
 **Shape:**
-```html
-<div style="overflow-x: auto" tabindex="0" role="region" aria-labelledby="invoices-caption">
-  <table><caption id="invoices-caption">Invoices</caption>…</table>
-</div>
+```css
+@media (max-width: 40rem) {
+  thead { position: absolute; clip-path: inset(50%); }
+  thead button { visibility: hidden; } /* sorting moves to the control above the list */
+  tr.record { display: grid; grid-template: "name state" "second date" / minmax(0, 1fr) auto; }
+  .name { grid-area: name; } .second { grid-area: second; }
+  .state { grid-area: state; } .date { grid-area: date; }
+  .name, .second { overflow-wrap: anywhere; } /* one long word must not widen the page */
+  .detail-only { display: none; } /* on the th as well as its cells */
+}
 ```
-The frame scrolls; the page never does. When the table holds no focusable control, the frame takes `tabindex="0"`, `role="region"` and a name from the table's caption or heading so a keyboard user can scroll it; a table with links or buttons gets no `tabindex` on its frame (`accessibility-review`'s *tabindex rules*).
+A changed `display` drops the table's roles in some browsers, so the markup sets `role="table"`, `rowgroup`, `row`, `columnheader` and `cell`. A heading's text sits beside its sort button, not inside it, so it survives the button being hidden.
+
+A table that scrolls and holds no focusable control gets `tabindex="0"`, `role="region"` and a name from its caption on the frame, so a keyboard user can scroll it. Keep `overflow-wrap: anywhere` off its ancestors, or the columns collapse instead of scrolling.
 
 ## A per-row boundary is a margin that adds to the grid gap
 
@@ -142,21 +150,21 @@ The focus ring moves to the card, since the link's own box is just the title.
 **Why:** the mark tells the reader there is a reason, and the tooltip gives it to the one who asks. The status stays in its own ink (`text-and-icons.md`, *A status is bare text in its own ink, never a chip*); the (!) adds the reason without a second row to scan.
 **Applies when:** the reason is short and only some rows have one. The icon button is named for its row (*A repeated control names its own row*, above). A (?) tooltip that explains the interface rather than a row's status is cut (`text-and-icons.md`, *Explanatory prose enters on request, and the request is a defect report*). A design system that settles the mark in writing wins.
 
-## A table's filter is a bare icon button in its column header
+## A list's filters sit above it, the main split as segments
 
-**Trigger:** filtering a data table by status, date, assignee or type.
-**Pattern:** one table. Each filterable column carries its filter as an icon-only button beside the header label, Excel-style: bare, no fill and no border, so it never outranks the rows, and named for its column to assistive tech.
-**Default it corrects:** a filter bar above the table, or one table per status, or a filled, bordered filter button that catches the eye before the data does.
-**Why:** a filter beside its column says what it filters with no extra label, and one table keeps count, sort and scroll in one place.
-**Applies when:** the filter acts on one column. A search across columns sits above the table. A design system that settles the button's look in writing wins; the placement stays.
+**Trigger:** filtering a list or table by status, date, assignee or type.
+**Pattern:** one table. The split people use most (usually status) is a segmented control above it, with *All* first and each segment's count; each other filter is a neutral menu button beside it that shows its current value. The column heading sorts: a press sorts, a second press reverses.
+**Default it corrects:** one table per status, a row of accent-filled filter buttons that outranks the data, or a filter hidden inside a column heading, which a phone's list has no place for.
+**Why:** the filter in force is readable without opening anything, and the same controls work at both widths.
+**Applies when:** the list is long enough to filter. A split with more than seven values is a menu button. A design system that settles filter placement in writing wins.
 
-## A tab strip is one rounded container with square joins
+## Views of one thing switch in a segmented control
 
-**Trigger:** a strip of tabs that switch between views of one thing.
-**Pattern:** the active tab is tinted; the container is rounded on all its outer corners; the joins between tabs are square, a single rule between tabs and nothing else.
-**Default it corrects:** every tab its own rounded pill, so the strip reads as separate buttons with notches at each join.
-**Why:** one outer shape reads as one control. The tint carries the state; the weight stays put (*A row's active or open state never changes the label's width*).
-**Applies when:** the tabs are views. A choice between two outcomes is two buttons (`forms-and-mutations.md`). A design system that settles the strip's look in writing wins.
+**Trigger:** tabs that switch between views of one thing.
+**Pattern:** equal segments, seven at most, in one capsule on a neutral fill; the current one is a raised surface inside it. Text or icons, never both. On a phone, views that don't fit become separate capsules in a row that scrolls past the right edge, the next one half showing.
+**Default it corrects:** every tab its own pill, so the strip reads as separate buttons, or an underlined strip in the accent.
+**Why:** one outer shape reads as one control. The surface carries the state; the weight stays put (*A row's active or open state never changes the label's width*).
+**Applies when:** the tabs are views. A choice between two outcomes is two buttons (`forms-and-mutations.md`); more than seven views is navigation or a menu. A design system that settles the strip's look in writing wins.
 
 ## A tab set that advances itself stops for good once the reader picks a tab
 
@@ -209,12 +217,12 @@ The focus ring moves to the card, since the link's own box is just the title.
 **Pattern:** group by space first. Draw a rule only where space leaves two things reading as one, and be able to say which two.
 **Default it corrects:** a hairline between every section and row by reflex, so the page reads as boxes inside boxes.
 **Why:** grouping and spacing already do the job. Each line is another edge to parse, and equal lines flatten a hierarchy the spacing had already ranked.
-**Applies when:** always. A tab strip's joins and a table's row rules have a reason of their own. A design system that settles dividers in writing wins.
+**Applies when:** always. The hairlines between the rows of a list or table have a reason of their own. A design system that settles dividers in writing wins.
 
 ## A page that lists a collection leads with it; adding opens from one action
 
 **Trigger:** a page whose subject is a collection (members, keys, addresses, projects) and which also lets the person add to it.
-**Pattern:** the collection is what the page shows first. Adding is one Add action directly beneath the list, ahead of any pager, and it opens the add step in a dialog; the form is on screen only while the person is adding. An empty collection still leads: its empty state is the page's content, and the one Add action moves into it.
+**Pattern:** the collection is what the page shows first. Adding is one Add action in the toolbar, at the trailing edge of the title's line, and it opens the add step in a dialog; the form is on screen only while the person is adding. An empty collection still leads: its empty state is the page's content, and the one Add action moves into it.
 **Default it corrects:** the add form drawn open on the page, in front of or beside the list, so the page opens on a task most visits never start.
 **Why:** a page shows what it is for, and a secondary task answers a need only some visits have. An open form spends the first screen and the first tab stops on that task, pushes the list down, and gives a short list and a long one two different pages. One action costs the other visits a single control and shows the form at the moment of use.
 **Applies when:** the collection is the page's subject, including a step where the person picks one of the saved items (saved addresses at checkout). A page whose only job is the form (sign-up, a payment form) shows it, and so does a step with an empty collection that cannot continue without one: the form is the empty state there. When one field is the whole item (a tag, a domain, an email address), that field and its Add button may stay inline after the list, since the form is no bigger than the action. What the dialog asks is `forms-and-mutations.md` → *An add step asks only what the item can't exist without*.

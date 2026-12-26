@@ -139,12 +139,13 @@ Text only a screen reader gets, such as a live-region announcement or a visually
 **Default it corrects:** a sentence under the figures explaining which ones are different, or a period toggle that silently swaps a figure it can't recompute.
 **Why:** the label is read with the number every time; a note is read once, if at all, and the number is later quoted without it. A figure that ignores the toggle while its neighbours follow it reads as a figure that changed.
 
-## A screen whose breadcrumb ends in its own name draws no second heading
+## The title names the screen, and the trail stops at its parent
 
-**Trigger:** a page heading on a screen with a breadcrumb trail, or on the app's home route.
-**Pattern:** let the last crumb (`aria-current="page"`) name the screen and draw no visible heading repeating it; keep the standfirst. Home draws no visible title either. The document still gets its `<h1>` — make the heading visually hidden rather than dropping it.
-**Default it corrects:** `Home › Donations › Donations` — an `<h1>` one line below the crumb that already says it, or "Home" or "Dashboard" as the title of the page someone just landed on.
-**Why:** the reader has already read the name once; a second copy pushes the content down and teaches the eye to skip the top of the screen. Screen-reader users navigate by heading, so the `<h1>` stays in the markup.
+**Trigger:** a page heading on a screen with a breadcrumb trail or a back link, or on the app's home route.
+**Pattern:** every screen draws its title as a visible `<h1>`. The trail or back link above it ends at the parent. Home's title is what the screen shows ("Today", the account's name).
+**Default it corrects:** `Home › Donations › Donations`, the last crumb one line above a heading that says it again, or "Dashboard" as the title of the page someone just landed on.
+**Why:** the title is where the eye lands and what a screen reader's heading list opens on; one copy of the name is enough.
+**Applies when:** always. A design system that settles where the name sits in writing wins.
 
 ## A target inside a line of text keeps the line its own height
 

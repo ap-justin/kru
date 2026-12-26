@@ -4,25 +4,25 @@
 ## Hierarchy survives grayscale
 
 **Default it corrects:** colour doing the ranking — the primary is the blue one, the warning is the red one — so the screen has no order once colour is removed, or for a reader who can't tell the hues apart.
-**Rule:** rank with space, size and contrast first, weight only where those can't carry it; colour then reinforces an order that already exists.
+**Rule:** rank with space, size, weight and ink; colour then reinforces an order that already exists.
 **Check:** desaturate the artboard. The reading order from the pass's step 3 is still the order the eye takes.
 
 ## At most one primary action per view; the rest step down
 
 **Default it corrects:** every button drawn at the same solid emphasis, or a destructive action given the loudest style on a page where it is not the main task.
-**Rule:** primary — the solid, highest-emphasis treatment, on the one action the eye should find first; with no dominant action, nothing is primary. The count and its zero case are `ux-principles` → *One action wears the primary style per screen*. Secondary — clear but quieter (the system's outline or low-emphasis variant). Tertiary — link-weight, discoverable, unobtrusive. A destructive action off the main path takes a secondary or tertiary treatment; it becomes primary inside the confirm that asks about it.
+**Rule:** primary — the solid, highest-emphasis treatment, on the one action the eye should find first; with no dominant action, nothing is primary. The count and its zero case are `ux-principles` → *One action wears the primary style per screen*. Secondary — clear but quieter (the system's outline or low-emphasis variant). Tertiary — link-weight, discoverable, unobtrusive. A destructive action off the main path takes a secondary or tertiary treatment; inside the confirm that asks about it, it keeps the destructive ink on a neutral fill (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md` → *One filled button*).
 **Check:** count distinct actions styled primary per view; the answer is at most one. One action repeated per item — *Add to cart* on every card, *Choose* per pricing tier — counts once. Apart from that, one action appears at most twice on a screen, both copies in the same words to the same address; three read as three actions. A sticky copy's behaviour is `ui-patterns` → `reference/forms-and-mutations.md` → *A sticky action bar on a phone never doubles or covers what it repeats*.
 
-## Text emphasis spends a size step and a colour step before weight
+## Inside a group, ink ranks before weight
 
-**Default it corrects:** hierarchy carried by font size alone — the heading huge, the metadata too small to read — or by weight, bold standing in for rank.
-**Rule:** rank text with a type-size step and a colour (ink) step (primary · secondary · tertiary); add a weight change (regular · emphasis) only where those two can't carry it. A minor detail (an updated time) is a smaller size and a lighter colour step. On a coloured surface the quieter ink comes from that surface's own ramp — the page's grey reads muddy there. Below-regular weights are for large display type only; to quiet small text, lower its ink.
-**Check:** the artboard's emphasis comes from a small fixed set of size steps and inks, with weights counted last — the system's set where one exists, else at most three inks and two weights — and no line is smaller than the scale's small step to look secondary.
+**Default it corrects:** half the row in bold, or the metadata too small to read.
+**Rule:** titles, headings and a row's name take the weight their role carries in the scale; the rest of a row, a card or a form ranks by ink (primary, secondary), then a size step, at regular weight. A state that calls for action may be semibold in its own ink. On a coloured surface the quieter ink comes from that surface's own ramp — the page's grey reads muddy there. To quiet small text, lower its ink, never its weight below regular.
+**Check:** a group has one semibold name and at most one semibold state, and no line is smaller than the scale's small step to look secondary.
 
 ## Emphasis comes from quieting the competitors
 
 **Default it corrects:** making the target louder — bigger, brighter, another colour — when it fails to stand out, until everything shouts.
-**Rule:** when the important thing still doesn't lead, lower the ink or size, then the weight, of what competes with it — inactive nav items, a sidebar's own background (let it sit on the page instead).
+**Rule:** when the important thing still doesn't lead, lower the ink or size, then the weight, of what competes with it — inactive nav items, secondary cells, a second button.
 **Check:** squint at the artboard or blur the screenshot: the element named first in the pass's step 3 is the first thing that surfaces.
 
 ## A flat section is strengthened by structure, not volume
@@ -38,21 +38,21 @@
 
 ## A heading's size follows its job, not its tag
 
-**Default it corrects:** an `h1` "Settings" or an `h2` "Billing" drawn at display size because of its level, when in an app screen it acts as a label and the content below is the point.
-**Rule:** choose the tag for the outline and the size for the rank. Where the content names itself, the title can stay in the markup and leave the screen visually.
+**Default it corrects:** an `h2` "Billing" inside a page drawn at title size because of its level, when it labels the rows below it.
+**Rule:** choose the tag for the outline and the size for the rank: the screen's own title takes the title step, and a heading inside it the section step.
 On a page that sells or explains, the hero headline fits the first screen: `typography` → `reference/spacing-and-sizing.md` → *Headline fit*.
-**Check:** a section title is never the loudest thing in its section unless reading it is the task.
+**Check:** one line on the screen is at the title step; on a phone led by a key figure, that figure is, and the title takes the section step.
 
 ## A section heading reads as a heading
 
 **Default it corrects:** a section heading drawn as a small grey label at the size and ink of the metadata, so the sections run together and the screen has one size for everything.
-**Rule:** the screen uses the sizes of the repo's own scale, with a clear step between each; a repo with no scale gets four or five (as a start: page title, section heading, item main text, secondary, meta; `typography` → `reference/spacing-and-sizing.md` holds a starting scale). A section heading that stays on screen sits a size step above its items' main text, or at that size with a weight and ink step, and it may still sit below the figure the section exists to show.
-**Check:** list the sizes the artboard uses by role; a size off the repo's scale (or, with no scale, more than five), two roles a pixel or two apart, or a section heading at the meta size and ink is the defect.
+**Rule:** the screen uses the sizes of the repo's own scale, with a clear step between each; a repo with no scale takes the design base's roles (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md` → *Values*). A section heading that stays on screen sits a size step above its items' main text, or at that size with a weight and ink step, and it may still sit below the figure the section exists to show.
+**Check:** list the sizes the artboard uses by role; a size off that scale, two roles a pixel or two apart that the scale doesn't name, or a section heading at the meta size and ink is the defect.
 
 ## Every text section on a page opens with a heading
 
 **Default it corrects:** a section of a page that starts straight into prose or a list, so a reader scanning the headings alone skips it; on the strong pages of taste-skill's study, 82% of text sections open with one.
-**Rule:** each section of a page that carries text opens with a heading that states its point, so the headings read in order summarise the page. A screen whose content names itself keeps the exception in *A heading's size follows its job*.
+**Rule:** each section of a page that carries text opens with a heading that states its point, so the headings read in order summarise the page.
 **Check:** read only the headings, in order; a text section with none, or a heading that names a topic without a point, is the defect.
 
 ## Every group has one main item

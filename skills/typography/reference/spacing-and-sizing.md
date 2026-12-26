@@ -1,43 +1,21 @@
 <!-- *Display sizes* and *Headline fit* are technique adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/craft.md`, `references/gate.md`, `references/system.md`, `references/layout-v4.md`, MIT © 2026 Leonxlnx. *Paragraph breaks* and the button-trim paragraph in *Text trimming with text-box* are adapted from `pbakaus/impeccable` (main, sha ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f), Apache-2.0. -->
 # Spacing and sizing
 
-A starting type scale, the heading mapping, line-height for wrapping text and text trimming. The scale's steps are `design-system`'s typography rule; use this one only where the project has none.
+Where the type scale lives, the heading mapping, line-height for wrapping text and text trimming.
 
 ## Type scale
 
-Pick an existing scale or define one. Tailwind's `text-xs` through `text-9xl`, each pairing a size with a line height, is a solid ready-made choice.
-
-A starting point for a product interface, named by role:
-
-```css
-:root {
-  --text-caption: 0.8125rem;
-  --text-body: 1rem;
-  --text-heading: 1.125rem;
-  --text-title: 1.5rem;
-  --text-display: 2.25rem;
-}
-```
-
-| Role | Size | Line-height | Weight |
-| --- | --- | --- | --- |
-| Display | `2.25rem` (36px) | `1.1` | `600` |
-| Title | `1.5rem` (24px) | `1.2` | `600` |
-| Heading | `1.125rem` (18px) | `1.3` | `600` |
-| Body | `1rem` (16px) | `1.5` | `400` |
-| Caption | `0.8125rem` (13px) | `1.4` | `400` |
-
-Emphasis within a role spends a colour step or a size step first, as `composition` → `reference/hierarchy.md` orders it. Where those cannot carry it, one weight step up (`400` → `500`) is the last lever.
+The project's scale, else the design base's (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md` → *Values*): each role a bundle of size, line-height and weight, with a wide and a phone value.
 
 ## Heading hierarchy
 
 ```css
-h1 { font-size: var(--text-display); }
-h2 { font-size: var(--text-title); }
-h3 { font-size: var(--text-heading); }
+h1 { font-size: var(--text-title); }
+h2 { font-size: var(--text-section); }
+h3 { font-size: var(--text-body); }
 ```
 
-In Tailwind, centralize the per-level classes in a component or `@layer base` rather than repeating them inline. The tag is for the outline and the size is for the rank: an app screen's `h1` that acts as a label does not take the display step (`composition` → `reference/hierarchy.md`).
+In Tailwind, centralize the per-level classes in a component or `@layer base` rather than repeating them inline. The tag is for the outline and the size is for the rank: an app screen has one title, and its `h1` takes that step (`composition` → `reference/hierarchy.md`).
 
 ## Line-height for wrapping text
 

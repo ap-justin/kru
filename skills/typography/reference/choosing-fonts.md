@@ -1,6 +1,6 @@
 # Choosing fonts
 
-`Display` and `Text` cuts, fallback stacks for a type change and the file format to serve. Which faces a design picks, and the faces by role, are `composition` → `reference/text.md` (*Choosing type*) and `design-system`'s typography rule.
+`Display` and `Text` cuts, fallback stacks for a type change and the file format to serve. The face a design draws in comes from the repo's system, else the design base (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md`); faces by role are `design-system`'s typography rule.
 
 ## Display and Text cuts
 

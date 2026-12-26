@@ -9,13 +9,7 @@
 
 **Default it corrects:** one gap for everything — a `gap` or `space-y` on a parent whose children are themselves groups, so the label sits as close to the previous field as to its own box, and the list reads as a flat run of equals.
 **Instances that recur:** a section heading equidistant from the section above and the content below (it belongs to what follows, so more space above than below); list items spaced at the text's own line-height, so a wrapped item reads as two; a meta row where the date sits as close to the next card's title as to its own; a button cluster the same distance from the field above as the buttons are from each other; card-internal padding equal to or larger than the gutter between cards. The compact form case is `ui-patterns` → `reference/forms-and-mutations.md`.
-**Check:** for each node, measure the smallest gap to a sibling and the largest gap inside it. Sibling gap ≤ internal gap is the defect, horizontal and vertical alike, and under twice it still reads as one run: 8px inside a group wants 16px or more between groups.
-
-## Separate with space first, then a background step, then a border
-
-**Default it corrects:** a border on every card, a divider under every row and an outline on the panel holding them — separation drawn three times, so the lines out-shout the content. Or a background change *and* a border on the same edge, when either alone separates.
-**Rule:** more space is the cheapest separator and adds no UI. Next, a background one step apart. Next, a shadow on a surface that already differs from the page. A border comes last.
-**Check:** every border on the artboard does a job neither spacing nor a background step already does. Where two separators stack on one edge, cut one.
+**Check:** for each node, measure the smallest gap to a sibling and the largest gap inside it. Sibling gap ≤ internal gap is the defect, horizontal and vertical alike, and under twice it still reads as one run: 8px inside a group wants 16px or more between groups. Cells in aligned columns under headings, and a value at a group's trailing edge, are checked by their column instead.
 
 ## A group keeps an edge when its lines go
 
@@ -23,16 +17,10 @@
 **Rule:** a reader can draw a box around every group by eye. When a line goes, the group's edge comes from a surface or tint one step off the page, or from a gap around it at least twice the gaps inside it. A heading alone does not bound a group.
 **Check:** on the grayscale screenshot, trace each group on the frame; every group's edge is visible, and each traced box matches one group.
 
-## A row's parts sit within a reading width
-
-**Default it corrects:** a list row stretched to the frame, with its name at the left edge and its status, time or account pushed to the right edge, so a part sits closer to the next row's or column's item than to its own.
-**Rule:** a row's parts stay together inside a reading width set by their content, whatever the frame's width. A wide frame takes the extra room as a margin, a second column or a side panel, never as gaps inside the row. A grid of items keeps each item's parts nearer each other than the next item.
-**Check:** at the widest artboard, the largest gap inside each row is at most half the gap between rows, and every part sits nearer its own item than any other.
-
 ## Indent only for a nested level
 
 **Default it corrects:** a second line set under the text beside an icon or status glyph, a body set in from its heading, an error message set in under its warning icon, so the group has two left edges and reads as a level it isn't.
-**Rule:** every part of a group starts at the group's left edge. An indent marks a real nested level (a child item, a reply, a subtask) and nothing else. Under an icon, the second line returns to the icon's edge.
+**Rule:** every part of a group starts at the group's left edge. An indent marks a real nested level (a child item, a reply, a subtask) and nothing else. Under an icon, the second line returns to the icon's edge. A list row's leading picture or icon is a column of its own: the name, the second line and the hairline share the text's edge.
 **Check:** list each indent on the artboard with the nested level it marks; one with none is the defect.
 
 ## A container matches the group it contains
@@ -43,25 +31,13 @@
 ## An element takes the width its content needs
 
 **Default it corrects:** a login card at six grid columns, a settings form stretched across a 1400px canvas, a sidebar sized as a percentage that grows on wide screens and cramps on narrow ones.
-**Rule:** give a component a `max-width` and let it shrink only once the viewport is narrower than that; fixed-width sidebars sized to their contents, a fluid main area with its own inner layout. A narrow thing that looks lost in a wide layout is split into columns (the supporting text beside the form), never stretched. Each section sizes to its own content, whatever width the nav spans; where a section genuinely needs the room, it takes it.
+**Rule:** give a component a `max-width` and let it shrink only once the viewport is narrower than that; fixed-width sidebars sized to their contents, a fluid main area with its own inner layout. A narrow thing that looks lost in a wide layout is split into columns when it has something to put beside it (the supporting text beside the form), never stretched; a form alone in one centered column is fine. Each section sizes to its own content, whatever width the nav spans; where a section genuinely needs the room, it takes it.
 **Check:** at the widest artboard, no form, card or text block is wider than its content needs, and no element sized in percentages gets *narrower* as the viewport widens past a breakpoint.
 
 ## The primary audience's frame is drawn first
 
 **Default it corrects:** a wide layout drawn on a 1440 canvas and squeezed afterwards, so every narrow compromise is a patch.
 **Rule:** draw the frame the primary audience uses first — the ~400px frame for a public or consumer surface, the wide one for a desktop-first internal tool or a dense ops dashboard — then move to the other end and change only what felt compromised, before the canvas publishes.
-
-## Density is a decision, and roomy is the default
-
-**Default it corrects:** space added only until nothing looks broken, which leaves every gap at the minimum.
-**Rule:** start a step roomier than feels right and take space away — what looks generous on one element reads as enough in a full screen. Pack tight only where the job is seeing many things at once (a dashboard, a table), and say so in the artboard notes.
-**Check:** a dense artboard names its reason; any other artboard has room to lose a step before it looks cramped.
-
-## Narrow viewports compress large things faster than small ones
-
-**Default it corrects:** a heading-to-body ratio carried unchanged from desktop, so the phone headline is enormous; or padding defined relative to font size, so a small button looks zoomed out rather than small.
-**Rule:** sizes scale independently. Display type steps down further than body type does on a narrow frame; a large control gets disproportionately more padding and a small one disproportionately less.
-**Check:** the narrow artboard's display sizes step down further than its body size does.
 
 ## A fixed length inside a height-capped container is checked at its shortest height
 
@@ -85,7 +61,7 @@
 
 **Default it corrects:** the blank stretches readers name first when a page looks wrong — text in one half of a section and plain ground in the other, a gap between sections stretched to most of a screen, a footer or a lone heading padded to `100vh`, a row of pictures of different heights top-aligned over a hole, a screen of bare ground while a reveal waits to fire.
 **Rule:** every large empty area names what closes it: a picture with the type docked at its edge, a picture at the far side of the band, type large enough to span it, a step in ground tone. If nothing does, move the section's picture into it, make the main element larger, or take the space out. When text takes one half, the other holds the section's picture, a second column, a list or a figure; in the same study about one text section in a hundred leaves half the width empty. A section is sized to its content, and full-screen height belongs only to one that fills the screen. Content is in place on the first paint; an entrance moves what is already there.
-**Check:** no stretch taller than about half a screen holds nothing, no section leaves half its width to plain ground, and the first frame of every screen shows its words.
+**Check:** no stretch taller than about half a screen holds nothing, no section leaves half its width to plain ground (a centered single column, such as a form, is fine), and the first frame of every screen shows its words.
 
 ## Order on the page is order in the source
 
@@ -108,7 +84,7 @@
 ## Hidden content leaves a cue
 
 **Default it corrects:** a row of cards ending exactly at the container edge, which looks complete and is never scrolled; a collapsed section behind a bare "More".
-**Rule:** content off-screen or collapsed shows that it exists. A scroller lets the next item peek 16 to 32px past the edge (item width = `100%` + padding − gap − peek, with `scroll-padding` holding the snapped item on the content edge). A disclosure names what it holds: "Show 12 more results", not "More".
+**Rule:** content off-screen or collapsed shows that it exists. A scroller lets the next item peek 16 to 32px past the edge (item width = `100%` + padding − gap − peek, with `scroll-padding` holding the snapped item on the content edge); a row of capsules shows half of the next one. A disclosure names what it holds: "Show 12 more results", not "More".
 **Check:** at every artboard width, each scroller shows a sliver of its next item and each collapsed region names its contents.
 
 ## A truncated value has a way back the keyboard can take

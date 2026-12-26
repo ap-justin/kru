@@ -15,6 +15,7 @@ user-invocable: false
      - `reference/reporting.md` drops upstream's `better-interface` orchestrator line.
      - *A mark that carries its own ground fills its box*, its four *Before you finish* rows and the description's logo branch are team-added, with no upstream counterpart.
      - the separation count and the all-the-way-round border rule under *Shadows for elevation, borders for structure*, with their two *Before you finish* rows, are team-added.
+     - the shadow ring is only for a surface that floats (`references/design-base.md`), so upstream's card example and hover shadow are left out.
      re-sync: re-download the pinned folder from https://github.com/jakubkrehel/skills, diff against this copy, re-apply the adaptations above. -->
 
 # UI polish
@@ -27,7 +28,7 @@ The values below are exact, not ranges to approximate. An outline at `oklch(0 0 
 
 Keep the project's component library, tokens and density. A deliberate and consistent project convention, such as a style with no shadows, is a preference and not a finding. The same detail done two ways within the project is a finding. Where the project has a design system, its radius ladder, elevation levels and icon ladder are the values; the numbers here are what to use where it leaves one `UNSET`.
 
-Other owners on this team: text wrapping, font rendering, tabular numbers and text spacing are `typography`'s. Hit areas, keyboard support, ARIA and the reduced-motion requirement are `accessibility-review`'s. Grouping, section spacing, breakpoints and which depth a surface takes are `composition`'s and `design-system`'s (`reference/depth.md` draws a level; the elevation rule picks it). Colour steps and every contrast judgement are the design's, recorded as APCA Lc by the designer and never computed here. Transitions, enters and exits, icon swaps and every other animation are `motion`'s and `review-animations`'.
+Other owners on this team: text wrapping, font rendering, tabular numbers and text spacing are `typography`'s. Hit areas, keyboard support, ARIA and the reduced-motion requirement are `accessibility-review`'s. Grouping, section spacing, breakpoints and which depth a surface takes are `composition`'s and `design-system`'s (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md` draws the layers; the elevation rule picks one). Colour steps and every contrast judgement are the design's, recorded as APCA Lc by the designer and never computed here. Transitions, enters and exits, icon swaps and every other animation are `motion`'s and `review-animations`'.
 
 ## Outer radius equals inner radius plus padding
 
@@ -39,7 +40,7 @@ Where geometric centering looks off, nudge by eye. Give a button that has a labe
 
 ## Shadows for elevation, borders for structure
 
-Where a border exists only to create depth, replace it with layered transparent `box-shadow` values. Keep borders on dividers, separators, table cells and selected states, on Radix steps 6 to 8. Keep them on form inputs too, whose boundary stays visible at the Lc the design records for UI. The focus ring is the accent step 8 and `accessibility-review`'s to judge.
+On a surface that floats, where a border exists only to create depth, replace it with layered transparent `box-shadow` values. Keep borders on dividers, separators, table cells and selected states, on Radix steps 6 to 8. Keep them on form inputs too, whose boundary stays visible at the Lc the design records for UI. The focus ring is the accent step 8 and `accessibility-review`'s to judge.
 
 Forced-colors mode removes every `box-shadow`. Keep `border: 1px solid transparent` under a shadow ring so that mode still draws an edge. Recipes are in [reference/surfaces.md](reference/surfaces.md#shadow-recipes).
 

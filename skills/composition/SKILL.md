@@ -1,15 +1,15 @@
 ---
 name: composition
-description: "Composition — how a screen's parts relate (grouping, hierarchy, alignment, width) and the craft of choosing values (color, type, depth, finish). Load when drafting mockups (designer), laying out a screen in code (UI builders), or checking layout that reads flat or cluttered."
+description: "Composition — how a screen's parts relate (grouping, hierarchy, alignment, width) and the craft of choosing a palette and starting a first draft. Load when drafting mockups (designer), laying out a screen in code (UI builders), or checking layout that reads flat or cluttered."
 user-invocable: false
 ---
 
-A token file says which gaps, inks and weights exist. It never says which gap goes *between* two things and which goes *inside* one, so a screen built entirely on-system can still read as one undifferentiated stack. This skill carries that half — the **relations** between values — and, for the turns where values are being chosen at all, the craft of choosing them.
+A token file says which gaps, inks and weights exist. It never says which gap goes *between* two things and which goes *inside* one, so a screen built entirely on-system can still read as one undifferentiated stack. This skill carries that half — the **relations** between values. The values themselves come from the repo's system, then from the design base (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md`): type, spacing, corners, heights, surfaces, shadows and density, with a recipe per kind of screen.
 
 Two kinds of file, and the kind decides who loads it:
 
 - **Relations** hold on any token file, so they bind every screen, every seat that composes one, every turn.
-- **Values** are craft for the **designer's** work — choosing a palette, a type set or a shadow when drafting mockups or a system-change preview. Where a settled system exists in the repo, its token file answers every value question in engineering and these files stay closed; a value it lacks is a **named gap**, never one picked from here.
+- **Values** are craft for the **designer's** work — choosing a palette and starting a first draft. Where a settled system exists in the repo, its token file answers every value question in engineering and these files stay closed; a value it lacks is a **named gap**, never one picked from here.
 
 ## The index
 
@@ -17,11 +17,9 @@ Two kinds of file, and the kind decides who loads it:
 |---|---|
 | lay out any screen, section or card — draft a mockup, build one, check one | `reference/layout.md` · `reference/hierarchy.md` · `reference/text.md` |
 | place a photo, an icon at a new size, a screenshot, a user upload, text over an image | `reference/media.md` |
-| draft visual directions from nothing — where to start, personality, what to leave undrawn on a page or an app screen (designer) | `reference/directions.md` |
+| start a first draft from nothing, or draw several versions of one piece — where to start, what to leave undrawn on a page or an app screen (designer) | `reference/directions.md` |
 | choose colours: a palette, a ramp, greys, colour on colour | `reference/color.md` |
-| choose depth: shadows, raised and inset surfaces, layering | `reference/depth.md` |
-| choose type: faces, a scale, line-height, tracking | `reference/text.md` → *Choosing type*; the exact values are `typography`'s |
-| add finish to a plain but correct direction | `reference/directions.md` → *Finish* |
+| choose type, spacing, corners, heights, surfaces or shadows | `${CLAUDE_PLUGIN_ROOT}/references/design-base.md` |
 
 ## The pass
 

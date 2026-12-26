@@ -62,7 +62,7 @@ sys.exit(bad)
 check_versions() {
   local v bad=0 pv mv
   v=$(tr -d '[:space:]' < VERSION)
-  [[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "VERSION is not semver: $v"; bad=1; }
+  [[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?$ ]] || { echo "VERSION is not semver: $v"; bad=1; }
   [ "$(sed -n '1s/^# Roster — v//p' ROSTER.md)" = "$v" ] || { echo "ROSTER.md header != $v"; bad=1; }
   pv=$(jq -r .version .claude-plugin/plugin.json)
   [ "$pv" = "$v" ] || { echo "plugin.json version $pv != $v"; bad=1; }

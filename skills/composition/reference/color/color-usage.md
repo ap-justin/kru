@@ -16,7 +16,7 @@ a { color: var(--color-accent-text); }
 .section-title { color: var(--color-text-primary); }
 ```
 
-The rule runs both ways. A color must not be *absent* where its meaning occurs. If the accent means interactive, an interactive element rendered neutral is just as misleading.
+The rule runs both ways. A color must not be *absent* where its meaning occurs. Interactive elements that aren't the main action may stay neutral: their shape says they can be pressed.
 
 ## Use tokens in their role
 
@@ -45,7 +45,7 @@ The role inventory in `skills/design-system/audit.md` (token naming) is the list
 <button class="bg-accent-solid text-text-on-accent">Export</button>
 ```
 
-Selected states may use the accent on the glyph and label. An active tab or a checked segment is state, not emphasis.
+A selected state may use the accent on the glyph and label, as a phone's current tab does: that is state, not emphasis. A checked segment stays neutral, on a raised surface.
 
 ## Gradients
 

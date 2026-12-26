@@ -93,7 +93,7 @@ Stars, arrows and carets carry uneven visual weight. Fix the `viewBox` or path i
 
 ## Shadow recipes
 
-Which separation a surface takes (border, fill step, shadow) is the design system's elevation level. These are the values for a shadow ring where the level calls for one and the system has not set it. How a level's light and two-part shadow are drawn is `composition` → `reference/depth.md`.
+Which separation a surface takes (border, fill step, shadow) is the design system's elevation level. These are the values for a shadow ring where the level calls for one and the system has not set it. Which surfaces take a shadow at all is the design base's rule (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md` → *Rules*): only what floats.
 
 ### Light mode
 
@@ -105,10 +105,6 @@ Three layers. The first acts as a 1px ring, the second adds lift and the third a
     0px 0px 0px 1px oklch(0 0 0 / 0.06),
     0px 1px 2px -1px oklch(0 0 0 / 0.06),
     0px 2px 4px 0px oklch(0 0 0 / 0.04);
-  --shadow-border-hover:
-    0px 0px 0px 1px oklch(0 0 0 / 0.08),
-    0px 1px 2px -1px oklch(0 0 0 / 0.08),
-    0px 2px 4px 0px oklch(0 0 0 / 0.06);
 }
 ```
 
@@ -119,26 +115,18 @@ Depth shadows vanish on dark backgrounds, so dark mode keeps one white ring:
 ```css
 /* Redefine under the project's dark selector */
 --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
---shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.13);
 ```
 
 ### Usage
 
 ```css
-.card {
+.menu {
   border: 1px solid transparent; /* forced-colors mode drops box-shadow and paints this border */
   box-shadow: var(--shadow-border);
-  transition-property: box-shadow;
-  transition-duration: 150ms;
-  transition-timing-function: ease-out;
-}
-
-.card:hover {
-  box-shadow: var(--shadow-border-hover);
 }
 ```
 
-The transparent border keeps the box the same size as the border it replaces. Wrap the hover rule in `@media (hover: hover)`, and take the duration and easing from the design's named transition where it has one.
+The transparent border keeps the box the same size as the border it replaces.
 
 ## Image outlines
 
