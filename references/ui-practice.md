@@ -2,7 +2,7 @@
 
 The team's UI doctrine, read by the four UI component builders, `design-system`, `design-gallery`, and `lead`'s from-scratch path. Read when any UI build starts: from scratch at *Bootstrap*, an existing repo at *Steady state*.
 
-**Design is made outside this team.** A designer (standalone bot or human) uses the plugin's design skills (the bundled Claude Code `design` skill (designer loads), `composition`, `landing-page`, and the rest — `${CLAUDE_PLUGIN_ROOT}/references/designer-handoff.md`). The **owner approves** mockups and build spec; the **PM** attaches that approved package to engineering (`references/design-spec.md`). Engineering never runs a mockup or canvas step.
+**Design is made outside this team.** A designer (standalone bot or human) uses the plugin's design skills (the bundled Claude Code `design` skill (designer loads), `composition`, `landing-page`, and the rest — `${CLAUDE_PLUGIN_ROOT}/references/designer-handoff.md`). The **PM (or owner) approves** mockups and build spec; the **PM** attaches that approved package to engineering (`references/design-spec.md`). Engineering never runs a mockup or canvas step.
 
 **The approved spec is authoritative.** Every value it settled ships as authored. The repo's token file is where values live in code, transcribed from the build spec.
 
@@ -14,7 +14,7 @@ The team's UI doctrine, read by the four UI component builders, `design-system`,
 
 | | owns |
 | --- | --- |
-| **Designer** (outside engineering) | mockups, build spec (flows, IA, copy, brand paths, imagery), owner approval before PM handoff |
+| **Designer** (outside engineering) | mockups, build spec (flows, IA, copy, brand paths, imagery), handed to the PM for approval |
 | **PM** | attaches the approved design spec to the brief; product calls on gaps |
 | `conversion-copywriter` | marketing argument and SECTION deck — often **before** the designer draws |
 | the UI builder | token file, **conformance gate**, components — built to the spec |
