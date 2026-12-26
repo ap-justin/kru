@@ -172,9 +172,10 @@ Status lines ("Sarah joined the conversation"), date dividers ("Today"), and
 labeled separators are `Marker`, not a `Separator` plus a centered span.
 
 - `variant`: `default` (plain row), `separator` (centered label with rules on
-  each side), `border` (bottom-bordered row). Use `default` with a wider gap
-  above it; the other two draw a line (`ui-patterns` →
-  `reference/lists-and-rows.md` → *A rule between neighbours needs a reason spacing can't give*).
+  each side), `border` (bottom-bordered row). Use `default`; the other two draw
+  a line (`ui-patterns` → `reference/lists-and-rows.md` → *A rule between neighbours needs a reason spacing can't give*).
+- A date or section label gets a wider gap above it. A status line keeps the
+  thread's own gap.
 - `MarkerIcon` holds a leading icon; `MarkerContent` holds the label.
 
 **Incorrect:**
@@ -243,7 +244,8 @@ steps, sources, file reads) is a `TraceLine` in a `Trace`, not a hand-rolled
   default `Marker` after that message, with the wider gap below it, not
   above, because it belongs to the turn it follows. Give it a Button that
   calls `setMessages` with the messages up to and including it. See
-  /docs/ai-elements/base/checkpoint.
+  /docs/ai-elements/base/checkpoint, and leave out the `variant="separator"`
+  its example uses.
 - A folder of files is nested `Collapsible`s, one folder per row, and a file is
   a `Button`. See /docs/ai-elements/base/file-tree. A single file the assistant
   read is still a `TraceLine`.
