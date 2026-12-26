@@ -12,7 +12,7 @@ Defaults when nothing is named, each because it is the cheapest thing to expand 
 - **Seven type roles**, each with a wide and a phone size (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md` → *Values*).
 - **A 4px base**, the five ladders separate from step one.
 - **2 elevation levels**, content and floating, and the bundle each binds.
-- **3 durations × 3 easings**, and the named transitions binding them.
+- **One named transition per row of the design base's *Motion* table** (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md`), with a closing time where the row has one, and the durations and easings those transitions bind.
 
 ## What lands
 

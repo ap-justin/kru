@@ -1,8 +1,9 @@
 <!-- vendored from `emilkowalski/skills` (main, sha 82d613b20ae1ef6e8c1951232d8f8edabf784f95) → `skills/choreograph/RECIPES.md`,
      MIT © Emil Kowalski (`../LICENSE-emilkowalski`). Kru edits, keep on re-sync: the link to its parent file; the curves
      mapped to `motion`'s tokens (`ease` → `--ease-out`, `[0.25, 1, 0.5, 1]` → `[0.23, 1, 0.32, 1]`, the draw curve →
-     `--ease-in-out`); the step swap's `bounce: 0` spring → a tween; `useRef` given its initial value; bounce held to
-     `motion`'s 0.1–0.3. -->
+     `--ease-move`); the step swap's `bounce: 0` spring → a tween; `useRef` given its initial value; bounce held to
+     `motion`'s: 0, 0.2 after a flick, 0.3 at most on a playful surface.
+     The chip list's move and the step swap's curve follow the design base, a removed chip leaves in `motion`'s 150ms, and both view swaps wait to be asked for. -->
 # Choreography Recipes
 
 Copy-ready patterns for the relationships in [choreography.md](choreography.md). The values are starting points, so tune them on a recording.
@@ -102,8 +103,12 @@ Siblings close the gap *while* the removed item fades, not after.
       <motion.li
         key={chip.id}
         layout
-        exit={{ opacity: 0, scale: 0.95 }}
-        transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+        exit={{
+          opacity: 0,
+          scale: 0.95,
+          transition: { duration: 0.15, ease: [0.15, 0.05, 0.25, 1] },
+        }}
+        transition={{ duration: 0.5, ease: [0.15, 0.05, 0.25, 1] }}
       >
         {chip.label}
       </motion.li>
@@ -115,6 +120,8 @@ Siblings close the gap *while* the removed item fades, not after.
 Without a library: before running the exit, read the element's offset, set `position: absolute` with that `top`/`left` on it (the parent needs `position: relative`), then animate it out. Animate the siblings with FLIP or let them reflow.
 
 ## Together: crossfade views in a resizing container
+
+Only where the approved spec asks for the swap to animate; otherwise the new view is there at once.
 
 The container's height and the content swap are one object: same duration, same easing family.
 
@@ -160,9 +167,11 @@ const fadeDuration = useMemo(() => {
 
 - The height uses a strong `ease-out`, and the content uses a lighter curve from the same family, so the swap stays visible without falling out of sync.
 - `key` on the child is what tells `AnimatePresence` a view left. A missing key is the first thing to check when an exit doesn't play.
-- If the container is part of a larger component (a drawer), bring that component's own open duration in line with this one so the whole thing feels like one entity.
+- If the container is part of a larger component (a drawer), give this recipe that component's own duration (a drawer's `500ms`) so the whole thing feels like one entity.
 
 ## Direction-aware steps
+
+Only where the approved spec asks for the swap to animate; otherwise the new view is there at once.
 
 ```tsx
 const [[step, direction], setStep] = useState([0, 0]);
@@ -174,7 +183,7 @@ const variants = {
   exit: (d: number) => ({ x: `${-110 * d}%`, opacity: 0 }),
 };
 
-<MotionConfig transition={{ duration: 0.3, ease: [0.77, 0, 0.175, 1] }}>
+<MotionConfig transition={{ duration: 0.3, ease: [0.15, 0.05, 0.25, 1] }}>
   <AnimatePresence mode="popLayout" initial={false} custom={direction}>
     <motion.div
       key={step}
@@ -199,11 +208,11 @@ For small containers or similar views, swap the 110% slide for a crossfade with 
 
 ```css
 .square {
-  animation: draw 0.6s var(--ease-in-out) forwards;
+  animation: draw 0.6s var(--ease-move) forwards;
 }
 
 .checkmark {
-  animation: draw 0.4s var(--ease-in-out) forwards;
+  animation: draw 0.4s var(--ease-move) forwards;
   animation-delay: 0.5s; /* just before the square's 0.6s ends */
 }
 
@@ -220,7 +229,7 @@ With `pathLength="100"` on both paths, `stroke-dasharray: 100; stroke-dashoffset
 
 1. Render the active view twice. Copy A animates only the **enter**. Copy B is `position: absolute`, sits at `opacity: 0`, and only becomes visible while **exiting**: its exit is a keyframe that starts at `opacity: 1` and fades out.
 2. Give the exiting copy its own transform depending on where the container is going. Scale it up if the next state is larger and down if it's smaller, with `scaleX` pulling it toward the center when the container narrows so it doesn't bleed out of the edges.
-3. With a handful of states, hardcode these values (and the spring bounce) per state pair, and pass them through `custom`. Smaller states get more bounce, within `motion`'s 0.1–0.3.
+3. With a handful of states, hardcode these values (and the spring bounce) per state pair, and pass them through `custom`. Smaller states get more bounce, up to 0.3 and only on a playful surface.
 
 ## Carry: steer a shared layout animation through its parent
 

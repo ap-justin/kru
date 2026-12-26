@@ -6,10 +6,10 @@ disable-model-invocation: true
 
 <!-- vendored from `emilkowalski/skills` (main, sha 82d613b) → `skills/improve-animations`.
      Emil Kowalski (Sonner, Vaul, animations.dev) — the reference source for web-animation craft;
-     no first-party animation source exists, so this authored pack is the legitimate backing.
+     the first-party source, Apple's guidelines, has no browser recipes, so this authored pack is the legitimate backing.
      User-invoked motion audit; the build-side pack rides ambiently with the UI component builders (`react-ui-builder`/`svelte-ui-builder`).
      **Local deviation:** `disable-model-invocation: true` — non-interactive default; the PM or lead `Read`s this file when the task names a motion roadmap (upstream is interactive).
-     **Local deviation:** `AUDIT.md` is adapted to `skills/motion/` (see the note at its top); re-apply after a re-sync.
+     **Local deviation:** `AUDIT.md` is adapted to `skills/motion/` (see the note at its top), and the stagger wording in the severity line and the dropdown times in `PLAN-TEMPLATE.md` follow the design base; re-apply after a re-sync.
      **Local deviation:** upstream's *Initial Response* greeting and its closing aiforui.dev docs link are dropped.
      Otherwise verbatim; re-sync: re-download from https://raw.githubusercontent.com/emilkowalski/skills/main/skills/improve-animations/.
      description trimmed locally — keep on re-sync. -->
@@ -86,7 +86,7 @@ Present vetted findings as one table, ordered by leverage (impact ÷ effort):
 | # | Severity | Category | Location | Finding | Fix summary |
 | --- | --- | --- | --- | --- | --- |
 
-Severity: **HIGH** = feel-breaking (wrong easing on UI, animation on keyboard/high-frequency actions, dropped frames, `scale(0)`); **MEDIUM** = noticeably off (wrong origin, non-interruptible dynamic UI, missing reduced-motion); **LOW** = polish (stagger, blur-masked crossfades, token consolidation).
+Severity: **HIGH** = feel-breaking (wrong easing on UI, animation on keyboard/high-frequency actions, dropped frames, `scale(0)`); **MEDIUM** = noticeably off (wrong origin, non-interruptible dynamic UI, missing reduced-motion); **LOW** = polish (a stagger nobody asked for, blur-masked crossfades, token consolidation).
 
 After the table, list up to 4 **missed opportunities** — places that don't animate but should (a jarring state change, a rare delight moment) — separately, since they're additive rather than corrective. If you found none, say so.
 

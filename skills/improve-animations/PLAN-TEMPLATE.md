@@ -29,9 +29,10 @@ configs, media queries. Never "use a nicer easing":
 ```css
 /* target */
 .dropdown {
-  transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
+  transition: transform 120ms var(--ease-out), opacity 120ms var(--ease-out); /* closing */
   transform-origin: var(--transform-origin);
 }
+.dropdown[data-open] { transition-duration: 180ms; }
 ```
 
 ## Repo conventions to follow

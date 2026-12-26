@@ -17,25 +17,29 @@ Recipes for interruptible transitions, press feedback, a shared spring, first-re
 ```css
 /* Good: clicking again mid-animation reverses smoothly */
 .drawer {
-  transform: translateX(-100%);
-  transition: opacity 150ms var(--ease-drawer);
-  opacity: 0;
+  opacity: 0; /* set `inert` while closed */
+  transition: opacity 150ms var(--ease-move);
 }
 .drawer.open {
-  transform: translateX(0);
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .drawer {
+    transform: translateX(-100%);
     transition-property: transform, opacity;
-    transition-duration: 280ms;
+    transition-duration: 350ms;
+  }
+
+  .drawer.open {
+    transform: translateX(0);
+    transition-duration: 500ms;
   }
 }
 
 /* Bad: closing mid-animation snaps */
 .drawer.open {
-  animation: slideIn 280ms var(--ease-drawer) forwards;
+  animation: slideIn 500ms var(--ease-move) forwards;
 }
 ```
 
@@ -59,7 +63,26 @@ Slow the animation in DevTools' Animations panel, then interrupt it at about 30%
 
 Keyframes stay right for what never reverses: spinners, a one-time entrance. A library's own mechanism comes first: Base UI's `data-starting-style` / `data-ending-style`, and Motion's `animate`, which continues from the current value.
 
+## A pressed fill
+
+```css
+.button {
+  transition: background-color 100ms ease-out;
+}
+
+.button:not(:disabled):active {
+  background-color: var(--button-pressed); /* the project's pressed fill */
+}
+```
+
+```tsx
+// Tailwind
+<button className="transition-[background-color] duration-100 ease-[ease-out] enabled:active:bg-(--button-pressed)">
+```
+
 ## Scale on press
+
+Only where the project's own system shrinks a pressed button; otherwise the pressed fill above is the whole answer.
 
 `--ease-out` is the project's strong ease-out token, `cubic-bezier(0.23, 1, 0.32, 1)` by default (see *Ease out, and move on a curve* in `SKILL.md`).
 
@@ -124,10 +147,10 @@ function Button({ static: isStatic, className, children, ...props }) {
 
 ## One transition for the surface
 
-`MotionConfig` sets the default transition for every `motion` element inside it. A child overrides it only where it differs, as a tab indicator on `--ease-in-out` does:
+`MotionConfig` sets the default transition for every `motion` element inside it. A child overrides it only where it differs, as a tab indicator on `ease` does, and as a dialog's `exit` does with `transition: { duration: 0.35, ease: [0.15, 0.05, 0.25, 1] }`:
 
 ```tsx
-<MotionConfig transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}>
+<MotionConfig transition={{ duration: 0.5, ease: [0.15, 0.05, 0.25, 1] }}>
   <Dialog />
 </MotionConfig>
 ```
@@ -192,7 +215,7 @@ That covers the OS-level change. An in-app toggle needs the same steps around it
 
 Animate a change the user made or a live event brought in. Anything else lands at once:
 
-- **A swapped result set.** A filter, search or page change replaces the rows. The user caused the swap, not each row, so the new set appears at once or with one fade on the container, never an entrance per row. A sort that keeps the same rows may move them ([layout-animation.md](layout-animation.md)).
+- **A swapped result set.** A filter, search or page change replaces the rows. The user caused the swap, not each row, so the new set appears at once, never with an entrance per row. A sort that keeps the same rows may move them ([layout-animation.md](layout-animation.md)).
 - **Rows a virtualized list mounts.** Each mount looks new to an entrance animation, so scrolling replays it on every row. Rows in a virtual list never enter.
 - **Repositioning.** An indicator or popover that moves because the window resized or the layout shifted snaps to its new place.
 - **A reset for a new run.** A progress bar going back to zero jumps there and never drains backwards. Suspend its transition, set the value, flush and restore, the same steps as the theme switch above.
@@ -226,9 +249,11 @@ A screen reader reads split digits one by one. Mark the animated spans `aria-hid
 
 ```css
 /* Good: a hover seen tens of times a day gets a minimal transition */
+.row {
+  transition: background-color 100ms ease-out;
+}
 .row:hover {
   background-color: var(--surface-hover);
-  transition: background-color 100ms ease;
 }
 
 /* Bad: every hover replays a full entrance */
@@ -245,15 +270,15 @@ The opacity fade runs for everyone, and movement, scale and blur join it only wi
 
 ```css
 .panel {
-  transition: opacity 150ms var(--ease-out);
+  transition: opacity 150ms var(--ease-move);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .panel {
     transition-property: opacity, translate, scale, filter;
-    transition-duration: 250ms;
+    transition-duration: 350ms; /* 500ms on the open state */
   }
 }
 ```
 
-In Tailwind, prefix movement, scale and blur utilities with `motion-safe:`. In Motion, wrap the app in `<MotionConfig reducedMotion="user">`. It turns off transform and layout animations under the preference and keeps opacity. Blur still runs there, so branch on `useReducedMotion()` where a recipe animates `filter`.
+In Tailwind, prefix movement, scale and blur utilities with `motion-safe:`. In Motion, wrap the app in `<MotionConfig reducedMotion="user">`. It turns off transform and layout animations under the preference and keeps opacity. The opacity keeps the component's own time, so pass `duration: reduce ? 0.15 : 0.5`, with `reduce` from `useReducedMotion()`, to reach the base's `150ms`. Blur still runs under the preference too, so branch on `useReducedMotion()` where a recipe animates `filter`.

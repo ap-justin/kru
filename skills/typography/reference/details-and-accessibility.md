@@ -20,7 +20,7 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   text-decoration-color: var(--link-underline);
-  transition: text-decoration-color 200ms ease-out;
+  transition: text-decoration-color 100ms ease-out;
 }
 
 a:hover {

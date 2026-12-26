@@ -9,8 +9,8 @@ Recipes for staged entrances and the exits that follow them. For interactive sta
 Content is visible at rest; an entrance only enhances it. Never ship `opacity: 0` waiting for a script or an observer to reveal it: if that fails, the content never shows.
 
 1. **Split** into semantic groups such as title, description and actions.
-2. **Stagger** the groups `30ms`–`80ms` apart, the gap varied by each group's importance rather than one fixed step ([choreography.md](choreography.md)).
-3. **Split a short display headline** into words, staggered `50ms` apart, where it should read word by word.
+2. **Stagger** the groups only where the brief or the design system asks for a staged entrance, `30ms`–`80ms` apart, the gap varied by each group's importance rather than one fixed step ([choreography.md](choreography.md)).
+3. **Split a short display headline** into words, staggered `50ms` apart, only where the brief or the design system asks for it to read word by word.
 4. **Combine** `opacity`, `blur` and `translateY` for each group's enter.
 
 ### Motion
@@ -91,7 +91,6 @@ A popover, dialog or element toggled from `display: none` has no previous style 
 
 [popover]:popover-open {
   opacity: 1;
-  transition-duration: 200ms;
 }
 
 @starting-style {
@@ -102,23 +101,26 @@ A popover, dialog or element toggled from `display: none` has no previous style 
 
 @media (prefers-reduced-motion: no-preference) {
   [popover] {
-    translate: 0 -12px;
-    transition-property: opacity, translate, display, overlay;
+    scale: 0.96;
+    transform-origin: top left; /* the trigger's side */
+    transition-property: opacity, scale, display, overlay;
+    transition-duration: 120ms;
   }
 
   [popover]:popover-open {
-    translate: 0 0;
+    scale: 1;
+    transition-duration: 180ms;
   }
 
   @starting-style {
     [popover]:popover-open {
-      translate: 0 12px;
+      scale: 0.96;
     }
   }
 }
 ```
 
-The closed state is the exit target, so it carries the `-12px` exit offset. A popover that opens upward flips both signs.
+The closed state is the exit target, so it carries the 96% scale. Under reduced motion only the `150ms` fade is left. A dialog takes the base's sheet and dialog row instead.
 
 `@starting-style` and discrete `display` transitions are Baseline 2024. `overlay` is Chromium only, and browsers without support show and hide instantly.
 
@@ -207,7 +209,7 @@ Slide fully out only where the destination carries meaning, such as a card retur
   exit={{
     opacity: 0,
     x: "-100%",
-    transition: { duration: 0.2, ease: [0.32, 0.72, 0, 1] },
+    transition: { duration: 0.35, ease: [0.15, 0.05, 0.25, 1] },
   }}
 >
   {content}

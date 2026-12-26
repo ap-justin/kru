@@ -55,7 +55,7 @@ A `layoutId` element runs its `initial` and `exit` during the move, and an opaci
 
 ### Tab indicator
 
-Render the indicator only inside the active tab and let the shared id carry it across. It moves on screen, so it takes `--ease-in-out`. The label sits above it:
+Render the indicator only inside the active tab and let the shared id carry it across. It is a small sliding part, so it takes `ease` over `300ms`. The label sits above it:
 
 ```tsx
 <div role="tablist">
@@ -72,7 +72,7 @@ Render the indicator only inside the active tab and let the shared id carry it a
         <motion.div
           className="absolute inset-0 rounded-xl bg-surface-active"
           layoutId="tab-indicator"
-          transition={{ duration: 0.25, ease: [0.77, 0, 0.175, 1] }}
+          transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
         />
       )}
       <span className="relative z-10">{tab}</span>
@@ -101,7 +101,7 @@ The popup takes no `initial` or `exit` props. Keep the project's dialog primitiv
 
 In `sync` both children take up space while they overlap, which is why two children in the same place need `popLayout`.
 
-A cross-fade between steps of one dialog uses `popLayout`, opacity and a small scale:
+A cross-fade between steps of one dialog, where the approved spec asks for one, uses `popLayout`, opacity and a small scale:
 
 ```tsx
 <AnimatePresence initial={false} mode="popLayout">

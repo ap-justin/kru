@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 <!-- vendored from `emilkowalski/skills` (main, sha 82d613b) → `skills/review-animations`.
      Emil Kowalski (Sonner, Vaul, animations.dev) — the reference source for web-animation craft;
-     no first-party animation source exists, so this authored pack is the legitimate backing.
+     the first-party source, Apple's guidelines, has no browser recipes, so this authored pack is the legitimate backing.
      User-invoked motion audit; the build-side pack rides ambiently with the UI component builders (`react-ui-builder`/`svelte-ui-builder`).
-     **Local deviation:** `STANDARDS.md` and the shorthand lines here are adapted to `skills/motion/` (see the note at the top of `STANDARDS.md`); re-apply after a re-sync.
+     **Local deviation:** `STANDARDS.md` and the shorthand lines here are adapted to `skills/motion/` (see the note at the top of `STANDARDS.md`), and the press, stagger, easing and duration lines follow the design base's *Motion* table; re-apply after a re-sync.
      **Local deviation:** upstream's *Initial Response* greeting and its closing aiforui.dev docs link are dropped; `../choreograph/SKILL.md`
      points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`, where Kru carries that skill; the Radix origin variable
      stays beside Base UI's in the table (upstream dropped it; `motion` still covers Radix).
@@ -32,9 +32,9 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 2. **Frequency-appropriate.** Match motion to how often it's seen. Keyboard-initiated and 100+/day actions get **no** animation. Tens/day gets reduced motion. Occasional gets standard. Rare/first-time can have delight.
 
-3. **Responsive easing.** Entering/exiting elements use `ease-out` or a strong custom curve. `ease-in` on UI is a block — it delays the moment the user watches most. Built-in CSS easings are too weak; expect custom cubic-beziers. Exception: Sonner-style toasts use 400ms `ease`.
+3. **Responsive easing.** Entering/exiting elements use `ease-out` or a strong custom curve. `ease-in` on UI is a block — it delays the moment the user watches most. Built-in CSS easings are too weak; expect custom cubic-beziers. Exceptions, from the design base: a toast, a small sliding part and an accordion take `ease`, and a color takes plain `ease-out`.
 
-4. **Sub-300ms UI.** UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions; anything else slower on a UI element needs justification or it's a finding. Per-element budgets live in [STANDARDS.md](STANDARDS.md).
+4. **UI at 300ms or less.** Modals, drawers, sheets, toasts and a row changing place are the documented exceptions; anything else slower on a UI element needs justification or it's a finding. The design base's *Motion* table (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md`) wins over every value here. Per-element budgets live in [STANDARDS.md](STANDARDS.md).
 
 5. **Origin & physical correctness.** Popovers/dropdowns/tooltips scale from their trigger (`transform-origin`), not center. Never animate from `scale(0)` — start from `scale(0.9–0.97)` + opacity (Modals are exempt — they stay centered.)
 
@@ -44,7 +44,7 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 8. **Accessibility.** `prefers-reduced-motion` is honored (gentler, not zero — keep opacity/color, drop movement). Hover animations are gated behind `@media (hover: hover) and (pointer: fine)`.
 
-9. **Asymmetric enter/exit.** Deliberate actions (a press, a hold, a destructive confirm) animate slower; system responses snap. Symmetric timing on a press-and-release or hold interaction is a finding.
+9. **Asymmetric enter/exit.** Deliberate actions (a hold, a destructive confirm) animate slower; system responses snap. Symmetric timing on a hold is a finding; a press that only changes a fill takes the base's `100ms` both ways.
 
 10. **Cohesion.** Motion matches the component's personality and the rest of the product — playful can be bouncier, a dashboard stays crisp. Mismatched personality, or a jarring crossfade where a subtle blur would bridge two states, is a finding. When unsure whether motion feels right, the strongest move is often to delete it.
 
@@ -54,9 +54,9 @@ Flag these on sight, hard:
 
 - `transition: all` (unbounded property animation)
 - `scale(0)` or pure-fade entrances with no initial transform (outside the reduced-motion variant)
-- `ease-in` on any UI interaction; weak built-in easing on a deliberate animation (Sonner-style toast `ease` excepted)
+- `ease-in` on any UI interaction; weak built-in easing on a deliberate animation (excepted: `ease` on a toast, a small sliding part or an accordion, and plain `ease-out` on a color)
 - Animation on a keyboard shortcut, command-palette toggle, or 100+/day action
-- UI duration > 300ms with no stated reason
+- UI duration > 300ms outside standard 4's exceptions, with no stated reason
 - `transform-origin: center` on a trigger-anchored popover/dropdown/tooltip
 - Keyframes on toasts, toggles, or anything added/triggered rapidly
 - Animating layout properties (`width`/`height`/`margin`/`padding`/`top`/`left`), except a measured-height accordion
@@ -64,8 +64,8 @@ Flag these on sight, hard:
 - Updating a CSS variable on a parent to drive a child transform (style recalc storm)
 - Missing `prefers-reduced-motion` handling on movement
 - Ungated `:hover` motion
-- Symmetric enter/exit timing on a press-and-release or hold interaction
-- Everything-at-once entrance where a 30–80ms stagger belongs (non-uniform, one entrance per container; see `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`)
+- Symmetric enter/exit timing on a hold interaction
+- A staggered entrance no brief or design system asks for; one that is asked for runs 30–80ms apart (non-uniform, one entrance per container; see `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`)
 
 ## Remedial Preference Hierarchy
 
@@ -78,7 +78,7 @@ When proposing fixes, prefer earlier moves over later ones:
 5. **Make it interruptible** — keyframes → transitions, or a spring for gesture-driven motion.
 6. **Move it to the GPU** — layout props → `transform`/`opacity`; shorthand before Motion 14.2 → upgrade or full `transform` string; WAAPI for programmatic CSS.
 7. **Asymmetric timing** — slow the deliberate phase, snap the response.
-8. **Polish** — blur to mask crossfades, stagger for groups, `@starting-style` for entry, spring for "alive" elements.
+8. **Polish** — blur to mask crossfades, `@starting-style` for entry, spring for "alive" elements.
 9. **Accessibility & cohesion** — add reduced-motion + hover gating; tune to match the component's personality.
 
 ## Required Output Format

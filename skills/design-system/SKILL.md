@@ -39,7 +39,7 @@ Those three are also the finding names — `audit.md`.
 **elevation** — *set:* the separation levels, each a **bundle** — border width, fill step, shadow — that a surface takes to sit above the one beneath it (content · floating, unless the product needs more). *Rule:* which level by nesting depth, and by whether the surface sits in the page's flow or over it — a card is in it, a popover is over it.
 **Default it corrects:** a shadow scale (`sm` → `2xl`) with nothing saying which surface takes which. Depth gets picked by eye, and border-versus-shadow — the same separation done two ways — lands one way on the card and the other on the popover, so the two never read as the same depth and neither can be retuned.
 
-**motion** — *set:* the durations, the easings, and the **named transitions** binding a duration to an easing for a purpose (state change · enter · exit · emphasis). *Rule:* which named transition by what is moving — a colour swap is not an entering overlay — and reduced-motion resolves once, inside the token.
+**motion** — *set:* the durations, the easings, and the **named transitions** binding a duration to an easing for a purpose (by default, one per row of the *Motion* table in `${CLAUDE_PLUGIN_ROOT}/references/design-base.md`). *Rule:* which named transition by what is moving — a colour swap is not an entering overlay — and reduced-motion resolves once, inside the token.
 **Default it corrects:** `transition: all 0.2s ease` written per component. It never becomes a token, so motion can't be retuned or audited, and `all` animates properties nobody intended.
 
 ### The parts — closed sets of components

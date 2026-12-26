@@ -1,6 +1,6 @@
 # Designer handoff — mockups, build spec, PM approval
 
-For the **designer** (standalone bot or human) using kru's design skills — the bundled Claude Code `design` skill (designer loads), `composition`, `design-system`, `design-gallery`, `landing-page`, `ux-principles`, `user-research`, `research-synthesis`, `ux-copy`, `ui-patterns`, `brand-marks`, `algorithmic-art`, gen-asset tooling (`scripts/asset/`), motion skills, and related references. The engineering lead does not run this workflow or dispatch design seats.
+For the **designer** (standalone bot or human) using kru's design skills — the bundled Claude Code `design` skill (designer loads), `composition`, `design-system`, `design-gallery`, `landing-page`, `ux-principles`, `user-research`, `research-synthesis`, `ux-copy`, `ui-patterns`, `brand-marks`, `algorithmic-art`, gen-asset tooling (`scripts/asset/`), and related references. The engineering lead does not run this workflow or dispatch design seats.
 
 <!-- *References are looked at, never remembered* is adapted from `emilkowalski/skills` (main, sha 82d613b) → `skills/ui-research/SKILL.md`, MIT © 2026 Emil Kowalski. -->
 
@@ -26,9 +26,9 @@ On any canvas, in a brownfield repo, draw with the repo's design system: its tok
 Sweep every frame for these before the final message:
 
 - **Slop** — a label that repeats what the control or picture already says, duplicated information, decoration that carries nothing, a span drawn as a control, a stray or empty element, invented placeholder wording.
-- **The base** — every frame measured against `${CLAUDE_PLUGIN_ROOT}/references/design-base.md`: its values, its rules, and the recipe for its kind of screen.
+- **The base** — every frame measured against `${CLAUDE_PLUGIN_ROOT}/references/design-base.md` (or the canvas's own `design-base` guide where it differs): its values, its rules, and the recipe for its kind of screen.
 - **The generic AI look** — the visual, type, layout and content defaults a model draws to "look designed", and a canvas that could be any product's: `${CLAUDE_PLUGIN_ROOT}/references/ai-tells-design.md`.
-- **The parts people notice** — stats, footers, graphics — get the best reference you can find and the real thing built: grouped, complete, illustrated. For a new screen, look before the first frame at how two or three strong products show the same job (on doop, `search_inspiration`; when it is not set up or finds nothing, open two or three named products' public pages with `view_website`) and note what each puts first; they inform the layout comparison below, and nothing is copied.
+- **The parts people notice** — stats, footers, graphics — get the best reference you can find and the real thing built: grouped, complete, illustrated. For a new screen, look before the first frame at how two or three strong products show the same job (on doop, `search_inspiration`; when the canvas carries the design base, or that search is not set up or finds nothing, open two or three named products' public pages with `view_website`) and note what each puts first; they inform the layout comparison below, and nothing is copied.
 - **References are looked at, never remembered** — a value or behaviour recalled from memory ("their menu opens in 150ms") is where to look, not a finding. For an interaction question, cover four kinds: two or three products known for this job, one from elsewhere with the same problem (the OS, a native app, a physical object), one open-source implementation for exact values and edge cases, and the WAI-ARIA APG pattern for keyboard and focus. Note each one's states, keys, motion and words, and how you know (measured with `getComputedStyle` or `document.getAnimations()`, read in source, documented, or seen). What everyone does is a convention to keep; where they split, follow the side whose constraint you share; take a detail's reason, not its look. End on one recommendation.
 - **Real data** — the main frames are drawn on the product's real records, and a list's rows together show every shape in the why list's data range, each designed to read as what it is (`${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md` → *What and why, before anything*).
 - **First read** — run `${CLAUDE_PLUGIN_ROOT}/skills/reflect-design/SKILL.md` step 1's structure measure and its first-read test on every frame, state frames (empty, error, loading, a sign-in step) included, before you call it drawn, not only in the final pass.
@@ -58,7 +58,7 @@ Invoke the bundled Claude Code `design` skill (designer loads) for artboards and
 - Marketing pages: draw around the **SECTION deck** from engineering's `conversion-copywriter` (via the PM) at real length, not placeholder copy.
 - **Research and IA:** load `user-research` / `research-synthesis` when the brief needs discovery; `ux-principles` for flow critique; `ux-copy` for microcopy that ships on product screens.
 - **Marks and imagery:** `brand-marks` for SVG marks and rasters; `scripts/asset/run.sh gen-asset` for generated or cutout assets; `algorithmic-art` for parametric hero art when that fits the brief.
-- **Motion:** check every row of a motion spec against `${CLAUDE_PLUGIN_ROOT}/skills/motion/SKILL.md` (`Read` it), and name the principle each row follows; reduced motion gets its own version of each row.
+- **Motion:** take each row of a motion spec from the base's *Motion* table, reduced motion included. The `motion` skill holds the build recipes and is the builder's to read; open it only for a movement the table has no row for.
 - **Coverage ledger** (`design-system.md` beside the token file): run `design-system` `audit` first, then element × state rows; report gaps as the builder's next slices, never as values you invent in the repo.
 
 Mockups on a doop canvas (a `/c/<id>` link): `${CLAUDE_PLUGIN_ROOT}/skills/doop/SKILL.md`.
@@ -67,7 +67,7 @@ Mockups on a doop canvas (a `/c/<id>` link): `${CLAUDE_PLUGIN_ROOT}/skills/doop/
 
 Where the repo names a library, the workflow above runs with these changes; the steps are in `${CLAUDE_PLUGIN_ROOT}/skills/doop/SKILL.md` → *A repo's component library*.
 
-- Screens are drawn in layers, and the part map ties each drawn element to a published component or lists it as an addition. A published component the repo has moved past is an addition with the reason "library out of date".
+- Screens are drawn in layers, except the standard controls of a canvas that carries the design base (the doop skill's *A canvas that carries the base*), and the part map ties each drawn element to a published component or lists it as an addition. A published component the repo has moved past is an addition with the reason "library out of date".
 - The final message of a screen run adds a drift note naming each such component and what differs.
 - The build spec's component rows name the repo's code: the library is a copy, and the builder reads the repo.
 

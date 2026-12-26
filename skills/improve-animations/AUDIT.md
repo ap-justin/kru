@@ -7,8 +7,12 @@ The eight audit categories, what to look for in each, and the exact target value
      hardware accelerated, motion.dev/docs/performance: never plan a `transform`-string rewrite); (2) `will-change` and Motion-library
      rules added from `skills/motion/` in categories 4, 5 and 6; (3) the Radix origin variable stays (upstream dropped it;
      `skills/motion/` still covers Radix); (4) category 5's first bullet keeps Kru's `filter` allowance; (5) `../choreograph/SKILL.md`
-     points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`; (6) the hover example moves a child, matching `motion`. The value set here is `motion`'s. -->
+     points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`; (6) the hover example moves a child, matching `motion`. The times and curves are
+     the design base's (`references/design-base.md` → *Motion*), then `motion`'s; the lines on press, stagger, tokens, springs, durations and
+     new views follow it. -->
 
+
+**The design base comes first.** `${CLAUDE_PLUGIN_ROOT}/references/design-base.md` → *Motion* sets the time and curve for everything in its table, and wins over the values below; a repo's own written values win over both.
 
 ## 1. Purpose & frequency
 
@@ -27,9 +31,9 @@ Hunt for: animations on keyboard-initiated actions, command palettes with open/c
 
 Decision order for easing:
 
-- Entering or exiting → **`ease-out`** (starts fast, feels responsive)
-- Moving / morphing on screen → **`ease-in-out`**
-- Hover / color change → **`ease`**
+- Entering or exiting → **`ease-out`** (starts fast, feels responsive); a sheet or dialog → **`--ease-move`** (below)
+- Moving / morphing on screen → **`--ease-move`** (below); a small sliding part or accordion → **`ease`**
+- Hover / color change → plain **`ease-out`**
 - Constant motion (marquee, progress) → **`linear`**
 - Default → **`ease-out`**
 
@@ -37,21 +41,24 @@ Decision order for easing:
 
 ```css
 --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* strong ease-out for UI */
---ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* strong ease-in-out for on-screen movement */
---ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* iOS-like drawer curve */
+--ease-move: cubic-bezier(0.15, 0.05, 0.25, 1);    /* sheets, dialogs and on-screen movement */
 ```
 
-Duration budgets — **UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions** (modals and drawers up to 500ms; Sonner-style toasts use 400ms `ease`):
+Duration budgets — **UI animations stay at 300ms or less. Modals, drawers, sheets, toasts and a row changing place are the documented exceptions** (modals and drawers up to 500ms; Sonner-style toasts use 400ms `ease`):
 
 | Element | Duration |
 | --- | --- |
-| Button press feedback | 100–160ms |
-| Tooltips, small popovers | 125–200ms |
-| Dropdowns, selects | 150–250ms |
-| Modals, drawers | 200–500ms |
+| Hover, press | 100ms |
+| Tooltips, popovers, dropdowns, selects | 180ms, closing in 120ms |
+| A small sliding part, an accordion | 300ms |
+| Modals, drawers, sheets | 500ms, closing in 350ms |
+| A row changing place | 500ms |
+| Toasts | 400ms, closing in 250ms, `ease` |
+| An icon swap | 200ms |
+| A new page or view, data replacing a skeleton | At once |
 | Marketing / explanatory | Can be longer |
 
-Hunt for: `ease-in` anywhere, bare `ease`/`linear` on entrances (Sonner-style toasts excepted), durations > 300ms on UI elements other than modals, drawers, sheets, and toasts, tooltip delay + animation on every tooltip in a toolbar (after the first, they should be instant).
+Hunt for: `ease-in` anywhere, bare `ease`/`linear` on entrances (toasts, small sliding parts and accordions excepted), durations > 300ms on UI elements other than modals, drawers, sheets, toasts and a row changing place, tooltip delay + animation on every tooltip in a toolbar (after the first, they should be instant).
 
 ## 3. Physicality & origin
 
@@ -62,7 +69,7 @@ Hunt for: `ease-in` anywhere, bare `ease`/`linear` on entrances (Sonner-style to
   .popover { transform-origin: var(--transform-origin); }                       /* Base UI */
   ```
   **Modals are exempt** — they appear centered; `transform-origin: center` is correct there. Do not report it.
-- **Press feedback**: `transform: scale(0.97)` on `:active` with `transition: transform 160ms var(--ease-out)`. Keep it subtle (0.95–0.98).
+- **Press feedback**: a fill change over 100ms on `:active`. A shrink (`scale(0.95–0.98)`) only where the project's system has one.
 
 Hunt for: `scale(0)`, pure-fade entrances with no initial transform, `transform-origin: center` (or none) on trigger-anchored elements, pressable elements with no press feedback.
 
@@ -72,8 +79,8 @@ CSS **transitions** retarget from the current state mid-animation; **keyframes**
 
 - Entry without JS: `@starting-style` (legacy fallback: a `data-mounted` attribute set in `useEffect`).
 - Gesture-driven motion should use springs — they carry velocity when interrupted.
-- Spring configs, Apple-style (recommended): `{ type: "spring", duration: 0.5, bounce: 0.2 }`. Keep bounce subtle (0.1–0.3); reserve visible bounce for drag-to-dismiss and playful moments.
-- **Asymmetric timing**: deliberate phases (press, hold, destructive confirm) animate slower; the system's response snaps. Symmetric timing on press-and-release is a finding.
+- Spring configs, Apple-style (recommended): `{ type: "spring", duration: 0.5, bounce: 0 }`. Use `bounce: 0.2` only after a flick; reserve visible bounce for drag-to-dismiss and playful moments.
+- **Asymmetric timing**: deliberate phases (hold, destructive confirm) animate slower; the system's response snaps. Symmetric timing on a hold is a finding; a press that only changes a fill takes the base's `100ms` both ways.
 
 - **Motion library**: an `AnimatePresence` whose mode fits where its children sit (`sync` different places, `wait` enter after exit, `popLayout` cross-fade in place) with a `key` on a swapping child; `initial={false}` on a state swap but never around an intentional entrance; one `layoutId` per shared pair, with no `initial`/`exit` on it.
 
@@ -95,7 +102,7 @@ Hunt for: `transition: all`, animated layout properties, Motion shorthand props 
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  .element { animation: fade 0.2s ease; } /* keep opacity/color, drop movement */
+  .element { animation: fade 150ms ease-out; } /* keep opacity/color, drop movement */
 }
 @keyframes fade { from { opacity: 0; } }
 @media (hover: hover) and (pointer: fine) {
@@ -113,16 +120,16 @@ Hunt for: movement with no `prefers-reduced-motion` handling, blur left running 
 
 - Motion should match the product's personality — playful can be bouncier, a dashboard stays crisp. Mismatched personality across components is a finding.
 - Curves and durations should live as shared tokens. Five hand-typed cubic-beziers that almost match is a consolidation finding.
-- Everything-at-once group entrances where a **30–80ms stagger** belongs. Stagger is decorative — it must never block interaction. For group entrances, follow `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md` (one entrance per container, non-uniform delays).
+- Staggered entrances no brief or design system asks for. One that is asked for runs **30–80ms** apart and must never block interaction. For group entrances, follow `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md` (one entrance per container, non-uniform delays).
 - A jarring crossfade that shows two overlapping states can be masked with subtle `filter: blur(2-4px)` during the transition.
 
-Hunt for: duplicated near-identical easings/durations, one bouncy component in a crisp app, list/grid entrances with no stagger, crossfades that visibly double-expose.
+Hunt for: duplicated near-identical easings/durations, one bouncy component in a crisp app, list or grid entrances with a stagger nobody asked for, crossfades that visibly double-expose.
 
 ## 8. Missed opportunities
 
 The additive category — places that don't animate but should:
 
-- State changes that teleport (content swaps, layout jumps) where a brief transition would prevent a jarring change.
+- State changes that teleport (an element inside a view that stays, a layout jump; never a new view or data replacing a skeleton) where a brief transition would prevent a jarring change.
 - Spatially-connected UI (a panel that appears from a trigger) with no motion explaining where it came from.
 - Rare, high-emotion moments (first-run, success, celebration) rendered with none of the delight budget they're allowed.
 - `translate` percentages (`translateY(100%)` = element's own height) and `clip-path: inset()` reveals as tools for these — no hardcoded pixel offsets.

@@ -10,24 +10,24 @@ Recipes for transition specificity, compositing hints, performance notes and loa
 ```css
 /* Good: only what changes */
 .button {
-  transition-property: scale, background-color;
-  transition-duration: 160ms;
-  transition-timing-function: var(--ease-out);
+  transition-property: background-color, color;
+  transition-duration: 100ms;
+  transition-timing-function: ease-out;
 }
 
 /* Bad: everything */
 .button {
-  transition: all 160ms var(--ease-out);
+  transition: all 100ms ease-out;
 }
 ```
 
 ```tsx
-// Tailwind's built-in `ease-out` is the weak `cubic-bezier(0,0,0.2,1)`, so these name the house curve
+// Tailwind's built-in `ease-out` is `cubic-bezier(0,0,0.2,1)`, so these name the CSS keyword
 // Good: explicit properties
-<button className="transition-[scale,background-color] duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)]">
+<button className="transition-[background-color,color] duration-100 ease-[ease-out]">
 
 // Bad: transition all
-<button className="transition-all duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)]">
+<button className="transition-all duration-100 ease-[ease-out]">
 ```
 
 In Tailwind 4, `transition-transform` covers `transform, translate, scale, rotate`, and in Tailwind 3 only `transform`. Use it when animating transforms alone. Mixing transform and other properties takes the bracket syntax, as in `transition-[scale,opacity,filter]`.
@@ -92,7 +92,7 @@ element.style.transform = `translateY(${distance}px)`;
 element.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], {
   duration: 1000,
   fill: 'forwards',
-  easing: 'cubic-bezier(0.77, 0, 0.175, 1)',
+  easing: 'cubic-bezier(0.15, 0.05, 0.25, 1)',
 });
 ```
 

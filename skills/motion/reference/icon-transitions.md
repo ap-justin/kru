@@ -24,7 +24,7 @@ function IconButton({ isActive, icon: Icon }) {
           initial={hidden}
           animate={shown}
           exit={hidden}
-          transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+          transition={{ duration: reduce ? 0.15 : 0.2, ease: [0.23, 1, 0.32, 1] }}
         >
           <Icon />
         </motion.span>
@@ -46,7 +46,7 @@ Both icons stay mounted in one grid cell, so enter and exit both animate and the
 const layer = cn(
   "[grid-area:1/1] transition-[opacity,filter,scale] duration-200",
   "ease-[cubic-bezier(0.23,1,0.32,1)]",
-  "motion-reduce:scale-100 motion-reduce:blur-[0px]"
+  "motion-reduce:scale-100 motion-reduce:blur-[0px] motion-reduce:duration-150"
 );
 const shown = "scale-100 opacity-100 blur-[0px]";
 const hidden = "scale-90 opacity-0 blur-[4px]";

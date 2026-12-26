@@ -9,8 +9,11 @@ The precise values, curves, and rules behind the review. Cite these in findings 
      theme-switch suppression) and the `will-change` containing-block note in *Performance*; (3) the Low Power Mode line in *Debugging*,
      adapted from `vercel-labs/web-interface-guidelines` (sha 434b7f9, MIT © 2025 Vercel Labs); (4) the Radix origin variable stays
      (upstream dropped it; `skills/motion/` still covers Radix); (5) the *Performance* first bullet keeps Kru's `filter` allowance;
-     (6) `../choreograph/SKILL.md` points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`; (7) the exit-focus line in *Accessibility*, adapted from `jakubkrehel/make-interfaces-feel-better` (sha 2a1d3af, MIT © 2026 Jakub Krehel); (8) the hover example moves a child and the stagger example keeps its hidden state in the keyframe, matching `motion`. The value set here is `motion`'s. -->
+     (6) `../choreograph/SKILL.md` points at `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`; (7) the exit-focus line in *Accessibility*, adapted from `jakubkrehel/make-interfaces-feel-better` (sha 2a1d3af, MIT © 2026 Jakub Krehel); (8) the hover example moves a child and the stagger example keeps its hidden state in the keyframe, matching `motion`. The times and curves are the design base's
+     (`references/design-base.md` → *Motion*), then `motion`'s; the lines on press, stagger, tokens, springs, durations and new views follow it. -->
 
+
+**The design base comes first.** `${CLAUDE_PLUGIN_ROOT}/references/design-base.md` → *Motion* sets the time and curve for everything in its table, and wins over the values below; a repo's own written values win over both. A missing press shrink or stagger is no finding.
 
 ## Should it animate? (frequency table)
 
@@ -28,9 +31,9 @@ Valid purposes for motion: spatial consistency, state indication, explanation, f
 ## Easing
 
 Decision order:
-- Entering or exiting → **`ease-out`** (starts fast, feels responsive)
-- Moving / morphing on screen → **`ease-in-out`**
-- Hover / color change → **`ease`**
+- Entering or exiting → **`ease-out`** (starts fast, feels responsive); a sheet or dialog → **`--ease-move`** (below)
+- Moving / morphing on screen → **`--ease-move`** (below); a small sliding part or accordion → **`ease`**
+- Hover / color change → plain **`ease-out`**
 - Constant motion (marquee, progress) → **`linear`**
 - Default → **`ease-out`**
 
@@ -40,8 +43,7 @@ Built-in CSS easings are too weak. Use strong custom curves:
 
 ```css
 --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* strong ease-out for UI */
---ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* strong ease-in-out for on-screen movement */
---ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* iOS-like drawer curve (Ionic) */
+--ease-move: cubic-bezier(0.15, 0.05, 0.25, 1);    /* sheets, dialogs and on-screen movement */
 ```
 
 Find curves at [easing.dev](https://easing.dev/) or [easings.co](https://easings.co/) — don't hand-roll from scratch.
@@ -50,13 +52,17 @@ Find curves at [easing.dev](https://easing.dev/) or [easings.co](https://easings
 
 | Element | Duration |
 | --- | --- |
-| Button press feedback | 100–160ms |
-| Tooltips, small popovers | 125–200ms |
-| Dropdowns, selects | 150–250ms |
-| Modals, drawers | 200–500ms |
+| Hover, press | 100ms |
+| Tooltips, popovers, dropdowns, selects | 180ms, closing in 120ms |
+| A small sliding part, an accordion | 300ms |
+| Modals, drawers, sheets | 500ms, closing in 350ms |
+| A row changing place | 500ms |
+| Toasts | 400ms, closing in 250ms, `ease` |
+| An icon swap | 200ms |
+| A new page or view, data replacing a skeleton | At once |
 | Marketing / explanatory | Can be longer |
 
-**Rule: UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions** (modals and drawers up to 500ms; toasts use Sonner's 400ms `ease`, see Cohesion). A 180ms dropdown feels more responsive than a 400ms one. Faster spinners make load feel faster (same actual time). Instant tooltips after the first (skip delay + animation) make a toolbar feel faster.
+**Rule: UI animations stay at 300ms or less. Modals, drawers, sheets, toasts and a row changing place are the documented exceptions** (modals and drawers up to 500ms; toasts use Sonner's 400ms `ease`, see Cohesion). A 180ms dropdown feels more responsive than a 400ms one. Faster spinners make load feel faster (same actual time). Instant tooltips after the first (skip delay + animation) make a toolbar feel faster.
 
 ## Physicality
 
@@ -67,7 +73,7 @@ Find curves at [easing.dev](https://easing.dev/) or [easings.co](https://easings
   .popover { transform-origin: var(--transform-origin); }                       /* Base UI */
   ```
   **Modals are exempt** — they appear centered in the viewport, keep `transform-origin: center`.
-- **Button press feedback.** `transform: scale(0.97)` on `:active`, `transition: transform 160ms var(--ease-out)`. Subtle (0.95–0.98). Applies to any pressable element.
+- **Button press feedback.** A fill change over 100ms on `:active`. A shrink (`scale(0.95–0.98)`) only where the project's system has one.
 
 ## Springs
 
@@ -75,13 +81,13 @@ Feel natural because they simulate physics; no fixed duration — they settle on
 
 ```js
 // Apple-style (easier to reason about) — recommended
-{ type: "spring", duration: 0.5, bounce: 0.2 }
+{ type: "spring", duration: 0.5, bounce: 0 }
 
 // Traditional physics (more control)
 { type: "spring", mass: 1, stiffness: 100, damping: 10 }
 ```
 
-Keep bounce subtle (0.1–0.3); avoid bounce in most UI — reserve for drag-to-dismiss and playful interactions. Springs maintain velocity when interrupted (keyframes restart from zero), so they're ideal for gestures users may reverse mid-motion.
+Bounce is 0, or 0.2 after a flick; avoid bounce in most UI — reserve for drag-to-dismiss and playful interactions. Springs maintain velocity when interrupted (keyframes restart from zero), so they're ideal for gestures users may reverse mid-motion.
 
 Mouse interactions: interpolate with `useSpring` rather than tying value directly to mouse position (direct = artificial, no momentum). Only do this when the motion is decorative.
 
@@ -111,7 +117,7 @@ Legacy fallback: `useEffect(() => setMounted(true), [])` + `data-mounted` attrib
 
 ## Asymmetric timing
 
-Slow where the user is deciding, fast where the system responds.
+Slow where the user is deciding, fast where the system responds. A press that only changes a fill takes the base's `100ms` both ways.
 
 ```css
 .overlay { transition: clip-path 200ms var(--ease-out); }            /* release: fast */
@@ -132,7 +138,7 @@ Slow where the user is deciding, fast where the system responds.
 - **WAAPI** gives JS control with CSS performance (hardware-accelerated, interruptible, no library):
   ```js
   element.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }],
-    { duration: 1000, fill: 'forwards', easing: 'cubic-bezier(0.77, 0, 0.175, 1)' });
+    { duration: 1000, fill: 'forwards', easing: 'cubic-bezier(0.15, 0.05, 0.25, 1)' });
   ```
 
 ## Transforms & clip-path
@@ -165,7 +171,7 @@ When a crossfade shows two overlapping states despite tuning easing/duration, ad
 
 ## Stagger
 
-Stagger group entrances; 30–80ms between items. Longer delays feel slow. Stagger is decorative — never block interaction while it plays. For group entrances, follow `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md` (one entrance per container, non-uniform delays).
+A group entrance is staggered only where the brief or design system asks for it, 30–80ms between items. Longer delays feel slow. Stagger is decorative — never block interaction while it plays. For group entrances, follow `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md` (one entrance per container, non-uniform delays).
 
 ```css
 .item { animation: fadeIn 300ms var(--ease-out) both; } /* hidden state in the keyframe, never the base rule */
@@ -178,7 +184,7 @@ Stagger group entrances; 30–80ms between items. Longer delays feel slow. Stagg
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  .element { animation: fade 0.2s ease; } /* keep opacity/color, drop transform-based motion */
+  .element { animation: fade 150ms ease-out; } /* keep opacity/color, drop transform-based motion */
 }
 @keyframes fade { from { opacity: 0; } }
 @media (hover: hover) and (pointer: fine) {

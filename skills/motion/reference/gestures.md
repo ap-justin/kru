@@ -3,7 +3,8 @@
      `pick-ui-library` pointer is dropped (not carried) and `animation-performance` → `performance.md`. Snap rows (with their
      tighter `dragElastic: 0.05`) and the velocity and friction recipes stay in `drag.md`. Kru edits, keep on re-sync: the flick
      threshold is `drag.md`'s 0.11 px/ms, the floating-drawer curve is `--ease-out`, hit targets defer to
-     `accessibility-review`, and a swipe-dismissed element keeps a close button. -->
+     `accessibility-review`, and a swipe-dismissed element keeps a close button.
+     Bounce is 0, or 0.2 after a flick; the sheet curve is the design base's, not Vaul's. -->
 # Gesture-driven UI
 
 How to build gestures that feel physical. A gesture is direct manipulation: while the finger is down, the UI is the finger; the moment it lifts, physics takes over. Every rule below follows from that split.
@@ -36,7 +37,7 @@ Is the pointer currently down?
 
 - **Custom drags finish with a spring, seeded with the gesture's velocity.** The element should leave the finger at the speed it was moving. A fixed-duration ease here makes every fling land identically, which reads as fake.
 - **Dismiss on distance OR velocity.** Passing a distance threshold ([drag.md](drag.md#gesture-physics)) dismisses, but so does a fast flick over a short distance. In Motion, read both from `onDragEnd`'s `info.offset` and `info.velocity`. Distance-only thresholds make flicks feel ignored.
-- **Bounce belongs only at the end of a drag.** A drag applies force — like throwing a ball at a wall — so a slight bounce on release feels physical. The same element closed by a button press gets **zero** bounce: no force was applied. Keep bounce at 0.1–0.3, and remember bounce scales inversely with element size (smaller elements need more bounce to read the same).
+- **Bounce belongs only at the end of a drag.** A drag applies force — like throwing a ball at a wall — so a slight bounce on release feels physical. The same element closed by a button press gets **zero** bounce: no force was applied. Bounce is `0.2` after a flick and `0` after a slow release.
 - **Snap-back is fast.** If the gesture doesn't pass the threshold, return quickly with the spring — a slow snap-back feels like the UI is disagreeing with the user in slow motion.
 
 ## Interruptibility is non-negotiable
@@ -67,7 +68,7 @@ const y = useMotionValue(0);
   dragMomentum={false}
   onDragEnd={(e, info) => {
     if (info.offset.y > threshold || info.velocity.y > 110 /* px/s: drag.md's 0.11 px/ms */) dismiss();
-    else animate(y, 0, { type: 'spring', duration: 0.5, bounce: 0.2, velocity: info.velocity.y });
+    else animate(y, 0, { type: 'spring', duration: 0.5, bounce: 0, velocity: info.velocity.y });
   }}
 />
 ```
@@ -76,7 +77,7 @@ const y = useMotionValue(0);
 
 ## Sheets without springs: the iOS sheet curve
 
-Base UI's Drawer is unstyled, so its motion is yours to write. Use the curve Vaul uses to mimic the iOS sheet with pure CSS: `cubic-bezier(0.32, 0.72, 0, 1)` over **500ms**. The curve is extremely steep at the start — that's what lets a 500ms duration still feel snappy while landing with a spring-like gentle settle. Three rules for it:
+Base UI's Drawer is unstyled, so its motion is yours to write. Use the base's sheet curve, `cubic-bezier(0.15, 0.05, 0.25, 1)` over **500ms**, closing in **350ms**: a browser curve fitted to the system spring without bounce, so it starts at once and settles gently. Three rules for it:
 
 - A **small floating drawer** (not touching the screen edge) should override to ~200ms — the 500ms iOS timing only reads right on a full-width edge-attached sheet:
   ```css

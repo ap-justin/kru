@@ -6,10 +6,11 @@ user-invocable: false
 
 <!-- vendored from `emilkowalski/skills` (main, sha 82d613b) → `skills/find-animation-opportunities`.
      Emil Kowalski (Sonner, Vaul, animations.dev) — the reference source for web-animation craft;
-     no first-party animation source exists, so this authored pack is the legitimate backing.
+     the first-party source, Apple's guidelines, has no browser recipes, so this authored pack is the legitimate backing.
      Carried ambiently by the UI component builders (`react-ui-builder`/`svelte-ui-builder`) — build-side motion craft.
      Kept verbatim; re-sync: re-download from https://raw.githubusercontent.com/emilkowalski/skills/main/skills/find-animation-opportunities/.
-     description trimmed locally — keep on re-sync. Also local, keep on re-sync: the *Initial Response* greeting and the
+     description trimmed locally — keep on re-sync. Also local, keep on re-sync: the press, stagger, token, spring, duration and
+     new-view lines follow the design base's *Motion* table; the *Initial Response* greeting and the
      closing docs link are dropped, the choreograph link points at `motion`'s copy, and the Radix origin variable stays
      beside Base UI's (upstream dropped it; `motion` still covers Radix). -->
 
@@ -49,7 +50,7 @@ Keyboard-initiated actions (command palettes, shortcuts, focus jumps) are a disq
 
 The answer must be one of these, named explicitly:
 
-- **Feedback** — confirming the interface heard the user (press scale, hold-to-confirm fill)
+- **Feedback** — confirming the interface heard the user (pressed fill, hold-to-confirm fill)
 - **Spatial consistency** — showing where something came from or went (toast enters and exits the same edge; panel grows from its trigger)
 - **State indication** — making a state change legible (morphing button, expanding accordion)
 - **Preventing a jarring change** — content that teleports, appears, or vanishes with no bridge
@@ -60,14 +61,17 @@ The answer must be one of these, named explicitly:
 
 ### 3. Speed — can it stay inside budget?
 
-The suggestion must work within the standard budgets (UI under 300ms; modals, drawers, sheets, and toasts are the documented exceptions):
+The suggestion must work within these budgets. They are the design base's, whose times and curves win over the ones in this file (`${CLAUDE_PLUGIN_ROOT}/references/design-base.md` → *Motion*). UI stays at 300ms or less (modals, drawers, sheets, toasts and a row changing place are the documented exceptions):
 
 | Element | Duration |
 | --- | --- |
-| Press feedback | 100–160ms |
-| Tooltips, small popovers | 125–200ms |
-| Dropdowns, selects | 150–250ms |
-| Modals, drawers | 200–500ms |
+| Hover, press | 100ms |
+| A small sliding part: a switch, a segment, a chevron; an accordion | 300ms |
+| Tooltips, popovers, dropdowns, selects | 180ms, closing in 120ms |
+| Modals, drawers, sheets | 500ms, closing in 350ms |
+| A row changing place | 500ms |
+| An icon swap | 200ms |
+| Toasts | 400ms, closing in 250ms |
 | Marketing / explanatory | Can be longer |
 
 If the moment only "works" as a slow, showy animation, it fails the gate.
@@ -81,11 +85,11 @@ Decoration on functional, information-dense UI hinders. A decorative mouse-track
 Sweep for these seams — each is a known class of genuine opportunity:
 
 **Feedback gaps**
-- Pressable elements with no `:active` state → `transform: scale(0.97)` with `transition: transform 160ms var(--ease-out)` (subtle: 0.95–0.98)
+- Pressable elements with no `:active` state → a pressed fill over 100ms
 - Destructive actions confirmed with a plain click where a hold-to-confirm fill would prevent slips → `clip-path: inset(0 100% 0 0)` overlay, 2s linear on press, 200ms `var(--ease-out)` snap-back on release
 
 **Teleporting state**
-- Content that swaps, appears, or vanishes instantly (conditional renders, route content, expanding sections) → fade/scale entrances from `scale(0.95–0.97)` + `opacity: 0`, `ease-out`, never `scale(0)`; `@starting-style` for entry without JS
+- An element that appears or vanishes instantly inside a view that stays (a conditional render) → fade/scale entrances from `scale(0.95–0.97)` + `opacity: 0`, `ease-out`, never `scale(0)`; `@starting-style` for entry without JS. Route content, a new view and data replacing a skeleton appear at once and are not candidates
 - Accordions/collapses that snap open → height + opacity transition
 - List items added/removed with no bridge (and the list isn't high-frequency) → enter/exit transitions; CSS transitions, not keyframes, so rapid triggers retarget smoothly
 
@@ -93,13 +97,13 @@ Sweep for these seams — each is a known class of genuine opportunity:
 - Panels, popovers, menus that appear with no connection to their trigger → scale in with `transform-origin` at the trigger (Radix: `var(--radix-popover-content-transform-origin)`; Base UI: `var(--transform-origin)`); modals are exempt — they stay centered
 
 **Group entrances**
-- A grid or list that pops in all at once on a page users see occasionally → 30–80ms stagger, non-uniform, one entrance per container (see `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`); decorative, must never block interaction
+- A grid or list on a rarely seen page whose brief or design system asks for a staged entrance → 30–80ms stagger, non-uniform, one entrance per container (see `${CLAUDE_PLUGIN_ROOT}/skills/motion/reference/choreography.md`); decorative, must never block interaction
 
 **Gesture seams**
-- Draggable/swipeable elements that snap with no physics → springs (`{ type: "spring", duration: 0.5, bounce: 0.2 }`, bounce 0.1–0.3), velocity-based dismissal (`Math.abs(distance)/elapsedMs > ~0.11`), rubber-banding at boundaries instead of hard stops
+- Draggable/swipeable elements that snap with no physics → springs (`{ type: "spring", duration: 0.5, bounce: 0 }`, `bounce: 0.2` after a flick), velocity-based dismissal (`Math.abs(distance)/elapsedMs > ~0.11`), rubber-banding at boundaries instead of hard stops
 
 **The delight budget**
-- Rare, high-emotion moments rendered flat — first-run, empty states, success/completion, celebration. These are the only places bounce, stagger generosity, or a longer beat are welcome.
+- Rare, high-emotion moments rendered flat — first-run, empty states, success/completion, celebration. These are the only places where bounce or a longer beat is welcome, and a stagger still appears only where the brief or design system asks for one.
 
 Useful sweeps: grep for conditional renders with no transition (`{isOpen &&`, `display: none` toggles), `onClick` handlers on elements with no `:active`/transition styles, `details`/accordion markup, drag handlers, `.map(` renders of entering lists, empty-state and success components.
 
@@ -119,9 +123,9 @@ One row per surviving suggestion, ordered by leverage:
 | # | Location | Today | Purpose | Frequency | Suggested motion |
 | --- | --- | --- | --- | --- | --- |
 | 1 | `Toast.tsx:41` | New toasts appear instantly | Preventing a jarring change | Occasional | Enter via `@starting-style`: `opacity: 0; translateY(100%)` → settled, `transition: 400ms ease`, exit same edge |
-| 2 | `Button.tsx:18` | No press feedback | Feedback | Tens/day | `:active { transform: scale(0.97) }`, `transition: transform 160ms var(--ease-out)` — subtle enough for the frequency tier |
+| 2 | `Button.tsx:18` | No press feedback | Feedback | Tens/day | `:active` pressed fill, `transition: background-color 100ms ease-out` — subtle enough for the frequency tier |
 
-Every "Suggested motion" cell carries exact values — the curve, the duration, the properties — pulled from these tokens (`--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`), never approximated. Prefer `transform` and `opacity`; `clip-path` (hold-to-confirm) and measured height (accordions) are the documented exceptions; include reduced-motion handling (gentler, not zero) and `@media (hover: hover) and (pointer: fine)` gating when the suggestion involves hover.
+Every "Suggested motion" cell carries exact values — the curve, the duration, the properties — pulled from these tokens (`--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-move: cubic-bezier(0.15, 0.05, 0.25, 1)`, plain `ease` for a toast, an accordion or a small sliding part, plain `ease-out` for a color), never approximated. Prefer `transform` and `opacity`; `clip-path` (hold-to-confirm) and measured height (accordions) are the documented exceptions; include reduced-motion handling (gentler, not zero) and `@media (hover: hover) and (pointer: fine)` gating when the suggestion involves hover.
 
 ### Part 2 — Rejected candidates
 

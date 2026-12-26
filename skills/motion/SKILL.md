@@ -6,7 +6,8 @@ user-invocable: false
 
 <!-- vendored from `jakubkrehel/skills` (main, sha 0a657eaee0c43cbc6ec32ccb92abe9a946c972a6) → `skills/better-motion/`, adapted, with
      three sections of `emilkowalski/skills` (main, sha 82d613b) → `skills/emil-design-eng/`: two upstreams, one value set (Emil Kowalski's,
-     as `skills/review-animations/STANDARDS.md` states it).
+     as `skills/review-animations/STANDARDS.md` states it), under `references/design-base.md` → *Motion*, whose times and curves
+     win. Its table replaces the duration rows and two of the curves; the press shrink is out and a stagger needs asking for.
      Base: `jakubkrehel/skills` → `skills/better-motion/`, MIT © 2026 Jakub Krehel
        (`LICENSE` in this directory, verbatim). SKILL.md and every reference file (`reference/`: `transitions`, `enter-exit`,
        `layout-animation`, `icon-transitions`, `drag`, `performance`, `slow-motion`, `reporting`) come from it, adapted.
@@ -19,7 +20,7 @@ user-invocable: false
        the audit side keeps them in `review-animations/STANDARDS.md`.
      TEAM-ADAPTED, not verbatim:
      - one value set, Emil's: every upstream value that differed is rewritten to it — press scale and its duration, enter-from
-       scale, easing (the three custom curves and the `ease-out` / `ease-in-out` decision), durations, springs (bounce only for
+       scale, easing (the custom curves and the easing decision), durations, springs (bounce only for
        drag and playful surfaces; a tween everywhere else), stagger, and a control used all day (no animation, not close-only).
        Neither author cites measurements, so the tie went to the set `review-animations`, `improve-animations` and
        `find-animation-opportunities` already review against.
@@ -44,11 +45,15 @@ user-invocable: false
 
 This skill decides whether an element should move and gives the values and recipes for when it should. It covers transitions, springs, enters and exits, icon swaps, shared layout animation, animated height, drag, clip-path and performance.
 
+## The design base sets the values
+
+`${CLAUDE_PLUGIN_ROOT}/references/design-base.md` → *Motion* gives the time and curve for everything in its table. Those win over every value in this skill, its reference files and the three animation skills beside it: read a recipe here for how to build the movement, and put the base's time and curve in it. A repo's own written motion values win over both.
+
 ## Less motion, exact values
 
 The first question is whether to animate at all, and the answer is often no. Add motion where the request asks for it or a principle here calls for it. Removing an animation is a valid fix.
 
-The values come in two kinds. The press scale for new work, the stagger range and the spring bounce are exact. The duration, scale and distance tables are starting points for desktop web. Adjust them by eye for the element's size and the distance it travels. Full-screen transitions on mobile run longer and travel farther.
+The values come in two kinds. The base's table and the stagger range are exact. The scale and distance tables are starting points for desktop web. Adjust them by eye for the element's size and the distance it travels.
 
 Keep the project's motion library, tokens and curves, and match its motion language wherever no principle here gives a value. A deliberate and consistent project convention is a preference and not a finding. That covers a value too, so a project that presses to `0.95` on every button keeps it. The same detail done two ways within the project is a finding.
 
@@ -77,35 +82,30 @@ Drive interactive state changes with CSS transitions or a motion library's sprin
 
 ## Duration follows size
 
-Small elements move fast and large ones take longer. UI animations stay under `300ms`, except modals, drawers, sheets and toasts:
+The base's table has the times; these are the ones it leaves out:
 
 | Element | Enter |
 | --- | --- |
-| Button press feedback | `100ms`–`160ms` |
-| Tooltips and small popovers | `125ms`–`200ms` |
-| Dropdowns, menus and selects | `150ms`–`250ms` |
-| Modals, drawers and panels | `200ms`–`500ms`; a small floating drawer stays near `200ms` |
-| Toasts | `400ms` with `ease`, as Sonner does |
+| A small floating drawer | `200ms` |
 | Marketing and explanatory motion | Can be longer |
 
-An exit runs shorter than its enter, so a dropdown that opens in `250ms` closes in `150ms`. A `180ms` dropdown feels more responsive than a `400ms` one.
+Outside the base's table, an exit runs about a third shorter than its enter.
 
 ## Ease out, and move on a curve
 
 | The element | Easing |
 | --- | --- |
-| Enters or exits | `ease-out`, except a toast, which takes `ease` |
-| Moves or morphs on screen | `ease-in-out` |
-| A hover or color change | `ease` |
+| Enters or exits | `ease-out`, except a sheet or dialog (next row) and a toast, which takes `ease` |
+| Moves or morphs on screen, or is a sheet or dialog opening or closing | `--ease-move`; a small sliding part or an accordion takes `ease` |
+| A hover or color change | plain `ease-out` |
 | Constant motion such as a marquee, a progress bar or a spinner | `linear` |
 | Anything else | `ease-out` |
 
-Never `ease-in` on UI. It starts slow, which delays the moment the user watches most. The built-in CSS easings are too weak for deliberate motion, so keep three custom curves as the project's tokens, extending the ones it already has:
+Never `ease-in` on UI. It starts slow, which delays the moment the user watches most. The built-in CSS easings are too weak for deliberate motion, so keep two custom curves as the project's tokens, extending the ones it already has:
 
 ```css
---ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* enters, exits, state changes */
---ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* on-screen movement */
---ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);   /* drawers and sheets */
+--ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* menus and other small enters and exits */
+--ease-move: cubic-bezier(0.15, 0.05, 0.25, 1);   /* sheets, dialogs and on-screen movement */
 ```
 
 Motion takes the same curves as `ease: [0.23, 1, 0.32, 1]`. A color or opacity change never takes a spring, since nobody can see the difference. Find a curve at [easing.dev](https://easing.dev/) or [easings.co](https://easings.co/) and never hand-roll one.
@@ -114,7 +114,7 @@ Motion takes the same curves as `ease: [0.23, 1, 0.32, 1]`. A color or opacity c
 
 A spring imitates a physical object and keeps its velocity when interrupted, so it fits a drag, a gesture the user can reverse mid-flight and a playful surface. Everything else, including a sheet opening, a tab indicator and an icon swap, takes a tween with the curve above.
 
-Write a spring as `{ type: "spring", duration: 0.4, bounce: 0.1 }`. Motion's duration-based spring bounces by default, so always state the bounce. It stays between `0.1` and `0.3`, reserved for drag and playful surfaces, and most UI has none.
+Write a spring as `{ type: "spring", duration: 0.5, bounce: 0 }`. Motion's duration-based spring bounces by default, so always state the bounce. It is `0`, or `0.2` when the release carried a flick; only a playful surface goes to `0.3`.
 
 Where one surface shares a transition, set it once on `MotionConfig` and leave `transition` off the children. See [transitions.md](reference/transitions.md#one-transition-for-the-surface).
 
@@ -133,23 +133,23 @@ Travel only far enough to show direction:
 | Movement | Distance |
 | --- | --- |
 | A text swap | `4px` |
-| A page transition | `8px` |
-| Dropdowns, tooltips and most elements | `8px`–`32px` |
+| A page transition the brief or design system asks for | `8px` |
+| Most elements; a menu, popover or tooltip grows in place instead | `8px`–`32px` |
 | Sheets and side panels | Up to `70%` of their own width or height |
 
-A dropdown moves away from its trigger, a panel enters from the side it was opened from and a tab indicator travels between the two tabs. Prefer `translateY(100%)` over a pixel offset where the element should travel its own height.
+A dropdown grows from its trigger, a panel enters from the side it was opened from and a tab indicator travels between the two tabs. Prefer `translateY(100%)` over a pixel offset where the element should travel its own height.
 
-## Press scales to 0.97
+## A press changes the fill
 
-A pressed button scales to `0.97` over `160ms` with `ease-out`, and a disabled one never scales. An existing project's value in `0.95` to `0.98` is left alone. Give the button an opt-out where the motion would distract, through the component's existing variant API or a `static` prop. See [recipes for CSS, Tailwind and Motion](reference/transitions.md#scale-on-press).
+A pressed control takes its pressed fill over `100ms` and keeps its size; a disabled one doesn't react. Where the project's own system shrinks a pressed button, keep its value and give the button an opt-out where the motion would distract, through the component's existing variant API or a `static` prop. Recipes for the fill, and for a project that shrinks: [transitions.md](reference/transitions.md#a-pressed-fill).
 
-## Stagger infrequent entrances by 30ms to 80ms
+## Stagger only an entrance that was asked for
 
-Where sequence communicates hierarchy in a staged entrance, split the content into semantic chunks such as title, description and actions. Stagger them `30ms` to `80ms` apart, each entering with opacity, `4px` of blur and `12px` of `translateY` over `250ms` with `ease-out`. Longer delays make the interface feel slow. Never stagger routine interactions, and never block interaction while a stagger plays. See [enter-exit.md](reference/enter-exit.md). Where several elements move on one event, give each a role, animate one entrance per container and vary the delays; see [choreography.md](reference/choreography.md).
+Content is there when the page is. Where the brief or the design system asks for a staged entrance, stagger semantic chunks `30ms` to `80ms` apart, as [enter-exit.md](reference/enter-exit.md) shows, and never block interaction while it plays. Where several elements move on one event, give each a role and animate one entrance per container; see [choreography.md](reference/choreography.md).
 
 ## Exits are shorter and smaller than enters
 
-Exit with opacity, `4px` of blur and a fixed `-12px` `translateY` over `150ms` with `ease-out`, never the full container height. Slide fully out only where the destination carries meaning, such as a drawer closing. Remove the element instantly where motion adds no information. See [enter-exit.md](reference/enter-exit.md#exit-animations).
+Anything in the base's table closes as its row says; a row with one time uses it both ways. Anything else exits with opacity, `4px` of blur and a fixed `-12px` `translateY` over `150ms` with `ease-out`, never the full container height. Slide fully out only where the destination carries meaning, such as a drawer closing. Remove the element instantly where motion adds no information. See [enter-exit.md](reference/enter-exit.md#exit-animations).
 
 ## Skip state animations on first render
 
@@ -157,9 +157,9 @@ Set `initial={false}` on an `AnimatePresence` that wraps a state swap, so the de
 
 ## Cross-fade contextual icons with exact values
 
-Where an icon swaps on an infrequent state change, such as play to pause or copy to copied, cross-fade it. Scale runs `0.9` to `1`, opacity `0` to `1` and blur `4px` to `0px`, over `200ms` with `ease-out`. Without a motion library, keep both icons in the DOM and cross-fade them with the same values.
+Where an icon swaps on an infrequent state change, such as play to pause or copy to copied, cross-fade it. Scale runs `0.9` to `1`, opacity `0` to `1` and blur `4px` to `0px`, with the base's time and curve.
 
-A tab's icon swap and the actions a row reveals on hover fall under **How often it is seen decides whether it moves**. Both recipes are in [icon-transitions.md](reference/icon-transitions.md). A number or word changing in place: [transitions.md](reference/transitions.md#changing-numbers-and-words).
+A tab's icon swap and the actions a row reveals on hover fall under **How often it is seen decides whether it moves**. The recipes, with and without a motion library, are in [icon-transitions.md](reference/icon-transitions.md). A number or word changing in place: [transitions.md](reference/transitions.md#changing-numbers-and-words).
 
 ## One layoutId per shared element
 
@@ -233,18 +233,19 @@ Speed hides flaws. Replay every animation you built or changed at a tenth of its
 | --- | --- |
 | `transition-all` or `transition: all` | Name the changing properties |
 | `animation:` set on `:hover`, `.open` or another toggled class | A transition on the same properties |
-| `ease-in` on a UI element | `ease-out`, or `ease-in-out` for on-screen movement |
-| A duration over `300ms` on a UI element other than a modal, drawer, sheet or toast | `150ms`–`250ms` |
-| `active:scale-90`, `scale-95` or `whileTap` below `0.95`, in a project with no single press value | `0.97` |
+| `ease-in` on a UI element | `ease-out`, or `--ease-move` for on-screen movement |
+| A duration that differs from the base's row, in a project with no consistent value of its own | The base's time and curve |
+| An `:active` or `whileTap` scale in a project whose system doesn't set one | A fill change over `100ms` |
 | `:active` scale with no `:disabled` exclusion | `:not(:disabled):active`, or `enabled:active:` on an element that is never a link |
 | An animation on a keyboard action, or on a menu opened all day | Remove it |
-| A `bounce` outside `0.1`–`0.3`, or a spring on anything but a drag or a playful surface | A tween with the curve above |
+| A `bounce` above `0.3`, or above `0` with no flick or playful surface, or a spring on anything but a drag or a playful surface | `bounce: 0` on a drag release; elsewhere a tween with the curve above |
 | A spring on a transition that changes only color or opacity | `ease-out` with a duration |
 | `scale(0)`, or an enter from a `scale` below `0.9` | `0.95`–`0.97` with `opacity: 0` |
 | A modal or panel entering from a `scale` below `0.97` | `0.97` |
 | A popup anchored to a trigger with no `transform-origin`, or `origin-center` | The library's origin variable |
-| An exit with the same duration and distance as its enter | `150ms` and a fixed `12px` |
-| A stagger over `80ms` between product-UI items, or none on a staged entrance | `30ms`–`80ms` |
+| An exit as long as its enter, unless the base's row has one time | The base's closing time, and `12px` where it travels |
+| A stagger the brief or the design system doesn't ask for | Everything arrives at once |
+| A stagger it does ask for, over `80ms` between product-UI items | `30ms`–`80ms` |
 | `opacity: 0` in a base rule that only an `animation` reveals | Hidden state in the `from` keyframe, `animation-fill-mode: both` |
 | `translate`, `filter`, `motion.*`, `m.*` or an entrance or exit `scale` with no `prefers-reduced-motion`, `motion-safe:`, `MotionConfig` or global guard | Gate it and cross-fade opacity under reduced motion |
 | A `motion.*` or `m.*` element whose only guard is a stylesheet reset | `MotionConfig reducedMotion="user"` |

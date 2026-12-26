@@ -20,6 +20,7 @@ The look every screen starts from, and what the look-back judges it against. It 
   --sidebar: #f5f5f7;
   --selected: #e8e8ec;  /* the current sidebar item, a selected row */
   --fill: #eeeef0;      /* neutral buttons, search, a segmented control's track */
+  --pressed: #dcdce1;   /* a neutral button, row or menu item while pressed */
   --raised: #ffffff;    /* the current segment */
   --hairline: #e3e3e6;
   --field-line: #b9b9c0; /* a field's border */
@@ -31,7 +32,7 @@ The look every screen starts from, and what the look-back judges it against. It 
 @media (prefers-color-scheme: dark) {
   :root {
     --page: #000000; --page-grouped: #000000; --group: #1c1c1e; --sidebar: #1c1c1e;
-    --selected: #343437; --fill: #2c2c2e; --raised: #48484a; --hairline: #38383a; --field-line: #7a7a80;
+    --selected: #343437; --fill: #2c2c2e; --pressed: #48484a; --raised: #48484a; --hairline: #38383a; --field-line: #7a7a80;
     --ink: #ebebeb; --ink-2: #bcbcc2;
     --good: #5fdc86; --warn: #ffb857; --bad: #ffa8a2;
   }
@@ -48,7 +49,7 @@ The look every screen starts from, and what the look-back judges it against. It 
 | Second line, other table cells | 13/18 | 15/20 | regular |
 | Column heading, footnote | 12/16 | 13/18 | semibold; regular |
 
-One typeface in three weights. Tracking 0 up to 20px and `-0.02em` above. Figures are tabular.
+One typeface in three weights, plus the stack's monospace for a key, code or name that would otherwise read as part of its sentence. Tracking 0 up to 20px and `-0.02em` above. Figures are tabular.
 
 - **Space:** 4, 8, 12, 16, 20, 24, 32, 40. Inside a group 8 to 12, between groups 32, content inset 40 on a wide frame and 20 on a phone.
 - **Corners:** 8 for a row highlight or thumbnail, 16 for a group, 24 for a sheet, a full capsule for buttons, search and segmented controls. A shape inside another subtracts the padding between them, down to 8 at the least.
@@ -72,17 +73,39 @@ One typeface in three weights. Tracking 0 up to 20px and `-0.02em` above. Figure
 
 **Switch views with a segmented control**: equal segments on a `--fill` capsule, seven at most, the current one a `--raised` capsule. The weight doesn't change. On a phone, views that don't fit at full size become separate capsules in a row that runs off the right edge with the next one half showing, the current one on `--ink` with `--page` text; none is dropped.
 
-**Facts stay apart.** Each one gets its own column, line or gap. No dot, dash or slash joins two. No line repeats what the screen already shows.
+**Different things look different.** When a reader could take one thing on the screen for another, make the difference visible. Text of the same size, weight and color says "same kind of thing".
+
+- **Test:** read the screen cold, as someone who doesn't know the product. It fails where a piece can be read two ways, or where you can't see where one fact ends and the next begins.
+- **Fix:** the lightest difference that settles it: its own place first, then size or color, then typeface or a tint. Where two things would still read the same, show the word or detail that tells them apart. A change of hue alone doesn't settle it, because a color-blind reader may not see it. Parentheses, quote marks and dots don't count.
+- **Example:** in "Paste the live key into the plugin.", "live" reads as an adjective. With `live` in monospace on a quiet `--fill` tint, it reads as the key's name.
+- **Limit:** add a difference only where a misreading is possible. Marking every name and number makes them all look alike again.
+
+**Facts stay apart**, the commonest case of that rule: each fact gets its own column, line or gap, and no dot, dash or slash joins two. No line repeats what the screen already shows.
 
 **Forms:** the label above its field, the field as wide as its answer, the error directly beneath its field in words that say how to fix it. A field is `--group` with a `--field-line` border and an 8 corner. Settings are grouped rows, name on the left, value or control on the right; a switch or checkbox that is on takes the accent.
 
-**Motion** answers a press, takes the `motion` skill's durations, can be interrupted, and stays off anything done many times a day. Reduced motion gets a fade.
+**Motion** answers a press, can be interrupted, and stays off anything done many times a day. Nothing animates after a keyboard shortcut. Nothing animates as a page loads, and nothing arrives one piece after another, unless the brief or the repo's design system asks for a staged entrance.
+
+A press changes the fill; the button never shrinks or lifts. The accent goes to its press step, an `--ink` button to `--ink-2`. A neutral capsule, a plain-text or icon button, a row and a menu item show `--pressed`. A segment doesn't: the `--raised` capsule slides to it.
+
+| What moves | How long | Curve |
+|---|---|---|
+| A color or a fill: hover, press | 100ms | `ease-out` |
+| A small part that slides: a switch, the current segment, a chevron | 300ms | `ease` |
+| A menu, popover or tooltip, growing from its trigger at 96% size and transparent | 180ms, closing in 120ms | `cubic-bezier(0.23, 1, 0.32, 1)` |
+| A sheet from its edge, a dialog growing in place from 97% size and transparent, a row changing place | 500ms; a sheet or dialog closes in 350ms | `cubic-bezier(0.15, 0.05, 0.25, 1)` |
+| Something let go after a drag | a 500ms spring | no bounce; 0.2 when it was flicked |
+| Something opening in place: an accordion, a row's details | 300ms, with its chevron | `ease` |
+| A toast, from the edge it sits on | 400ms, closing in 250ms | `ease` |
+| An icon swapping for another | 200ms | `cubic-bezier(0.23, 1, 0.32, 1)` |
+| A new page or view, data replacing a skeleton | at once | none |
+| Any of these that travels or grows, under reduced motion | 150ms | a fade in its final place; a color change stays as it is |
 
 **Words:** the fewest that work, in sentence case except in a field's error (`ui-patterns`). An empty screen says what will be here and gives the button that starts it.
 
 **It is still a web page.** Real links, a working Back button, a visible focus ring (2px, the accent's step 8, 2px away) on everything the keyboard reaches, and a layout that holds at every width between the two frames. Draw no window frame, no traffic lights, no phone status bar.
 
-**Contrast is APCA only:** Lc 75 for body text, 60 for other text, 45 for outline icons, 30 for solid icons; hairlines have no target. Steps keep their roles: 6 to 8 for borders, 9 and 10 for fills, 11 and 12 for text.
+**Contrast is APCA only:** Lc 75 for body text, 60 for other text, 45 for outline icons, 30 for solid icons; hairlines have no target, and text on `--pressed` isn't measured, since it shows only while the press lasts. Steps keep their roles: 6 to 8 for borders, 9 and 10 for fills, 11 and 12 for text.
 
 ## Screens
 
@@ -94,7 +117,7 @@ Then the table. A 32 high heading row in `--ink-2`, 12 semibold, no band and no 
 
 A list people open to find what needs them is split into sections by state, the most urgent first: a 17 semibold heading with the state's glyph and its count, 32 above it and 8 below, under the table's one heading row. The section that needs action has its heading in the state's ink. Sorting then works inside the sections, and the row says the amount rather than the state again. A view that holds one state has no sections.
 
-**List, 375.** No sidebar and no table. First line: the 34 title on the left, the main action as a labelled accent capsule on the right, 36 high and 44 to the touch. Then a full-width search, the row of views, and a neutral capsule naming the current sort ("Due date") ahead of the first view when the list can be sorted; other filters are neutral capsules after it. Then the rows on the page. A row reads left to right: the 44 picture, or its placeholder, at the top left where the list has pictures; beside it the name in 17 semibold, and under the name one second line in 15 `--ink`; the state or value at the trailing edge on the name's line with its date beneath; a chevron. The name gets the width: it wraps to two lines at most, and a long second line may run on beneath the state. Everything else waits on the screen the row opens. The hairline starts at the name. The product's sections sit in a bar fixed to the bottom edge, full width, five at most, an icon over a label, the current one in the accent; the bar is `--page` with a hairline on top, and the page is padded by its height. Settings and the account go behind one bare icon above the title. The same markup serves both widths: columns fold, nothing is drawn twice.
+**List, 375.** No sidebar and no table. First line: the 34 title on the left, the main action as a labelled accent capsule on the right, 36 high and 44 to the touch. Then a full-width search, the row of views, and a neutral capsule naming the current sort ("Due date") ahead of the first view when the list can be sorted; other filters are neutral capsules after it. Then the rows on the page. A row reads left to right: the 44 picture, or its placeholder, at the top left where the list has pictures; beside it the name in 17 semibold, and under the name one second line in 15 `--ink`; the state or value at the trailing edge on the name's line with its date beneath; a chevron. The name gets the width: it wraps to two lines at most, and a long second line may run on beneath the state. Everything else waits on the screen the row opens. The hairline starts at the name. The product's sections sit in a bar fixed to the bottom edge, full width, five at most, an icon over a label, the current one in the accent with its icon filled, or its label semibold where the icon set has no filled form; the bar is `--page` with a hairline on top, and the page is padded by its height. Settings and the account go behind one bare icon above the title. The same markup serves both widths: columns fold, nothing is drawn twice.
 
 **Detail.** A back link naming the parent, the title, its status, the actions on the right. Then the key figure, then groups on `--page-grouped`: name and value rows, each group under its 17 semibold heading. On a wide frame a second column takes the short groups; on a phone they stack.
 

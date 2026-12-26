@@ -21,7 +21,7 @@ Wrap animations in `@media (prefers-reduced-motion: no-preference)`, so users wh
 
 ```tsx
 // Tailwind: motion-safe / motion-reduce variants
-<div className="motion-safe:transition-transform motion-safe:hover:-translate-y-1" />
+<div className="-translate-x-full data-[open]:translate-x-0 motion-safe:transition-transform" />
 ```
 
 ### What to disable vs reduce

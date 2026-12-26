@@ -1,9 +1,10 @@
 <!-- vendored from `emilkowalski/skills` (main, sha 82d613b20ae1ef6e8c1951232d8f8edabf784f95) → `skills/choreograph/SKILL.md`,
      MIT © Emil Kowalski (`../LICENSE-emilkowalski`). Adapted: the frontmatter, the *Initial Response* greeting, the
      repository-content hard rule (the seat's own rules carry it) and the docs link are dropped; sibling routes `animate` →
-     `motion`, `remove-animations` → `improve-animations`; `RECIPES.md` → `choreography-recipes.md`. Kru edits, keep on re-sync: bounce stays in `motion`'s 0.1–0.3 range
+     `motion`, `remove-animations` → `improve-animations`; `RECIPES.md` → `choreography-recipes.md`. Kru edits, keep on re-sync: bounce goes up to `motion`'s 0.3, on a playful surface only
      (*Step 4*), an attention loop stops or offers a pause (*Attention Loops*), and the should-it-animate route points at
-     `motion`. The 100–150ms marketing stagger stays: `motion` limits product UI to 30–80ms. -->
+     `motion`. The 100–150ms marketing stagger stays: `motion` limits product UI to 30–80ms.
+     The stagger and the view swap wait to be asked for, and the easing-family example uses `--ease-move`. -->
 # Choreographing motion
 
 This file handles the relationships *between* animations: order, overlap, timing and stillness. A single animation's easing, duration and origin belong to `${CLAUDE_PLUGIN_ROOT}/skills/motion/SKILL.md`. Whether something should animate at all is `motion`'s frequency rule. Once two or more things move in response to the same event, the decisions here apply.
@@ -48,7 +49,7 @@ Do both elements belong to the same visual object or the same moment?
          ├── No → TOGETHER. Order without meaning is just delay.
          └── Yes → Would showing both at once look broken (overlap, passing through, two rich views fighting)?
                    ├── Yes → SEQUENCE. The second starts as the first finishes, or just before it.
-                   └── No → OVERLAP. A stagger: the second starts while the first is still moving.
+                   └── No → OVERLAP if a staged entrance was asked for: a stagger, where the second starts while the first is still moving. Else TOGETHER.
 ```
 
 Then a fifth option that isn't a timing at all:
@@ -58,8 +59,8 @@ Then a fifth option that isn't a timing at all:
 ### Together, by default
 
 - **An element that leaves must stop taking up space immediately.** Take it out of the layout at the moment of removal, so its siblings slide into the gap *while* it fades. Without that, the gap only closes after the exit finishes. Both movements are smooth, but the pause between them makes the whole interaction feel slow. In Motion this is `AnimatePresence mode="popLayout"`. Without a library, set the exiting element to `position: absolute` at its current position before animating it out.
-- **Swapping views in the same container is a crossfade, so the old view exits while the new one enters.** That means `popLayout` again, not the default `sync` mode, which keeps the exiting view in the layout so both stack until the exit finishes.
-- **Sub-animations of one component share a timing family**, so the component reads as a single entity. If a drawer opens in 500ms and then resizes in 200ms, it reads as two different objects. Bring both down to one duration. Inner animations can have a *lighter* curve than the container (for example, a slower content fade so the swap is visible). They must stay in the same easing family, though: an `ease-in-out` body inside an `ease-out` container feels out of sync. Use `MotionConfig` (or one shared CSS custom property) to set the family once.
+- **A view swap the approved spec asks to animate is a crossfade; any other new view is there at once. In a crossfade, the old view exits while the new one enters.** That means `popLayout` again, not the default `sync` mode, which keeps the exiting view in the layout so both stack until the exit finishes.
+- **Sub-animations of one component share a timing family**, so the component reads as a single entity. If a drawer opens in 500ms and then resizes in 200ms, it reads as two different objects. Give the resize the drawer's duration. Inner animations can have a *lighter* curve than the container (for example, a slower content fade so the swap is visible). They must stay in the same easing family, though: a body on `--ease-move` inside a container on `--ease-out` feels out of sync. Use `MotionConfig` (or one shared CSS custom property) to set the family once.
 
 ### Overlap: the stagger
 
@@ -92,7 +93,7 @@ Each supporting animation hooks onto a specific moment of the lead: its start, i
 Fixed timing is wrong when the size of the change varies:
 
 - **Scale the duration by distance.** When a container resizes between views, a big jump needs the full fade. A tiny jump with the same fade looks like a flicker. Derive the duration from the delta and clamp it (`clamp(0.15s, Δheight / 500, 0.27s)`). See [choreography-recipes.md](choreography-recipes.md#together-crossfade-views-in-a-resizing-container).
-- **Scale the bounce by size.** Smaller elements need more bounce to read as alive, within `motion`'s 0.1–0.3 range and only where `motion` allows a spring. A large view with the same bounce takes longer to settle and looks faster or heavier than the rest. Tune the bounce per state.
+- **Scale the bounce by size.** Smaller elements need more bounce to read as alive, up to `motion`'s 0.3, and only on a playful surface. A large view with the same bounce takes longer to settle and looks faster or heavier than the rest. Tune the bounce per state.
 - **When there's a small, finite number of states, hardcode the values per transition.** A dozen hand-tuned transitions beat a clever formula you can't fine-tune. Reach for a formula only when there are too many states to tune by hand.
 
 ## Step 5 — Direction and Exits

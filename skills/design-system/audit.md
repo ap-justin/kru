@@ -37,7 +37,7 @@ Read the token file against these. Each hit is one of the findings above, phrase
 
 Findings first, **ordered by what they block**, each naming the screens or components it blocks. Then one line per foundation that is whole, so the reader can see all seven were checked.
 
-Every finding is phrased as **the builder's next slice**, carrying the token name it would need: *the motion ladder has durations and no named transitions — nothing states which duration an entering overlay takes; add the four.*
+Every finding is phrased as **the builder's next slice**, carrying the token name it would need: *the motion ladder has durations and no named transitions — nothing states which duration an entering overlay takes; add one per kind of movement the product has.*
 
 **`nothing to add — dispatch` is one line, and is the expected answer** on a mature system. Manufacturing a finding to justify the pass wastes the caller's time.
 

@@ -29,7 +29,7 @@ The vocabulary is **shadcn's semantic set** as plain custom properties — the n
 
 ## Motion rides with the UI builders
 
-There is no motion seat and no motion gate: motion intent comes from the approved design spec in the handoff; if the spec does not settle it, the PM gets it from the designer before builders run. The UI component builder implements it in-place (it carries the vendored Emil Kowalski pack: restraint gate + exact curves/durations/origins). Motion in the built UI is checked against the approved spec in **PM acceptance** on the preview, or a task-named `visual-reviewer` pass.
+There is no motion seat and no motion gate: motion intent comes from the approved design spec in the handoff; if the spec does not settle it, the PM gets it from the designer before builders run. The UI component builder implements it in-place (it carries the vendored Emil Kowalski pack: restraint gate + build recipes, with times and curves from `${CLAUDE_PLUGIN_ROOT}/references/design-base.md` → *Motion*). Motion in the built UI is checked against the approved spec in **PM acceptance** on the preview, or a task-named `visual-reviewer` pass.
 
 ## UI primitives ride with the UI builders
 

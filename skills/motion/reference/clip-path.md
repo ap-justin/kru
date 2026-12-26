@@ -35,7 +35,7 @@ Duplicate the tab list. Style the copy as active, with a different background an
 
 ## Hold to delete
 
-Put a colored overlay on the button at `clip-path: inset(0 100% 0 0)`. On `:active`, transition it to `inset(0 0 0 0)` over `2s` with `linear`. On release, snap it back over `200ms` with `ease-out`. Add the press scale to the button for feedback. Pressing is slow where the user is deciding, and release is fast where the system responds.
+Put a colored overlay on the button at `clip-path: inset(0 100% 0 0)`. On `:active`, transition it to `inset(0 0 0 0)` over `2s` with `linear`. On release, snap it back over `200ms` with `ease-out`. The filling overlay is the press feedback; the button keeps its size. Pressing is slow where the user is deciding, and release is fast where the system responds.
 
 ```css
 /* Release: fast */

@@ -11,7 +11,7 @@ The outer container clips with `overflow: clip`, which hides the overflow withou
 ```tsx
 const SNAP = { left: -116, center: 0, right: 116 };
 const THRESHOLD = 58;
-const SPRING = { type: "spring", duration: 0.3, bounce: 0.1 } as const;
+const SPRING = { type: "spring", duration: 0.5, bounce: 0 } as const;
 
 function Row({ children }) {
   const x = useMotionValue(0);
@@ -129,7 +129,7 @@ function onPress() {
 }
 ```
 
-Springs fit the release of a gesture because they keep their velocity when the user reverses mid-flight. The snap recipe above takes `bounce` `0.1`, within the `0.1`–`0.3` that drag allows. Test a drag or swipe on a real device, since a simulator hides the multi-touch and pointer-capture failures.
+Springs fit the release of a gesture because they keep their velocity when the user reverses mid-flight. The snap recipe above takes no bounce, since position alone decides the snap; a flicked release takes `0.2`. Test a drag or swipe on a real device, since a simulator hides the multi-touch and pointer-capture failures.
 
 ## Gesture props
 
