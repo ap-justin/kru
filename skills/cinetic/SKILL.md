@@ -10,9 +10,9 @@ user-invocable: false
      who weren't told which was which read silent still frames at phone width, two of them both films; nobody judged movement or sound.
      - Carried: the idea as a visible change, words inside the action, what survives a cut, two clocks, cutting the repeat, the caption
        test, the weak passage. Several features is carried too, untested: the films had one feature.
-     - Added from that comparison: consequences acted out, the product named early, the answer shown where the question was. The
-       phone-width floors are the team's starting values, set above the sizes those readers couldn't
-       read. So are the reading times, near upstream's 0.9 to 1.6 s for a short phrase.
+     - Added from that comparison: consequences acted out, limits on how late the product is named, the answer shown where the question
+       was. The phone-width floors are the team's starting values, set above the sizes those readers couldn't read. So are the reading
+       times, near upstream's 0.9 to 1.6 s for a short phrase.
      - Settled against upstream: the product's own type over one centred regular sans; a hard cut kept for a turn in the story; sound made
        for the film before a licensed track; no default frame rate.
      - Left out: every script (the film made with upstream's guides ran none, since the trial allowed no extra tools; the pace checker
