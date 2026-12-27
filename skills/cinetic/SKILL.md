@@ -10,12 +10,13 @@ user-invocable: false
      who weren't told which was which read silent still frames at phone width, two of them both films; nobody judged movement or sound.
      - Carried: the idea as a visible change, words inside the action, what survives a cut, two clocks, cutting the repeat, the caption
        test, the weak passage. Several features is carried too, untested: the films had one feature.
-     - Added from that comparison: consequences acted out, the product named early, the answer shown where the question was, the
-       phone-width floors. The reading times are the team's own starting values, near upstream's 0.9 to 1.6 s for a short phrase.
+     - Added from that comparison: consequences acted out, the product named early, the answer shown where the question was. The
+       phone-width floors are the team's starting values, set above the sizes those readers couldn't
+       read. So are the reading times, near upstream's 0.9 to 1.6 s for a short phrase.
      - Settled against upstream: the product's own type over one centred regular sans; a hard cut kept for a turn in the story; sound made
        for the film before a licensed track; no default frame rate.
-     - Left out: every script (the film made with upstream's guides didn't use them; the pace checker missed two of the spots readers
-       minded most), the study page, `launch.md` (physical and photographic ads), `type-and-vfx.md`, `effects.md`, `graphic-tools.md`, `tools.md`, and the
+     - Left out: every script (the film made with upstream's guides ran none, since the trial allowed no extra tools; the pace checker
+       missed two of the spots readers minded most), the study page, `launch.md` (physical and photographic ads), `type-and-vfx.md`, `effects.md`, `graphic-tools.md`, `tools.md`, and the
        repo's older Remotion skill `cinetic`.
      re-sync: read the diff of the three source files from this sha; fold a change only where it betters a rule here. -->
 
@@ -50,7 +51,7 @@ Done when one sentence retells the film, and it describes something that happens
 
 **A tutorial** keeps every step the viewer has to repeat, in order, and each instruction stays until its step is done. The timings in this skill bend to that.
 
-Write the storyboard as a table with these columns: time · what is on screen · the exact words · what the viewer learns here for the first time · what survives into the next shot. Done when no cell in the last two columns is empty, apart from the last shot's survivor.
+Write the storyboard as a table with these columns: time · what is on screen · the exact words · what the viewer learns here for the first time · what survives into the next shot. Done when every shot but the last has its *learns* and *survives* cells filled.
 
 ## Put the words inside the action
 
