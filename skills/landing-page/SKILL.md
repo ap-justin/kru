@@ -13,7 +13,7 @@ user-invocable: false
 
 Seven steps in order; each one's output is the next one's input. Before the first, settle whether the page is new.
 
-**A page that is already live (visitors use it today, with its real copy) keeps its sections, their claims and their order, unless the task asks for a new structure.** That structure is its owner's, and a redesign changes how each section shows its point. A task that asks for one change to it opens that change only.
+**A page that is already live (visitors use it today, with its real copy) keeps its sections, their claims and their order, unless the task asks for a new structure.** The live structure is its owner's, and a redesign changes how each section shows its point. A task that asks for one structure change opens only that one.
 
 - List the live sections in order with the claim each makes. Each gets its section in the deck, in the same place. A live claim with no evidence keeps its place and its live words, and a gap asks the owner for the source.
 - The steps below then test the structure instead of choosing it. Each **structure change** you would make (a section added, moved, merged, split or cut, or a claim replaced) is a line of its own in the return, with the reason. The owner answers that list before anything is drawn, and until then the deck keeps the live structure.
@@ -88,7 +88,7 @@ The kind of claim picks the demonstration:
 
 **The cut test, both ways.** Cover the picture: a sentence that only describes it goes. Cover the words: someone can still say what the section claims, or the demonstration is the wrong one.
 
-**Then read the page as the visitor about to act.** The questions that would stop them (what the action sets off, who finds out, what stays their job, whichever apply) get a plain answer in a closed question, or on the page the action leads to once you have read it there. An answer is a visible line only when a claim on the page is false or misleading without it, the law requires it in sight, or the visitor can't act without it (an address, opening hours). Then it is one short line. When a reader misses something, first change the picture, then a word already there.
+**Then read the page as the visitor about to act.** The questions that would stop them (what the action sets off, who finds out, what stays their job, whichever apply) get a plain answer in a closed question (`questions[]`, its answer hidden until opened), or on the page the action leads to once you have read it there. An answer is a visible line only when a claim on the page is false or misleading without it, the law requires it in sight, or the visitor can't act without it (an address, opening hours). Then it is one short line; law-set wording stands exact, at full length. When a reader misses something, first change the picture, then a word already there.
 
 One name means one thing across words and pictures: two steps that could be taken for each other get two names. Where a visitor would take a label inside a product screen for something else, the demonstration uses a part of the screen without it, or the line beside it says what it means.
 
@@ -97,7 +97,7 @@ One name means one thing across words and pictures: two steps that could be take
 > Purchase Rate = Desire − (Labor + Confusion)
 > — Julian Shapiro, <https://www.julian.com/guide/growth/landing-pages>
 
-Every section and every line is labor charged to the reader. The test for each: **which claim from step 3 does this assert or prove, and does that claim have to be accepted before the CTA?** No to either, and it is cut, whatever the template lists. So is a fact told twice, in words or in a picture. A heading and the picture or line that proves it are one telling, and the hero may carry the short form of a fact told in full below (step 6). A line that step 4 keeps in sight stays, and so does the closing action, under a heading that holds a fact kept for it.
+Every section and every line is labor charged to the reader. The test for each: **which claim from step 3 does this assert or prove, and does that claim have to be accepted before the CTA?** No to either, and it is cut, whatever the template lists. So is a fact's second telling, in words or in a picture. A heading and the picture or line that proves it are one telling, and the hero may carry the short form of a fact told in full below (step 6). A line that step 4 keeps in sight stays, and so does the closing action, whose heading holds a fact saved for it.
 
 What moves the budget:
 
@@ -107,9 +107,9 @@ What moves the budget:
 
 Where the action is something the visitor can start on the page (a route-and-dates search, open appointment slots, an add-to-cart), the hero carries that action in its working form, not a link to a later page that has it.
 
-**Words are a budget too, for the whole page.** Its visible words are the ones a visitor sees without opening anything, header and footer left out, those inside pictures given apart. Count them before the deck is handed on and after every change to its copy, and return the count, beside the live page's for a redesign. The live count comes with the task; without it, count the strings in the route's source and name the rendered count as a gap. In taste-skill's crawl of strong pages, the whole page ran about 290 words over 7.5 screens.
+**Words are a budget too, for the whole page.** Its visible words are those seen without opening anything, header and footer left out, those inside pictures counted apart. Count them before the deck is handed on and after every change to its copy, and return the count, beside the live page's where there is one. For part of a page, both counts cover only the sections asked for. The live count comes with the task; without it, count the strings in the route's source and name the rendered count as a gap. In taste-skill's crawl of strong pages, the whole page ran about 290 words over 7.5 screens.
 
-The hero's share is `copywriting` → *Above the Fold*; the others stay under about 40 running words. Where `show` carries the claim, a heading and one line are usually enough. **A fact keeps the condition that makes it true**, in the hero too: one that doesn't fit with its condition moves whole, down the page or into a closed question.
+The hero's share is `copywriting` → *Above the Fold*; other sections stay under about 40 running words. Where `show` carries the claim, a heading and one line are usually enough. **A fact keeps the condition that makes it true**, in the hero too: one that doesn't fit with its condition moves whole, down the page or into a closed question.
 
 Where price and risk are unknown, name them as gaps and write to the shortest defensible budget.
 

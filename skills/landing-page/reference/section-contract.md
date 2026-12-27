@@ -158,4 +158,4 @@ gaps:
 
 `field` addresses the slot, `need` says what fact would fill it and who has it, `effect` says what ships wrong without it. Where the deck went ahead on a guess, `assumed` holds it.
 
-**A gap blocks its claim, not the deck.** The run finishes: the section ships with the slot empty and the gap named, or — where the claim cannot stand unproven — the claim is cut and the section with it, and the gap records that a section was removed. Both are outcomes on a new page; on a live one the live string stays until the owner answers. Inventing the missing fact is not.
+**A gap blocks its claim, not the deck.** The run finishes: the section ships with the slot empty and the gap named, or — where the claim cannot stand unproven — the claim is cut and the section with it, and the gap records that a section was removed. Both are outcomes on a new page; on a live one the live string stays until the owner answers. The missing fact is never invented.

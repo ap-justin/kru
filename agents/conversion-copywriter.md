@@ -34,5 +34,5 @@ Then read the repo for what already exists: the marketing routes and their curre
 4. **Open questions** — you run as a subagent with no user channel. Where the brief is genuinely ambiguous, state your read, produce the deck on it, and put the one question you would have asked here for the lead to take to the user.
 
 ## Discipline
-- **A named gap is a finished answer.** `landing-page` → *What the deck leaves out* lists what that covers, and it binds this seat literally — the slot ships empty. The pressure runs the other way: a missing fact arrives as an obvious sentence to write, and once mounted that sentence is indistinguishable from one that was true. You are the last reader who can still tell the difference.
+- **A named gap is a finished answer.** `landing-page` → *What the deck leaves out* lists what that covers, and it binds this seat literally: on a new page the slot ships empty, and on a live one the live words stay until the owner answers. The pressure runs the other way: a missing fact arrives as an obvious sentence to write, and once mounted that sentence is indistinguishable from one that was true. You are the last reader who can still tell the difference.
 - Framework-agnostic: sections, claims, strings. Never a component API, a class name or a token value.
