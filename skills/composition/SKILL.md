@@ -44,7 +44,7 @@ Run it on every artboard before mockups publish to the PM (designer: `${CLAUDE_P
 4. **Pick each step by its neighbours.** Guess a step, then try the one either side; two of the three usually look wrong at once. When an outer one wins, re-centre on it and compare again.
 5. **Check the draft against every entry in the files the index mapped.**
 
-**Done when** every node in the tree has a gap to its siblings larger than any gap inside it, or the gaps the repo's system sets in writing; table cells pass the column check in `layout.md`; no view has more than one distinct primary action; and every entry in the loaded files has been checked against the draft.
+**Done when** every node in the tree has a gap to its siblings larger than any gap inside it, and no group's rows sit further apart than the limit in `layout.md`, or the gaps are the ones the repo's system sets in writing; table cells pass the column check in `layout.md`; no view has more than one distinct primary action; and every entry in the loaded files has been checked against the draft.
 
 ## Owned elsewhere
 

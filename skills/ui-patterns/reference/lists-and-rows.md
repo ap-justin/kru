@@ -93,7 +93,7 @@ The focus ring moves to the card, since the link's own box is just the title.
 ## A ledger block is one grid with its rows on subgrid
 
 **Trigger:** a label/value block, ledger, or any set of rows whose columns must line up down the block.
-**Pattern:** one grid on the block owns the column tracks; each row is `grid-column: 1 / -1; display: grid; grid-template-columns: subgrid`.
+**Pattern:** one grid on the block owns the column tracks; each row is `grid-column: 1 / -1; display: grid; grid-template-columns: subgrid`. The rows are one block, so the `row-gap` is small: `composition` → `reference/layout.md` → *The space around a group is larger than the space inside it* has its limit.
 **Default it corrects:** a grid per row with `auto` or `max-content` tracks.
 **Why:** a per-row grid sizes its tracks from that row's own contents, so the value column starts wherever each row's longest label ends — aligned in the fixture, out on the first long label.
 **Shape:**

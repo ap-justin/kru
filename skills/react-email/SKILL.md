@@ -51,6 +51,12 @@ Who produces the text part depends on the provider:
 ```
 User-supplied text rendered through `<Markdown>`, such as a comment body in a notification, lets its author put arbitrary markup and links into mail sent from your domain. Mail clients strip scripts, not phishing links. Put user text in JSX children instead (`<Text>{body}</Text>`), where React escapes it (`<b>` ships as `&lt;b&gt;`), or sanitize it before it reaches `<Markdown>`.
 
+## Look at the rendered email
+The source can't show how far apart rows land: every `<Row>` is its own table, so its cells' top and bottom padding, a `<Text>`'s default margins and the line height add up. After any change to how an email looks:
+1. Write the output of `render()` to an `.html` file outside the checkout, with real-length data, and open it in a browser at desktop width and at 375px (`local-browser`, or a headless browser from the shell). For an email built with something else, open the HTML it sends.
+2. Look at the pictures. Measure the gaps between rows and between groups in the open page, against `composition` → `reference/layout.md` → *The space around a group is larger than the space inside it*, with its limit on how far apart one group's rows sit. The usual fix for a spread-out receipt is less padding in each cell, not more space between the groups.
+3. In the return, say which emails were seen and at which widths. When none could be opened, say the rendered email wasn't seen, and why. Reading the template doesn't stand in for it.
+
 ## Every URL absolute, from the sending environment
 The preview server serves `emails/static/` at `/static/`, so `<Img src="/static/logo.png">` looks right in `email dev` and is broken in every inbox. The `NODE_ENV === 'production' ? cdn : ''` base-URL pattern ships relative URLs from every non-production send: a staging signup, a local password reset to a real address. Read the origin from an opaque env var every sending environment sets (separate asset-origin and app-origin vars when `<Img>` hosts on a CDN different from `<Link>`/`<Button>`, with `email dev` supplying its own preview origin through the same env contract).
 
