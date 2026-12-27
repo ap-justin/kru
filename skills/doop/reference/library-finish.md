@@ -4,32 +4,31 @@ For a design run whose brief carries the library finish line (`${CLAUDE_PLUGIN_R
 
 **The pick decides the screen; a part fills a place the pick already has.** Where the two pull apart, the layout stays and the part gives way.
 
-`${CLAUDE_PLUGIN_ROOT}` below is the plugin's install dir: the directory three levels above this file, when you `Read` it. *Seeing a frame* is a section of `${CLAUDE_PLUGIN_ROOT}/skills/doop/SKILL.md`. The `server/…` and `shared/…` cites are doop `659645a`.
+`${CLAUDE_PLUGIN_ROOT}` in this file is the plugin's install dir: the directory three levels above this file, when you `Read` it. *Seeing a frame* is a section of `${CLAUDE_PLUGIN_ROOT}/skills/doop/SKILL.md`. The `server/…` and `shared/…` cites are doop `659645a`.
 
 ## Explore
 Steps 1 and 2 of the designer skill stand as written: the why list, the 2 or 3 layouts, and the rule that neither the build nor the design tool decides. Place no part on a layout, and pick nothing because a part exists for it. Leave `list_components` until *Finish*.
 
 ## The pick
-The PM or the product's owner picks, and the pick reaches you in the brief. Four cases:
+The PM or the product's owner picks, and the pick reaches you in the brief. Each screen in the brief takes the first case that fits it:
 
-- **The brief settles the layout:** it names a picked one, or describes the screen's main layout. Draw no others, on a new screen too, and go to *Finish*.
-- **The screen already has parts from an earlier run:** its layout is settled. Keep the parts and make the changes asked for. The main 1440 frame, saved after those changes, is the pick that *Finish* step 1 asks for. Then run its steps 2 to 7 for the elements this round adds or changes.
-- **The brief asks to choose:** the run ends once the layouts are drawn at 1440 and compared. The other widths and states wait for the pick. Leave the layouts all on the `Directions` page, and put the why list and the data range on a notes page, since the next run starts from the canvas. Skip the designer skill's steps 3 to 5. The final message is:
-  - the canvas link that opens on that page, and a frame link per layout;
+- **The brief asks to choose:** this screen stops once its layouts are drawn at 1440 and compared, whatever is already on the canvas. The other widths and states wait for the pick. Leave the layouts all on the `Directions` page, and put the why list and the data range on a notes page, since the next run starts from the canvas. Skip the designer skill's steps 3 to 5 for this screen. A look-back that runs for another screen counts all of these layouts as not picked, the recommended one too: their missing states, data shapes and part map rows are no finding. With no other screen to finish, the run ends here and the list below is the final message. Otherwise the list follows the finished screens' package:
+  - the canvas link that opens on the `Directions` page, and a frame link per layout;
   - for each layout, what it puts first, how it holds the data range, and what it gives up;
   - the one you recommend, with its reason from the why list;
   - any open question the pick turns on;
-  - one line saying these are layouts to choose from: no parts are placed and no look-back has run;
+  - one line saying these are layouts to choose from, with no parts on them, and, when the run ends here, that no look-back has run;
   - when the repo names no library, or this canvas doesn't share it (`get_canvas` → `workspaceLibraries`, read once the layouts are drawn), one line saying so and what to fix, since the next run could place no part;
-  - how to go on: the same line in the next brief, with this canvas and the layout picked.
-- **Neither:** nobody has picked, so no part goes on. Finish the layout you recommend as an ordinary screen run does, every piece drawn, and say in the final message that the library parts wait for the pick.
+  - how to go on: the library finish line in the next brief, with this canvas and the layout picked.
+- **The brief gives the layout, or keeps the one there is:** it names a picked layout, describes the screen's main layout, or changes a screen that is approved (its frames are signed off, or the brief says so) or already has parts, without asking for a redesign. Draw no other layouts, on a new screen too, and go to *Finish*.
+- **Neither:** a new screen, a redesign, or a change to a draft nobody has picked, with no layout given. No part goes on. Finish the layout you recommend as an ordinary screen run does, every piece drawn, and say in the final message that the library parts wait for the pick.
 
-**The run after the pick.** Its brief carries the same line, the canvas link and the layout picked (a frame link or its name), with any change asked for, such as "B, with A's filters". Read the canvas, its comments and its notes page, and extend the why list only where the brief adds to it. Move the picked frame off the `Directions` page (`update_frame` with `pageId`), draw the changes asked for on it, and go to *Finish*. The other layouts stay on `Directions`, and when an earlier run finished one of them, move all its frames back there first: a pick is not the PM's approval of the design.
+**The run after the pick.** Its brief carries the library finish line, the canvas link and the layout picked (a frame link or its name), with any change asked for, such as "B, with A's filters". Read the canvas, its comments and its notes page, and extend the why list only where the brief adds to it. Move the picked frame off the `Directions` page (`update_frame` with `pageId`), draw the changes asked for on it, and go to *Finish*. The other layouts stay on `Directions`, and when an earlier run finished one of them, move all its frames back there first: a pick is not the PM's approval of the design.
 
 ## Finish
-1. **Have the pick drawn first.** Its main 1440 frame stands complete, on the real data, with no part on it. When the brief settled a layout nobody has drawn, draw that frame now. Save its HTML and screenshot as files outside the canvas (*Seeing a frame*): every finished frame is held against them, and the canvas keeps one version of the screen.
+1. **Have the pick drawn first.** Its main 1440 frame stands complete, on the real data, with no part on it. When the brief gives a layout nobody has drawn, draw that frame now. On a screen that keeps its layout and parts from an earlier run, those parts stay on: draw by hand only what this round adds or changes, and run steps 2 to 7 for those elements. Save its HTML and screenshot as files outside the canvas (*Seeing a frame*): every finished frame is held against them, and the canvas keeps one version of the screen.
 2. **Find the library** as `${CLAUDE_PLUGIN_ROOT}/skills/doop/reference/component-library.md` says, and call `list_components` on the run's canvas. The parts you may place are the ones under `workspace_libraries` with the library's `canvas_id`, and the ones under `components` whose `library.canvas_id` is that id. When the repo names no library, or its parts are in neither list, say so in one line in the final message and finish as an ordinary screen run, with nothing placed.
-3. **Pull waiting updates** (below).
+3. **Pull waiting updates** (*Waiting updates*).
 4. **Settle each element of the pick once,** and write the answer into the part map as you go:
    - **Standard piece:** the library publishes a part for this job (a button, a field, a table, the sidebar), and it serves the person as well as the drawing does. Place it.
    - **Custom piece:** the part would make this screen worse for the person using it. Keep the drawing (*Custom pieces*).
@@ -58,14 +57,15 @@ The final message collects them, with the new parts from step 4 and the gaps fro
 ## Waiting updates
 A part this canvas already uses carries `library_update_available` in `list_components` when the library has published a newer one. `sync_component` pulls it into every frame on the canvas that uses the part, and signed-off frames keep their sign-off (`server/componentTools.ts:727`), so nothing there shows that an approved design changed.
 
-- **Only screens this run designs use the waiting parts:** pull before you place anything, with `sync_component` and no `component` for all that wait.
-- **A signed-off frame, or another screen's finished frame, uses a waiting part:** `get_component` → `usage_by_frame` lists the frames and marks a signed-off one `approved`. `inside` names only the parts built directly from it (`server/componentPlacements.ts:37`), so check those the same way, up to the top. Leave that part, and every waiting part built from it, since a pull also updates what the pulled part is built from (`shared/libraryCommands.ts:446-463`). Pull the rest by name, and ask about the held-back parts in the open questions. A brief that says to pull settles it.
+Take the first that fits:
 - **A screen on the canvas has shipped** (a frame whose `statusCategory` is `done`, the brief says so, or the repo already has the screen as its frame draws it, since many shipped frames still read `draft`): pull nothing. That canvas is the record of what shipped.
+- **A frame that was signed off when this run started (this run's own screens included), or another screen's finished frame, uses a waiting part:** `get_component` → `usage_by_frame` lists the frames and marks a signed-off one `approved`. `inside` names only the parts built directly from it (`server/componentPlacements.ts:37`), so check those the same way, up to the top. Leave that part, and every waiting part built from it, since a pull also updates what the pulled part is built from (`shared/libraryCommands.ts:446-463`). Pull the rest by name, and ask about the held-back parts in the open questions. A brief that says to pull settles it.
+- **Otherwise:** pull before you place anything, with `sync_component` and no `component` for all that wait.
 
-A part whose update stays out, a refused pull included, is judged as it is on this canvas, so step 4's *Out of date* may apply to it. The final message names it.
+A part whose update stays out, a refused pull included, is judged as it is on this canvas. Where step 4 then finds it out of date, draw the element as the repo has it, with the reason "update held back on this canvas" and no drift note. The final message names the part and why its update stayed out.
 
 ## The package
 The designer skill's steps 3 to 5 stand, with these changes:
-- The part map has the line `Library finish: <the library canvas's name>` right under the why list, once a part is placed or kept out with a reason. The look-back reads the mode from it.
+- The part map has the line `Library finish: <the library canvas's name>, on <the screens finished this way>` right under the why list, once a part is placed or kept out with a reason. A look-back with no brief at hand reads from it which screens to check against the library.
 - Each placed part is listed with its library component, its ledger row and the props and slots it takes.
 - The final message adds *For the library's owner*, the drift notes, and any update left out and why.

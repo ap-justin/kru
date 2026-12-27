@@ -97,7 +97,7 @@ Where the repo names a library, the workflow above runs with these changes; the 
 - Screens are drawn in layers, and the part map ties each drawn element to a published component or lists it as an addition. A published component the repo has moved past is an addition with the reason "library out of date".
 - The final message of a screen run adds a drift note naming each such component and what differs.
 - The build spec's component rows name the repo's code: the library is a copy, and the builder reads the repo.
-- A brief with the library finish line (`${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md` step 1) also has the picked layout's standard pieces placed from the library, as `${CLAUDE_PLUGIN_ROOT}/skills/doop/reference/library-finish.md` says. It can end at the layouts, for the PM to pick one.
+- A brief with the library finish line (`${CLAUDE_PLUGIN_ROOT}/skills/designer/SKILL.md` step 1) also has the picked layout's standard pieces placed from the library, as `${CLAUDE_PLUGIN_ROOT}/skills/doop/reference/library-finish.md` says. That run can end at the layouts, for the PM to pick one.
 
 ## Revising from comments
 
