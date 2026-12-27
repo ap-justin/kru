@@ -19,7 +19,7 @@ export function StayDates({ locale }: { locale: string }) {
       <DateInput locale={locale} value={from} defaultValue={null} onValueChange={setFrom} min="2000-01-01" required />
       <FieldError />
     </Field>
-    <Field name="to">
+    <Field name="to" style={{ marginTop: 16 }}>
       <FieldLabel>To</FieldLabel>
       <DateInput locale={locale} value={to} defaultValue={null} onValueChange={setTo} min={from ?? "2000-01-01"} required />
       <FieldError />

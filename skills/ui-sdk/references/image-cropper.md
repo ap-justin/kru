@@ -44,7 +44,7 @@ export function AvatarForm({ src, onSave }: { src: string; onSave: (data: FormDa
           : <ImageCropperZoom aria-label="Zoom" />}
       </>}
     </ImageCropper>
-    <button type="submit" disabled={!crop} aria-disabled={saving} aria-describedby={failed ? "photo-failed" : undefined} style={{ display: "inline-grid" }}>
+    <button type="submit" disabled={!crop} aria-disabled={saving || undefined} aria-describedby={failed ? "photo-failed" : undefined} style={{ display: "inline-grid" }}>
       <span style={{ gridArea: "1 / 1", visibility: saving ? "hidden" : "visible" }}>Save photo</span>
       <span style={{ gridArea: "1 / 1", visibility: saving ? "visible" : "hidden" }}>Saving…</span>
     </button>

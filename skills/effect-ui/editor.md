@@ -34,10 +34,12 @@ export const Editor = Html.component({
     Failed: ($, { reason }) => $.evolve({ error: reason, saving: false })
   },
   view: (h, model) => h.section(
-    h.input.attr("aria-label", "Title").value(model.draft)
-      .on("input", ({ value }) => Msg.Edited({ text: value })),
-    h.button.disabled(model.saving).on("click", Msg.Submitted()).children("Save"),
-    model.error !== "" && h.p.attr("role", "alert").children(model.error)
+    h.div(h.input.attr("aria-label", "Title").value(model.draft)
+      .on("input", ({ value }) => Msg.Edited({ text: value }))),
+    h.div(h.button.attr("aria-disabled", model.saving ? "true" : undefined)
+      .attr("aria-describedby", model.error !== "" ? "save-error" : undefined)
+      .on("click", Msg.Submitted()).children("Save")),
+    model.error !== "" && h.p.attr("id", "save-error").attr("role", "alert").children(model.error)
   )
 })
 
