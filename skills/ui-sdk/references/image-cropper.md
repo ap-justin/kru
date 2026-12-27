@@ -40,7 +40,7 @@ export function AvatarForm({ src, onSave }: { src: string; onSave: (data: FormDa
           {corners.map((corner) => <ImageCropperHandle key={corner} position={corner} style={{ width: 16, height: 16, background: "white", translate: "-50% -50%" }} />)}
         </ImageCropperViewport>
         {error
-          ? <p role="alert" style={{ marginTop: 4 }}>This photo didn't load. Choose another one.</p>
+          ? <p role="alert" style={{ margin: "4px 0 16px" }}>This photo didn't load. Choose another one.</p>
           : <ImageCropperZoom aria-label="Zoom" />}
       </>}
     </ImageCropper>

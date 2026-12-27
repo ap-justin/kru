@@ -84,7 +84,7 @@ Give fields about the user a valid `autocomplete` token. Add a descriptive `name
 
 ## Errors that announce
 
-Mark failing fields `aria-invalid="true"`, point `aria-describedby` at the inline error text and focus the first invalid field. When submit validates, how an error is placed, and what a pending submit does are `ui-patterns` rules, pointed to from [reference/forms.md](reference/forms.md).
+Mark failing fields `aria-invalid="true"`, point `aria-describedby` at the inline error text and focus the first invalid field, unless the first error is reported at the button. When submit validates, how an error is placed, and what a pending submit does are `ui-patterns` rules, pointed to from [reference/forms.md](reference/forms.md).
 
 ## Accessible names everywhere
 
