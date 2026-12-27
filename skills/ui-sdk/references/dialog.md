@@ -17,6 +17,7 @@ export function RenameProject({ name, onRename }: { name: string; onRename: (nam
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (saving) return
     const next = String(new FormData(event.currentTarget).get("name"))
     setSaving(true)
     setFailed(false)
@@ -48,9 +49,11 @@ export function RenameProject({ name, onRename }: { name: string; onRename: (nam
           <Input defaultValue={name} required readOnly={saving} />
           <FieldError />
         </Field>
-        {failed && <p role="alert">Couldn't rename the project. Try again.</p>}
-        <DialogClose disabled={saving}>Cancel</DialogClose>
-        <button type="submit" disabled={saving}>{saving ? "Saving…" : "Save"}</button>
+        <div style={{ textAlign: "end" }}>
+          <DialogClose disabled={saving}>Cancel</DialogClose>
+          <button type="submit" aria-disabled={saving} aria-describedby={failed ? "rename-failed" : undefined}>{saving ? "Saving…" : "Save"}</button>
+          {failed && <p id="rename-failed" role="alert">Couldn't rename the project. Try again.</p>}
+        </div>
       </form>
     </DialogContent>
   </Dialog>
@@ -72,11 +75,11 @@ To open it from a menu item, move `open` to the parent and leave out `DialogTrig
 ```css
 .dialog {
   position: fixed;
-  inset: 0;
-  margin: auto;
+  inset: 15dvh 0 auto;
+  margin: 0 auto;
   width: min(28rem, calc(100vw - 2rem));
   height: fit-content;
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(85dvh - 1rem);
   overflow-y: auto;
 }
 .backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.4); }

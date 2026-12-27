@@ -139,7 +139,7 @@ Link straight to a referenced setting rather than describing the path to it: a "
 
 ## Errors say how to fix, next to where it broke
 
-An error is an instruction, and it belongs beside what failed. There are two kinds.
+An error is an instruction. Where it goes is `ui-patterns` → `reference/forms-and-mutations.md` → *An error sits closer to what caused it than to anything else*. There are two kinds.
 
 **A field's error** is the predicate its label completes (`ui-patterns` → `reference/forms-and-mutations.md` → *A field's error is the predicate its label completes*): a lowercase instruction in the operator's own figures, no full stop, never restating the label.
 

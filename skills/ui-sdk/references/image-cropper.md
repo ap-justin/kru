@@ -39,12 +39,13 @@ export function AvatarForm({ src, onSave }: { src: string; onSave: (data: FormDa
           <ImageCropperSelection style={{ borderRadius: "50%", boxShadow: "0 0 0 9999px rgb(0 0 0 / 50%)" }} />
           {corners.map((corner) => <ImageCropperHandle key={corner} position={corner} style={{ width: 16, height: 16, background: "white", translate: "-50% -50%" }} />)}
         </ImageCropperViewport>
-        <ImageCropperZoom aria-label="Zoom" />
-        {error && <p role="alert">This photo didn't load. Choose another one.</p>}
+        {error
+          ? <p role="alert" style={{ marginTop: 4 }}>This photo didn't load. Choose another one.</p>
+          : <ImageCropperZoom aria-label="Zoom" />}
       </>}
     </ImageCropper>
-    {failed && <p role="alert">Couldn't save the photo. Try again.</p>}
-    <button type="submit" disabled={!crop}>{saving ? "Saving…" : "Save photo"}</button>
+    <button type="submit" disabled={!crop} aria-describedby={failed ? "photo-failed" : undefined}>{saving ? "Saving…" : "Save photo"}</button>
+    {failed && <p id="photo-failed" role="alert">Couldn't save the photo. Try again.</p>}
   </form>
 }
 ```

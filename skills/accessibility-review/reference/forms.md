@@ -22,7 +22,7 @@ Clicking "Send me updates" toggles the checkbox, with no dead zone between them.
 
 ## Error messaging
 
-When validation runs, where focus goes, and where the error sits are `ui-patterns` rules: `skills/ui-patterns/reference/forms-and-mutations.md` → *A form's first validation pass is its submit; the correction pass is on change*, *A failed submit moves focus to the first invalid field*, *A field reads label, hint, control, error* and *A field's error is the predicate its label completes*. The ARIA wiring this audit checks:
+When validation runs, where focus goes, and where the error sits are `ui-patterns` rules: `skills/ui-patterns/reference/forms-and-mutations.md` → *A form's first validation pass is its submit; the correction pass is on change*, *A failed submit moves focus to the first invalid field*, *A field reads label, hint, control, error*, *An error sits closer to what caused it than to anything else* and *A field's error is the predicate its label completes*. The ARIA wiring this audit checks:
 
 ```html
 <label for="email">Email</label>
