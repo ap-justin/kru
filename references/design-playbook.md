@@ -1,10 +1,10 @@
 # Design playbook
 
-Work the way a painter does: **prepare, sketch, paint, detail.** Each stage has its own tools, and a tool stays in its box until its stage. Twelve steps. Each makes one kind of decision, on the frame, and leaves one written line in the **design notes**.
+Work the way a painter does: **prepare, sketch, paint, detail.** Each stage has its own tools, and a tool stays in its box until its stage. Twelve steps. Each makes one kind of decision and leaves its note in the **design notes**.
 
 `${CLAUDE_PLUGIN_ROOT}` below is the plugin's install dir: the directory above `references/`, when you `Read` this file rather than have it injected.
 
-- **Start a step when the one before it is done.** From step 6 on, *Done when* is read off a picture of the frame, taken at that step. A step planned in the notes and drawn later isn't done.
+- **Start a step when the one before it is done.** From step 6 on, *Done when* is read off a picture of the frame, taken at that step; what no still can show, as in step 12, is read off its line in the build spec. A step planned in the notes and drawn later isn't done.
 - **Open a step's rules when you reach that step, never a later stage's early.** Colors and corners pull the eye while the groups are still wrong. Read each entry the step names, from its `##` heading to the next one, and skip a "With a …" entry when the screen has no such thing. The rules hold the values; this file holds none.
 - **Carry the notes forward, not the rules.** The next step needs what was decided.
 - **Going back is normal.** When a later step shows an earlier one is wrong, change it there, then run every step after it again on that frame.
@@ -21,7 +21,7 @@ Work the way a painter does: **prepare, sketch, paint, detail.** Each stage has 
 
 ### 1. Purpose
 
-Who is here, what they came for, and what they must see first, second and third on each screen, at each moment: on arriving, partway through, and right after the main press. Write each question they come with as they'd ask it, with its answer in one short sentence, today's and the one they want to read when they're done. Write each job in the words they'd use for it ("Saturday's class is off"), not as the rows it changes, and the ones an answer leads to as well, each with the press that starts it. List the real content at its emptiest and its fullest.
+Who is here, what they came for, and what they must see first, second and third on each screen, at each moment: on arriving, partway through, right after the main press, during a wait and at an error. Write each question they come with as they'd ask it, with its answer in one short sentence, today's and the one they want to read when they're done. Write each job in the words they'd use for it ("Saturday's class is off"), not as the rows it changes, and the ones an answer leads to as well, each with the press that starts it. List the real content at its emptiest and its fullest.
 
 - **Note:** the why list, the questions with their answers, the jobs with their first press, and the data range.
 - **Done when** each moment on each screen has its first three things in order, and every list and field has its shortest and longest real value.
@@ -29,15 +29,15 @@ Who is here, what they came for, and what they must see first, second and third 
 
 ### 2. Path
 
-Follow the person through the whole task: where they arrive from, each screen, what happens after the last one, how they get back, and what a mistake costs. A job they'd say in one breath gets one way through, from its first press to a line that says it is all done, even when it touches many rows; doing it row by row is for changing one row. Before they press, the screen says what will happen, to what and until when. Every action that changes something gets its undo or its confirm here.
+Follow the person through the whole task: where they arrive from, each screen, what happens after the last one, how they get back, and what a mistake costs. A job they'd say in one breath gets one way through, from its first press to a screen that shows it is all done, even when it touches many rows; doing it row by row is for changing one row. Before they press, the screen says what will happen, to what and until when. Every action that is hard to reverse gets its undo or its confirm here.
 
-- **Note:** the path in one line, `from → screens → what's next`, with the way back, then each job from step 1 with its presses and the line it ends on, then each action that changes something and its undo or confirm.
-- **Done when** every screen has a way in, a way out and a next step, every job ends on words on the screen and not on something that has gone away, and no action is left without an undo or a confirm that needs one.
+- **Note:** the path in one line, `from → screens → what's next`, with the way back, then each job from step 1 with its presses and what it ends on, then each action that changes something and how it is taken back, or its confirm.
+- **Done when** every screen has a way in, a way out and a next step, every job ends on words on the screen, or, after a confirmed delete, on the state it leaves (forms → *A confirmed destructive act reports itself by the state it leaves*), and every action that is hard to reverse has an undo or a confirm.
 - **Open:** flow → *Every screen states its place in the hierarchy*, *Every screen has a marked way out*, *Terminal screens hand off the next action*, *Back reflects a real, restorable state*; errors → *An irreversible action is confirmed or undoable, never neither*; `ux-copy` → *Undo beats confirmation*. With several steps in one job: states → *A multi-step flow shows the step count and current position*.
 
 ### 3. Cut
 
-List what each screen could show or ask for, and keep what steps 1 and 2 need. Rare options wait behind a press. A value the system can work out is never asked for. Step 1's answers and the presses that start its jobs always stay.
+List what each screen could show or ask for, and keep what steps 1 and 2 need. Rare options wait behind a press. A value the system can work out is never asked for. Step 1's answers and the presses that start its jobs are never cut; past three secondary ones, the rest go in the menu.
 
 - **Note:** what was cut or moved behind a press.
 - **Done when** taking away any item left would cost the person something on step 1's list, and everything steps 1 and 2 need is still there.
@@ -53,17 +53,17 @@ Before the first frame, look at what is already there: the product's own closest
 
 ## Sketch: in gray, with the real text
 
-Use the system's grays, real words and real data. Color, icons and finish wait for the paint.
+Use the system's grays, real words and real data. Color waits for the paint, icons and finish for the detail; a gray box holds an icon's place.
 
 ### 5. Show, then say
 
-Pick the form of each item that is left: a picture, a figure, a list, a field, a button. Begin with step 1's first thing at each moment, and find the form a person takes in at a glance; the menu and the frame around it come later. Show what can be shown, with the control people already know for that job. A mark that somebody has to learn first, such as a number, a strike or a color that stands for something, is a code, not a picture: use the word. Then write the words that remain, in the person's own terms.
+Pick the form of each item that is left: a picture, a figure, a list, a field, a button. Begin with step 1's first thing at each moment, and find the form a person takes in at a glance; the menu and the frame around it come later. Show what can be shown, with the control people already know for that job. A mark that somebody has to learn first, such as a number, a strike or a color that stands for something, is a code, not a picture: use the word. An old value struck through beside its new one needs no learning. Then write the words that remain, in the person's own terms.
 
 - **Note:** each item and its form, each moment's first thing on top.
-- **Done when** a stranger could say each of step 1's answers and point at each job's first press from the picture alone, no sentence repeats what they'd read there anyway, every control matches what it does, and every label, button and error is its final text.
+- **Done when** a stranger could say each of step 1's answers and point at each job's first press, or at the menu that holds it, from the picture alone (at this step, a quick gray drawing), no sentence repeats what they'd read there anyway, every control matches what it does, and every label, button and error is its final text.
 - **Open:** directions → *Start from a feature, never the shell*; words → *A fact the interface can show is shown, not written*, *A figure's scope rides in its label*; hierarchy → *Displayed data is labelled only where format and context can't label it*; signifiers → *The element must match the behaviour it carries*, *Match the convention rather than inventing one*; labels → *Speak the user's language, not the system's*, *The same concept keeps the same word everywhere*; `ux-copy` → *Labels name what is needed*, *Verb-first buttons*, *Errors say how to fix, next to where it broke*. With a field or a choice: forms → *A value the user can change is the control that changes it*, *A choice of real options is a select whose options carry their own mark*, *A count the person knows is a number field or a select, never a slider*, *Two actions are two buttons, and the done one goes*, and errors → *Make the invalid input unreachable, don't just validate it afterwards*. With rows people press: lists → *In a clickable row, the name opens the item and the rest of the row does the row's action*. With a picture, a product shot or a diagram: media → *A picture shows what its section claims*, *A product mock shows this product, readably*, *A diagram is for connections*.
 
-**Pick the layout here.** On a new screen, a redesign or an unsettled layout, draw two or three different structures in gray, quickly, on the real data (handoff → *Compare layouts before finishing one*; tells → *Layout*). First read each one cold, as somebody who has never seen it: say step 1's answers from the picture, point at where each job starts, and name the parts of the screen and what each holds. One where that has to be worked out isn't the pick, however much it fits on one screen. Then walk step 2's path through each one as step 1's person, in their situation: what they do with their hands and eyes, how many places a whole job sends them to, what moves when they press, what they have to remember. Take the one that fits how they work, and add the best idea from the others. A hole, an empty moment or a crowded row in a quick drawing is work for steps 6 to 9, not a reason to drop a structure.
+**Pick the layout here.** On a new screen, a redesign or an unsettled layout, draw two or three different structures in gray, quickly, on the real data (handoff → *Compare layouts before finishing one*; tells → *Layout*, and for a marketing page *Marketing and showcase pages*). First read each one cold, as somebody who has never seen it: say step 1's answers from the picture, point at where each job starts, and name the parts of the screen and what each holds. One where that has to be worked out isn't the pick, however much it fits on one screen. Then walk step 2's path through each one as step 1's person, in their situation: what they do with their hands and eyes, how many places a whole job sends them to, what moves when they press, what they have to remember. Take the one that fits how they work, and add the best idea from the others. A hole, an empty moment or a crowded row in a quick drawing is work for steps 6 to 9, not a reason to drop a structure.
 
 - **Note:** why the picked one fits the person better, and what it took from the others.
 
@@ -74,7 +74,7 @@ Steps 6 to 9 happen on one gray drawing of the main screen, in the picked layout
 Work from the outside in: first the parts of the screen, named by what the person does with each (still to do, done, what it adds up to), then the items in a part, then the facts in an item. Put what belongs together close together, as one block, and leave clearly more space around the block than inside it. A control, its result and its error sit with the thing they act on, and a total sits with the lines it adds up. A loose group is closed up; pushing the groups further apart doesn't fix it.
 
 - **Note:** the groups by name, the screen's parts first, each with the gap inside it and the gap around it, measured on the picture.
-- **Done when** each heading, read alone, is true of every item under it at every moment (an item that a press has finished isn't still under what's left to do), nothing else on the screen sorts the same items a second way, and on the frame, small and gray, you can trace one box around each group, each box matches one group on the list, and the gaps pass the layout entry.
+- **Done when** each heading, read alone, is true of every item under it at every moment (an item that a press has finished isn't still under what's left to do), nothing else on the screen sorts the same items a second way, and on the frame, small and gray, you can trace one box around each group, each box matches one group on the list, and the gaps pass layout → *The space around a group is larger than the space inside it*.
 - **Open:** layout → *The space around a group is larger than the space inside it*, *Separate with space first, then a background step, then a border*, *A group keeps an edge when its lines go*, *Indent only for a nested level*, *A container matches the group it contains*; lists → *A control sits next to what it acts on, and siblings share one gap*, *Each fact about an item gets its own place*. With a field: forms → *A field reads label, hint, control, error*. With anything that can be refused: forms → *An error sits closer to what caused it than to anything else*.
 
 ### 7. Rank
@@ -135,7 +135,7 @@ Look at each finished frame small and gray, then at full size, as somebody who h
 
 | What you see | Go back to |
 |---|---|
-| A dead end, a job done row by row or with no word that it's done, or an ask before the person knows why | 2 |
+| A dead end, a job done row by row or with nothing that shows it's done, or an ask before the person knows why | 2 |
 | Too much on the screen, or a field nobody needs | 3 |
 | Ignores the screens around it, or could be any other product | 4 |
 | A lot to read, a mark you have to work out, a job with no obvious start, or a control that doesn't fit its job | 5 |
@@ -151,7 +151,7 @@ Look at each finished frame small and gray, then at full size, as somebody who h
 
 ## Other work
 
-- **Redesign of a live page.** Steps 1 to 3 start from the live page: keep its sections and their order, and count its words. A different order is a suggestion for the owner, not a change.
+- **Redesign of a live marketing page.** Steps 1 to 3 start from the live page: keep its sections and their order, and count its words. A different order is a suggestion for the owner, not a change.
 - **Small change.** Enter at the step the change belongs to, then run every step after it on the whole screen. A new field enters at 3; a color enters at 10.
 - **Marketing page.** `landing-page` answers steps 1, 3, 5 and 7 in more detail: the visitor, the length, the proof and what shows it, and how loud each section is. The other steps stand.
 - **No design system yet.** Settle the look before step 10 (directions, color, depth, `design-system`), and the logo with `brand-marks`. Compare looks on one real screen that has passed step 9.
