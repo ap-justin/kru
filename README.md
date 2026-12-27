@@ -138,6 +138,7 @@ Slash commands still work in Claude Code; **the contract is the skill file** und
 **Capture and planning**
 - `skills/brainstorm`, `brief`, `todo`, `issue`, `todos`, `issues`, `briefs` — grill, persist, or reconcile store artifacts; batch skills return picks for the next task.
 - `skills/copy-deck` — marketing page deck via `conversion-copywriter`.
+- `skills/cinetic`: direct a launch film, explainer, title or moving type made as a file; the `motion-designer` seat builds one with it.
 - `skills/remember/SKILL.md` — bank a cross-project preference when the task states what to remember.
 
 **Hygiene and look-back**
