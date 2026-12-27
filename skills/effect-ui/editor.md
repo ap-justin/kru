@@ -20,11 +20,11 @@ export const Editor = Html.component({
   name: "Editor",
   props: Schema.Struct({}),
   model: Schema.Struct({
-    draft: Schema.String, saved: Schema.String, error: Schema.String, saving: Schema.Boolean
+    draft: Schema.String, saved: Schema.NullOr(Schema.String), error: Schema.String, saving: Schema.Boolean
   }),
   message: Msg
 }).make({
-  init: () => ({ draft: "", saved: "", error: "", saving: false }),
+  init: () => ({ draft: "", saved: null, error: "", saving: false }),
   update: {
     Edited: ($, { text }) => $.evolve({ draft: text }),
     Submitted: $ => $.model.saving
@@ -34,7 +34,7 @@ export const Editor = Html.component({
     Failed: ($, { reason }) => $.evolve({ error: reason, saving: false })
   },
   view: (h, model) => {
-    const saved = model.error === "" && model.saved !== "" && model.saved === model.draft
+    const saved = model.error === "" && model.saved === model.draft
     const label = model.saving ? "Saving…" : saved ? "Saved" : "Save"
     // every label shares one grid cell, so the widest sets the button's width
     const layer = (text: string) =>
