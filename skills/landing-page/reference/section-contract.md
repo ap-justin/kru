@@ -56,14 +56,14 @@ sections:
 
 | field | what it is | what downstream does with it |
 |---|---|---|
-| `placement` | the stage and level the deck was built for | the designer knows the hero is carrying identification, not a claim |
+| `placement` | the stage and level the deck was built for | the designer knows when the hero is carrying identification instead of the position |
 | `position` | the settled position the headline was cut from | nothing mounts it; it is what a later edit has to stay consistent with |
 | `budget` | the section count and why | a section added later has to displace one |
 | `id` | stable slug, never renumbered | the anchor, the component name, the gap's address |
 | `rank` | how loud the section is against the others, from its place (`SKILL.md` step 6) | the designer spends it by `drawing-the-deck.md` → *Spend the rank* |
 | `context` | a section already on the page beside the ones asked for: its `id`, its headline, and a `rank` read from its code (heading size, picture, ground); a guess goes in `gaps` as `assumed` | the designer draws its edge and judges the ranks against it; the builder leaves it as it is |
 | `job` | one clause, reader-facing | the section's form |
-| `claim` | the single assertion — the step-3 chain, one link per section. `null` only on a section that repeats an action already argued for, which is why a close carries `proof` only for a fact in its copy | a section with two claims is two sections. The hero's one claim is the position: what this is and what sets it apart |
+| `claim` | the single assertion — the step-3 chain, one link per section. `null` only on a section that repeats an action already argued for, which is why a close carries `proof` only for a fact in its copy | a section with two claims is two sections. The hero's one claim is the job `selector.md` gives it, put as an assertion. Where that job is the mechanism or the differentiator, the claim is the position, and what this is and what sets it apart count as one. At sophistication 5 the claim is the identification `selector.md` asks for instead |
 | `proof` | the evidence, **with its source**, or the literal `show` when the demonstration is the evidence, or `gap`. A fact in the copy that the claim doesn't rest on, such as a fee, is a further item with its own source | the designer places it inside this section, beside the claim |
 | `show` | what the visitor sees happen (`SKILL.md` step 4). `null` when nothing can show the claim: the section stays type. A form or a list the visitor works in the hero has only `seen` and `source` | the designer draws it, or asks for it when `source` is `gap`; the builder mounts `alt` |
 | `copy` | slot → verbatim string. Slots are whatever the section has: `eyebrow`, `headline`, `subhead`, `body`, `items[]`, `example` (the `Example` tag on a demonstration). Words inside a product screen that is only shown are the product's own and stay in `show`, while the labels and prices of a form or a list the visitor works are slots here; code the reader copies is a `code` slot, taken from the docs or a tested call | mounted character-for-character |
@@ -95,12 +95,12 @@ sections:
     proof: show
     show:
       seen: "one customer thread in the shared inbox, unassigned; a teammate is picked in the thread; the thread and its row in the list now carry their name"
-      still: "the thread and its row, both showing the same teammate's name"
+      still: "the thread with its teammate menu open and one name ticked, that name already showing on the thread and on its row"
       plays: true
       source: "the inbox at /inbox, with sample conversations"
       alt: "A teammate is picked in a customer thread, and the thread and its row in the list then show their name."
     copy:
-      headline: "Every message has an owner."
+      headline: "Give every message an owner."
       subhead: "A shared inbox for the whole team, with no forwarding and no second tool."
       example: "Example conversation"
     cta:
@@ -123,12 +123,12 @@ sections:
     job: "clear the one thing that stalls an in-app upgrade"
     claim: "switching puts nothing at risk"
     proof:
-      - "billing terms: monthly, prorated, cancel in settings"
+      - "billing terms: monthly, prorated, cancel in settings, the plan runs to the end of the period"
       - "team setup docs: existing conversations stay in the inbox"
     show: null
     copy:
       headline: "Nothing moves."
-      body: "Your existing conversations stay where they are. Billing is monthly and prorated; cancel from settings and the team plan ends at the period."
+      body: "Your existing conversations stay where they are. Billing is monthly and prorated; cancel from settings and the team plan runs to the end of the period."
   - id: close
     rank: 2
     job: "repeat the action with the risk already answered"
