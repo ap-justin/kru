@@ -45,9 +45,9 @@ fields.map((field, i) => <input key={field.id} {...register(`rows.${i}.v`)} />)
 <input id="email" {...register('email')}
        aria-invalid={!!errors.email}
        aria-describedby={errors.email ? 'email-error' : undefined} />
-{errors.email && <p id="email-error" role="alert">{errors.email.message}</p>}
+{errors.email && <p id="email-error">{errors.email.message}</p>}
 ```
-Every attribute above is yours: the `id`/`htmlFor` pair, `aria-invalid`, the `aria-describedby` pointing at the message element, and the `role="alert"` that makes a message appearing after submit announce itself.
+Every attribute above is yours: the `id`/`htmlFor` pair, `aria-invalid`, and the `aria-describedby` pointing at the message element. A failed submit moves focus to the first invalid field (`shouldFocusError`), which reads its message out, so the message needs no `role="alert"`.
 
 ## `useFormContext`
 `useFormContext()` returns **`null`** outside a `<FormProvider>` (reproduced), so the failure is `Cannot destructure property 'register' of 'useFormContext(...)' as it is null` at the child — not a message naming the missing provider. A field component meant to work both inside and outside a provider takes `control` as a prop instead; one that requires the provider should say so where it fails.
