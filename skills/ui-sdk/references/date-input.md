@@ -52,7 +52,7 @@ export function DueDate({ due, onSave }: { due: string | null; onSave: (due: str
       <DateInput locale="en-GB" value={date} defaultValue={due} onValueChange={setDate} min="2000-01-01" />
       <FieldError />
     </Field>
-    <button type="submit">Save date</button>
+    <button type="submit" style={{ marginTop: 16 }}>Save date</button>
   </form>
 }
 ```
