@@ -25,7 +25,7 @@ Two axes, both Eugene Schwartz, *Breakthrough Advertising* (1966):
 - **awareness** — what the reader already grants: unaware → problem-aware → solution-aware → product-aware → most-aware. Sets where the page starts and how far it has to travel.
 - **sophistication** — how many times this market has already heard a claim like this one, on a five-level ladder. Sets what the headline has to do to still be read.
 
-They are independent, and the pair picks the template. Full table: `reference/selector.md`.
+They are independent: awareness picks the template, sophistication sets the hero's lead. Full table: `reference/selector.md`.
 
 **A stage is diagnosed from the traffic, never asserted.** What places it:
 
@@ -132,7 +132,7 @@ The output is a **SECTION deck**, an ordered, closed set of sections. Shape, fie
 
 ## What the deck leaves out
 
-- **Numbers only the business has.** This seat writes pricing-page prose and never picks a price, a tier count, or what sits in a tier. Those arrive as given facts; absent, each is a named gap and the section ships with its slot empty.
+- **Numbers only the business has.** This seat writes pricing-page prose and never picks a price, a tier count, or what sits in a tier. Those arrive as given facts; absent, each is a named gap, and on a new page the slot ships empty.
 - **Proof that was not supplied.** A customer quote, a metric, a logo, a rating, a customer count, a case-study result — each either arrived with a source or it is a gap. An unsourced one is fabrication, and the plausible placeholder is the worst: `Join 10,000+ teams` mounts and reads exactly like a fact.
 - **Voice-of-customer language.** The reader's own words come from supplied research — reviews, tickets, interview transcripts. Where none arrived, the copy uses plain language and the return says which phrases are the writer's guess.
 - **Compliance and legal claims** — certifications, uptime figures, guarantees, regulatory status. Given facts, quoted exactly or named as gaps.

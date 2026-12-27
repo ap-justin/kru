@@ -31,7 +31,7 @@ position:                       # reference/positioning.md
   category: <the frame>
   alternative: <what they do instead>
   differentiator: <what this has that it doesn't>
-budget: <section count and the price/risk/temperature that set it, or `the live page's` with each structure change the owner accepted; visible words, beside the live page's for a redesign>
+budget: <section count and the price/risk/temperature that set it, or `the live page's` with each structure change the owner accepted; visible words, beside the live page's where there is one>
 gaps: [...]
 sections:
   - id: <stable slug>
