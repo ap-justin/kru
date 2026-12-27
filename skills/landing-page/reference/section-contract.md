@@ -91,7 +91,7 @@ sections:
   - id: hero
     rank: 1
     job: "name the thing they already came for, and the mechanism that makes it different"
-    claim: "assignment state belongs on the message"
+    claim: "a shared inbox where picking a teammate puts the owner on the message itself"
     proof: show
     show:
       seen: "one customer thread in the shared inbox, unassigned; a teammate is picked in the thread; the thread and its row in the list now carry their name"
@@ -121,8 +121,10 @@ sections:
   - id: objection
     rank: 3
     job: "clear the one thing that stalls an in-app upgrade"
-    claim: "switching costs nothing and is reversible"
-    proof: "billing terms — monthly, prorated, cancel in settings"
+    claim: "switching puts nothing at risk"
+    proof:
+      - "billing terms: monthly, prorated, cancel in settings"
+      - "team setup docs: existing conversations stay in the inbox"
     show: null
     copy:
       headline: "Nothing moves."
