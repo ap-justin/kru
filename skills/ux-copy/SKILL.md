@@ -10,8 +10,8 @@ user-invocable: false
      TEAM-ADAPTED, not verbatim:
      - four house rules, each marked *house rule* where it sits: a label says what is needed in a newcomer's words and a
        group label names each member (Labels name what is needed); no prose where the flow already says it (Prose the flow
-       already says); a button confirming an errand is named for what the person did, and a label ends on its last word,
-       never in `…` (both Verb-first buttons).
+       already says); a button confirming an errand is named for what the person did, and a button, link or menu label ends on
+       its last word, with `…` only for work in progress or text cut to fit (both Verb-first buttons).
      - field errors are `ui-patterns` → `reference/forms-and-mutations.md` → *A field's error is the predicate its label
        completes*: a lowercase instruction in the operator's figures, no full stop, never restating the label. Upstream's
        full-sentence field error is that predicate; system-level errors keep the fix and where, and are written as
@@ -119,7 +119,7 @@ A button label starts with a verb naming the action: "Send", "Save draft", "Dele
 
 *House rule, the stated exception:* a button that confirms an errand the person did is named for what they just did ("I've messaged them"), not for the next state.
 
-*House rule:* a button, link or menu label ends on its last word, even when a question, dialog or menu follows: "Export", not "Export…" or "Export...". Its accessible name does the same. `…` stays for work in progress ("Saving…"), text cut to fit and the hint inside an empty field.
+*House rule:* a button, link or menu label ends on its last word, even when a question, dialog or menu follows: "Export", not "Export…" or "Export...". Its accessible name does the same. `…` stays for work in progress ("Saving…"), text cut to fit and the hint inside an empty field, whose words follow *Placeholders show an example*.
 
 A `mailto:` link opens a draft in the person's mail app, so its label says that: "Email us", never "Send request" or "Submit". A send verb makes them think the request has gone when only a draft has opened.
 
@@ -232,6 +232,7 @@ A placeholder shows a realistic example in the format the field accepts, `name@e
 | `Save Changes` beside `Discard changes` | One case per element type |
 | A field error that restates its label or ends with a full stop | The predicate: `required`, `at least 8 characters` |
 | `—` or `–` inside a string | Restructure; a range takes a hyphen |
+| `…` or `...` ending a button, link or menu label, except for work in progress or text cut to fit | Cut it: "Export" |
 | A `mailto:` link labelled `Send`, `Submit` or `Request` | Name the draft: "Email us" |
 | A rate or percentage with no count beside it | Name the base: "12% of 340 orders" |
 
