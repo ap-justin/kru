@@ -45,7 +45,7 @@ Three styles: **head-to-head** (take the leader in an existing category; needs c
 
 The unique attributes say what the alternatives lack, never what the product is. A page built from them alone leaves out the parts every visitor expects, or lines them up as logos, and nobody can tell that the product does the whole job.
 
-So write the job this product does, as it is sold, in one line, from the visitor's first step to their last, including each step it does that they need another tool for today. (On a page about one feature or one offer, it is the job that feature or offer does. An about page argues for the people behind it, so its hero shows them and nothing is sorted. Where the offer is goods, a place, an event or somebody's work, paid or free, that is the core: a picture of it whole, in use, being done or finished shows the job, and booking it, paying for it or having it delivered is no part of the job.) Then ask of each part: **take it away, and does this product still do that whole job?**
+So write the job this product does, as it is sold, in one line, from the visitor's first step to their last, including each step it does that they need another tool for today. (On a page about one feature or one offer, it is the job that feature or offer does. An about page argues for the people behind it, so its hero shows them and nothing is sorted. Outside software, the thing, place, event or work people come for is itself the core: a picture of it whole, in use, being done or finished, or of the people who do it, shows the job, and booking it, paying for it or having it delivered is no part of the job.) Then ask of each part: **take it away, and does this product still do that whole job?**
 
 | without it | the part is | where it goes |
 |---|---|---|
