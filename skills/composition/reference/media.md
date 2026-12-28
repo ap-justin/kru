@@ -27,8 +27,8 @@
 | something with nothing to see: insurance, a pension | a photograph of the people or the home it is for, else one symbol |
 
 **Two kinds at once** (a lock with an app, dinner ordered on a phone, a service that posts real letters): each picture takes the kind its own claim is about. So does a picture of something real beside the product: the problem as it looks today, the customer who is quoted, the card that comes in the post.
-**Software is drawn clean:** crisp edges, flat fills, thin even lines, the interface's own type, real words and figures. It has no paper, leather, wood or metal, and no object stands for it or for one of its parts. A real document it reads (a scanned receipt, a parish register) is shown as the scan it is.
-**Check:** cover the page's words and shrink all its pictures together until no word in them reads. Someone who hasn't seen the page still names the right kind of product; the pictures that suggest another kind are made again.
+**Software is drawn clean:** crisp edges, flat fills, thin even lines, the interface's own type, real words and figures. Drawing it adds no paper, leather, wood or metal that its real screen lacks, and no object stands for it or for one of its parts. A real document it reads, or makes to be printed or sent (a scanned receipt, an invoice, a CV), is shown as it is.
+**Check:** cover the page's words and shrink all its pictures together until no word in them reads. Someone who hasn't seen the page still names the right kind of product (for software, they name its screens, its code or its system); the pictures that suggest another kind are made again. A product with nothing to see skips this.
 
 ## The system behind a screen
 
@@ -56,7 +56,7 @@
 - Its buttons don't have the color of the page's own buttons. They take a neutral, or the color of the customer's site.
 - Nothing in it reacts to a pointer or takes focus: `role="img"` with its `alt` as the label on the outside (`aria-hidden` where the `alt` is empty), `inert` on the inside.
 
-Keep the turn slight enough that the words still read easily; a steep view from above loses them. Nothing floats beside it, glows behind it or holds it: what a chip would say goes on the screen or into the page's text. Three things may share the picture: the system it sets off (*The system behind a screen*), a real thing that comes with it, such as a bank's card, and what a person says to the product, because the request is half of what happens. The last floats beside the result as a speech bubble, and has to read as speech: a whole sentence somebody would say, in a bubble with a tail or a corner that points at the speaker, in neither the shape nor the color of the page's buttons. A form the visitor really works is no picture and gets none of this. Values to start from, judged by eye after that:
+Keep the turn slight enough that the words still read easily; a steep view from above loses them. Nothing floats beside it, glows behind it or holds it: what a chip would say goes on the screen or into the page's text. Three things may share the picture: the system it sets off (*The system behind a screen*), a real thing that comes with it or that it makes, such as a bank's card or a printed CV, and what a person says to the product, because the request is half of what happens. The last floats beside the result as a speech bubble, and has to read as speech: a whole sentence somebody would say, in a bubble with a tail or a corner that points at the speaker, in neither the shape nor the color of the page's buttons. A form the visitor really works is no picture and gets none of this. Values to start from, judged by eye after that:
 
 ```css
 .stage  { perspective: 1900px; }  /* 1100px on a phone */
