@@ -132,7 +132,7 @@ Every kept place names what closes it: a picture with the type docked at its edg
 - **Several endings** sit together, the easiest to take back first.
 - **A list above it** comes whole or a page at a time, with a pager or a "Show more". It never loads more by itself as the person scrolls, or the page's end keeps moving away. A page that can't have an end, such as a feed, a chat or an editor, has the action as the last item in its menu.
 - **Where ending the thing is the page's whole job**, as on a page to cancel a plan, it is the main action, after what the person has to read or choose first.
-**Check:** at 1440, at 375 and in the source, name what sits below and beside the action, inside the page, tab, row, part or menu where the points above put it last. Any other content or action there is the defect; in a row, only what comes after it is. The site's navigation and footer, a bar that stays in place, another ending and the action's own line of text aren't, nor is the secondary beside it where it is the main action ("Keep plan" beside "Cancel plan").
+**Check:** at 1440, at 375 and in the source, name what sits below and beside the action, inside the page, tab, row, part or menu where the points above put it last. Any other content or action there is the defect; in a table or list row, or a card in a list, only what comes after it is. The site's navigation and footer, a bar that stays in place, another ending and the action's own line of text aren't, nor is the secondary beside it where it is the main action ("Keep plan" beside "Cancel plan").
 
 ## Order on the page is order in the source
 
@@ -168,7 +168,7 @@ Every kept place names what closes it: a picture with the type docked at its edg
 
 **Default it corrects:** a dialog taller than the viewport whose Save scrolls away with the form, or hides behind the on-screen keyboard.
 **Rule:** the dialog caps at `max-height: 100dvh`, the body scrolls, and the action row sits outside the scroll area in stable chrome (a footer with safe-area padding). A primary action never sits where resize, zoom or scrolling can clip it. A menu, select list or nav panel caps at the space left on its side of the trigger: `modern-css` → `reference/defensive.md` → *A popup caps at the space it has, and scrolls*.
-**Check:** at 200% zoom and phone landscape, the action row stays visible with the body scrolled to either end. The action that ends the thing is the body's last line (*The action that ends a thing comes last on its page*).
+**Check:** at 200% zoom and phone landscape, the action row stays visible with the body scrolled to either end. In a dialog that shows the whole thing, the action that ends it is the body's last line (*The action that ends a thing comes last on its page*).
 
 ## Room for translated text
 
