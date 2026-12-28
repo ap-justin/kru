@@ -45,7 +45,7 @@ A single layout, refined, is never compared with anything, so its first weakness
 
 - Before any detail, in gray at the end of the playbook's step 5, draw 2 or 3 genuinely different layouts of the screen's main state at the width its primary audience uses (`${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/layout.md` → *The primary audience's frame is drawn first*), on the real data. Different means a different structure (table against cards against a split view), not a different spacing. On a marketing page that is already live, the layouts differ in how each section shows its point: its sections and their order hold unless the owner chose otherwise (`${CLAUDE_PLUGIN_ROOT}/skills/landing-page/SKILL.md` → *The method*).
 - Compare them as the playbook's step 5 says: read each one cold, then walk the path through it as the person. Pick one with a reason from the why list, and finish only that one.
-- The others stay on a `Directions` page, one line each on why not, until the PM's approval. Where the brief itself asks for a quick comparison in local files, they stay as files beside the pick, and the return gives the same line for each. A pick that turns on a product call goes to the open questions with a recommendation.
+- The others stay on a `Directions` page, one line each on why not, until the PM approves the screen. Where the brief itself asks for a quick comparison in local files, they stay as files beside the pick, and the return gives the same line for each. A pick that turns on a product call goes to the open questions with a recommendation.
 
 ## Compare looks before drawing a whole marketing page
 
@@ -61,15 +61,15 @@ A page can pass every check and still be one its owner dislikes, and after a ful
 Whoever opens the canvas takes the frames on its pages for the design, so each frame off the notes pages has one of these reasons to be where it is:
 
 - **It is the current design:** a screen in one of its states, widths, themes or data shapes, or for one of its audiences, or a part or board the brief asks to see on its own. Its notes, and a mark or picture the package hands over, belong with it. A screen, part or board the design leaves alone, or a screen that has shipped from this canvas, is the current design too, until this design replaces it.
-- **It is waiting for a choice.** Layouts and directions that were never picked sit on the `Directions` page until the PM's approval, and the first run after it starts by moving them as below and removing the empty page. A marketing page's two looks stand beside each other until the owner picks one, then the other joins the `Directions` page.
-- **The brief or the owner asks for a before and after.** Today's screen then sits on the `Directions` page, named as today's, until that approval. What a comment on it asks for goes on the design. It is a picture of the running product, in the same state and at the same width as the frame it is compared with, never put together from the code's class names; with no way to open the product, ask the PM for the picture. Without that request, a screen this design changes isn't also shown as it is today, since the product shows that.
+- **It is waiting for a choice.** Layouts and directions that were never picked sit on the `Directions` page until the PM approves the screen they were drawn for, and the first run after it starts by moving them as below, and removes the page once it is empty. A marketing page's two looks stand beside each other until the owner picks one, then the other joins the `Directions` page.
+- **The brief or the owner asks for a before and after.** Today's screen then sits on the `Directions` page, named as today's, until that approval. When a comment on it asks to change the screen, the change goes on the design. It is a picture of the running product, in the same state and at the same width as the frame it is compared with, never put together from the code's class names; with no way to open the product, ask the PM for the picture. Without that request, a screen this design changes isn't also shown as it is today, since the product shows that.
 
-**Any other frame moves to a page named `Notes · old designs`, the last on the canvas:** one the current design replaces, a changed screen as it is today, a second copy, a leftover draft. Never delete it, since a deleted frame can be gone for good. Where there are no pages, a section or folder of that name does the same. Where you can, change a frame in place instead, so that its comments and links stay on the current design.
+**Any other frame moves to a page named `Notes · old designs`, the last on the canvas:** one the current design replaces, a changed screen as it is today, a second copy, a leftover draft. Never delete it, since a deleted frame can be gone for good. Where there are no pages, a section or folder of that name does the same. Where you can, change a frame in place instead, a person's sketch aside, so that its comments and links stay on the current design.
 
 - The move changes nothing on the frame, so a sign-off, somebody else's hand in it, or a brief that forbids deleting doesn't stop it. The final message names each frame you moved, with why it no longer belongs.
 - Nothing on that page is built, checked or changed again. What a comment there asks for goes on the frame that replaced it.
 - When the owner turns the new design down, it trades places with the old frames.
-- A frame with none of those reasons that somebody else drew and this design doesn't replace, such as a sketch beside the screens, stays where it is, and so does one whose purpose you can't tell. Name each to the PM.
+- A frame with none of those reasons that a person drew and this design doesn't replace, such as a sketch of something it doesn't draw, stays where it is, and so does one whose purpose you can't tell. Name each to the PM.
 
 ## Canvas and the bundled Claude Code `design` skill (designer loads)
 
@@ -128,11 +128,11 @@ Where the repo names a library, the workflow above runs with these changes; the 
 
 For each change asked for, in the brief, a message or a comment:
 
-1. **Say what it is for,** in one line that leaves out the screen it was asked on. That screen is only where somebody noticed. "Show the guest's own time", asked on a booking page, is for every time a guest reads, so the reminder email takes it too.
+1. **Say what it is for,** in one line that keeps the thing it is about (orders, a guest's time) and leaves out the screen it was asked on. That screen is only where somebody noticed. "Show the guest's own time", asked on a booking page, is for every time a guest reads, so the reminder email takes it too.
 2. **List every frame that line is true of,** from what each frame shows and not from its name: every tab and state, both widths, each audience's view, and shared parts such as headers, cards and borders. A frame on the `Directions` page stays as drawn, unless the change was asked on it since the last pick. A picture of today's screen, or a frame you only name to the PM, always stays as drawn.
 3. **Change all of them in this round.** A frame a person has signed off takes only what this round asks for; an earlier change it missed is named to the PM. Any other frame on that list that keeps the old form has its reason in the design notes.
 
-The same holds with nothing asked: one kind of fact or part takes the same form and the same detail on every frame of the current design that shows it (each of a marketing page's two looks by itself), unless the state, the reader or the moment gives a reason not to, or the width has no room for it. Where a frame you draw differs from a screen the design leaves alone, yours takes that screen's form. On a frame a person has signed off, leave the difference and name it to the PM, since an edit voids the sign-off.
+The same holds with nothing asked: one kind of fact or part takes the same form and the same detail on every frame of the current design that shows it (each of a marketing page's two looks by itself), unless what the person needs on that frame differs, as a list needs less than the page behind it, or the width has no room for it. Where a frame you draw differs from a screen the design leaves alone, or from a frame a person has signed off, yours changes, unless the repo's system or a change asked for has moved past that one. Any difference such a frame is left with is named to the PM.
 
 ## Revising from comments
 
