@@ -76,7 +76,7 @@ A visitor believes what they see or try over what they read, and gives each sect
 | who is behind it | the people themselves, at their own work |
 | terms, a price, a guarantee | nothing: it stays type, unless the visitor works it in the hero (below) |
 
-- **The picture says what its heading says** (under a plain label, what the claim line says), the hero first. Write "the heading says X, the first thing I see is Y". When Y is something else, however true, it belongs to the section that claims it, and this one needs another picture.
+- **The picture says what its heading says** (under a plain label, what the claim line says), the hero first. Write "the heading says X, the first thing I see is Y". When Y is something else, however true, it belongs to the section that claims it, and this one needs another picture. In a range, Y is one of the items it names.
 - **The real thing first, where one says it at a glance** (a screen, a place, a person at work), **then a diagram of how it works, then one plain symbol.** A symbol is a single familiar object. A drawn scene (a landscape, an invented figure acting the idea out, objects arranged to tell a story) is never a `show`, and neither is decoration that explains nothing. A symbol explains and never proves: its claim keeps a fact as proof, and the symbol promises nothing the product doesn't do. One or two on a page. What makes each work: `${CLAUDE_PLUGIN_ROOT}/skills/composition/reference/media.md` → *A product mock shows this product, readably*, *A diagram is for connections*, *A symbol says one idea at a glance*.
 - **The hero shows the first of five that fits: a working form, its headline's promise happening, a diagram where the headline says how it works, a symbol, or `null`.** The working form is what the visitor came to use, started on the page (a route-and-dates search, open appointment slots, the plans to choose from), never an email box or a link to a later page that has it; the cut test skips it. The promise happening is more than what it leaves behind: a finished report is a picture of a report, and the pile it came from beside it says what the product does.
 - **A range names every item and opens one**: the one most of its visitors came for, with one line and one large picture. The others open the same way on a tap, or lead to a page of their own. A small item goes inside a bigger one: eight features make three names (before a stay, each morning, each month), and each opens on one picture that shows its few. A list of plain names looks unfinished, in boxes and groups too. What the visitor compares (plans, prices) or must know to act stays in sight.
@@ -127,7 +127,7 @@ The output is a **SECTION deck**, an ordered, closed set of sections. Shape, fie
 
 **Done when**
 - every claim in the chain has a section or, on a mixed page, a link from the section that branches; each section has one claim, with its proof or a named gap;
-- every `show` says its heading's claim and passes the cut test, or is a working form in the hero or `null`;
+- every `show` says its heading's claim (in a range, its item's name) and passes the cut test, or is a working form in the hero or `null`;
 - the headings pass the join test, no rank breaks step 6, the section count matches the budget, no fact is told twice, the visitor's last questions are answered, and the visible words are counted;
 - on a live page whose structure stays, every live section is in its place, and each structure change these tests ask for is in the return.
 

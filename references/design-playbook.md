@@ -45,7 +45,7 @@ List what each screen could show or ask for, and keep what steps 1 and 2 need. R
 
 ### 4. Look
 
-Write down how it should feel in two or three words: the owner's own, else the brand's written ones. With neither, a product people trust with money, health or legal matters is serious; say in your return that nobody chose the words. Every later step is held to them.
+Write down how it should feel in two or three words: the owner's own, else the brand's written ones. With neither, a product people trust with money, health or legal matters is serious, and for any other you choose the words from who uses it and what for; either way, say in your return that they are yours and not the owner's. Every later step is held to them.
 
 Then, before the first frame, look at what is already there: the product's own closest screens and parts, how strong products do this same job when the screen is new, and the look anyone would guess for this kind of product.
 
@@ -153,8 +153,8 @@ Look at each finished frame small and gray, then at full size, as somebody who h
 
 ## Other work
 
-- **Redesign of a live marketing page.** Steps 1 to 3 start from the live page: keep its sections and their order unless the task asks for a new structure, and count its words. Any other change of order is a suggestion for the owner, not a change. Its owner picks the look before the whole page is drawn (handoff → *Compare looks before drawing a whole marketing page*).
+- **Redesign of a live marketing page.** Steps 1 to 3 start from the live page: keep its sections and their order unless the task asks for a new structure, and count its words. Any other change of order is a suggestion for the owner, not a change. Unless its look is already settled, its owner picks one before the whole page is drawn (handoff → *Compare looks before drawing a whole marketing page*).
 - **Small change.** Enter at the step the change belongs to, then run every step after it on the whole screen. A new field enters at 3; a color enters at 10.
-- **Marketing page.** `landing-page` gives steps 1, 3, 5 and 7 their content: the visitor, the length, the proof and what shows it, and how loud each section is. All twelve steps are still walked, the layout pick in step 5 included.
+- **Marketing page.** `landing-page` gives steps 1, 3, 5 and 7 their content: the visitor, the length, the proof and what shows it, and how loud each section is. All twelve steps are still walked, the layout pick in step 5 included, and the first run on a new page ends at two looks (handoff → *Compare looks before drawing a whole marketing page*).
 - **No design system yet.** Settle the look before step 10 (directions, color, depth, `design-system`), and the logo with `brand-marks`. Compare looks on one real screen that has passed step 9.
 - **Email.** The same steps, read on the rendered picture. Step 12 is mostly links and buttons.
