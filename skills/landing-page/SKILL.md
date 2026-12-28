@@ -64,10 +64,10 @@ The gate, before a headline leaves: **swap a competitor's name into it.** If it 
 
 A claim lands only once the claims it depends on are accepted. Build that chain before the sections:
 
-1. List the claims between the visitor and the act, in dependency order — *this problem costs me something* → *it is solvable* → *solvable this way* → *by this product* → *for someone like me*. Drop the links this visitor already grants (step 1 told you which).
+1. List the claims between the visitor and the act, in dependency order — *this problem costs me something* → *it is solvable* → *solvable this way* → *by this product* → *for someone like me*. Drop the links this visitor already grants (step 1).
 2. Against each claim, name the doubt that blocks it and the **one** piece of evidence that clears it.
 3. That ordering is the section order. A claim with no dependants and no doubt is not a section.
-4. **The act test.** Ask of each section: *does it leave this visitor readier to do the act?* True, useful or wished for by a reader isn't enough. What the product can read or change, its limits, how it handles data and how to use it are told where the person acts, or on a help page. A panel on this page is where the person acts when the act's own first step opens it (picking the app to connect), so that nobody acts without passing it; answers a visitor can leave closed and still act are not. A section the owner orders stays, held to one claim, and your return says it fails this test.
+4. **The act test.** Ask of each section: *does it leave this visitor readier to do the act?* True, useful or wished for by a reader isn't enough. What the product can read or change, its limits, how it handles data and the instructions for it are told where the person acts, or on a help page, unless that is what the argument's reason asks for (messages nobody else can read). Two parts of this page count as where the person acts, as nobody can act without passing them: the form itself, and a panel the act's own first step opens (picking the app to connect). Answers a visitor can leave closed and still act don't count. What step 4 keeps in sight stays. So does a section the owner orders, held to one claim, and your return says it fails this test.
 5. **A worry gets a section only when it stops most of these visitors from acting at all.** Research or lost sales show that, or the act itself does because it can't be taken back (posting a passport). The section is then one short claim with one proof, never a second assurance, and a page has one such section at most. The close may still state one term of the offer beside its price. Any other worry is answered at the step where it comes up.
 6. **The join test.** Read the headings alone, in order; a plain label heading is read as the claim line under it. Between each pair one word must fit: *so*, *but*, *then*, *which means*. Where only *and* fits, reorder, merge, or give the second a reason to follow the first.
 
@@ -77,7 +77,7 @@ Evidence ranked by what it can actually clear, strongest first: a demonstration 
 
 A claim whose evidence does not exist is cut, or ships with its proof as a **named gap** (step 7).
 
-**What the page leaves out is said somewhere.** Before you cut or leave out a fact about privacy, permission, money or terms that the brief or the live page states, name the screen that says it when the person agrees or pays, and read it there. Where no screen does, that is a gap for the owner: the line belongs on that screen. The drawing can go on, but the page can't go live without it.
+**What the page leaves out is said somewhere.** Before you cut or leave out a fact about privacy, permission, money or terms that the brief or the live page states, name where it is said when the person agrees or pays (a screen, an order form, a contract), and read it there. If it isn't said there, or you can't check, that is a gap for the owner to fill there. The page can be drawn but can't go live until then, unless nobody can agree or pay yet (a waitlist).
 
 ### 4. Show it before you say it
 
@@ -110,7 +110,7 @@ A visitor believes what they see or try over what they read, and gives each sect
 
 - **A note says when the claim holds, and never takes it back.** A claim that isn't true for most of the visitors it is made to is false with any note, and is cut.
 - **One mark to a claim.** A section that needs three has too many claims. In a table of plans the limits are what the visitor compares: they stay in its cells, unmarked.
-- **Three things stay in sight**, each where it is needed and, law-set wording aside, in one short line: the price and terms at the spot where someone pays or signs up (a plan to pick, a form to send, and not a button that only leads there); wording the law requires in sight, exact and at full length; and what the visitor can't act without (an address, opening hours). Which conditions the law wants in sight is the owner's answer. Until it is given it is a gap, which holds up going live and not the drawing.
+- **Three things stay in sight**, each where it is needed and, law-set wording aside, in one short line: the price and terms at the spot where someone pays or signs up (a plan to pick, a form to send, and not a waitlist or a button that only leads there); wording the law requires in sight, exact and at full length; and what the visitor can't act without (an address, opening hours). Which conditions the law wants in sight is the owner's answer. Until it is given it is a gap, which holds up going live and not the drawing.
 
 **Then read the page as the visitor about to act.** What they'd ask next (what the action sets off, who finds out, what stays their job) belongs where the person acts (step 3). Read it there, and where it isn't said, name the gap. A closed question here (`questions[]`) is only another form for the one worry step 3 allows, or for what visitors came to weigh. **A test reader's question is no reason to add anything.** When a reader misses something the page does say, change the picture first, then a word already there; when they ask for the condition on a claim, add a note.
 
@@ -121,7 +121,7 @@ One name means one thing across words and pictures: two steps that could be take
 > Purchase Rate = Desire − (Labor + Confusion)
 > — Julian Shapiro, <https://www.julian.com/guide/growth/landing-pages>
 
-Every section and every line is labor charged to the reader. The test for each: **which claim from step 3 does this assert or prove, and does that claim have to be accepted before the CTA?** No to either, and it is cut, whatever the template lists. So is a fact's second telling, in words or in a picture. A heading and the picture or line that proves it are one telling, and the hero may carry the short form of a fact told in full below (step 6). A line that step 4 keeps in sight stays, and so does the closing action, whose heading holds a fact saved for it.
+Every section and every line is labor charged to the reader. The test for each: **which claim from step 3 does this assert or prove, and does that claim have to be accepted before the CTA?** No to either, and it is cut, whatever the template lists. So is a fact's second telling, in words or in a picture. A heading and the picture or line that proves it are one telling, and the hero may carry the short form of a fact told in full below (step 6). Anything step 3 or 4 keeps stays, and so does the closing action, whose heading holds a fact saved for it.
 
 What moves the budget:
 
@@ -151,11 +151,11 @@ What the designer spends a rank on, and how the drawn page is checked: `referenc
 The output is a **SECTION deck**, an ordered, closed set of sections. Shape, field meanings, gap format and a worked example: `reference/section-contract.md`.
 
 **Done when**
-- the argument is one line, and every section passes the act test, or stays because the owner ordered it or the page is live, and the return says it fails;
+- the argument is one line, and every section passes the act test, or step 4, the owner or a live page keeps it, and the return says which fail;
 - every claim in the chain has a section or, on a mixed page, a link from the section that branches; each section has one claim, with its proof or a named gap;
 - every `show` says its heading's claim (in a range, its item's name) and passes the cut test, or is a working form in the hero or `null`;
 - the headings pass the join test, no rank breaks step 6, the section count matches the budget, no fact is told twice, every condition is in a note or is one that step 4 keeps in sight, and the visible words are counted;
-- the return names the screen that says each fact about privacy, permission, money or terms that step 3 asks about, or the gap;
+- the return names where each fact step 3 asks about is said, or the gap;
 - on a live page whose structure stays, every live section is in its place, and each structure change these tests ask for is in the return.
 
 For part of a page, all of this holds for the sections asked for.

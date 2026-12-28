@@ -16,9 +16,10 @@ metadata:
      Local additions, keep on re-sync: the zeugma check, *Page-Level Checks* and *Cold Read and Sameness*
      are adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/writing.md`,
      `references/copy.md`, `references/copy-moves.md` and `references/copy-voice.md`, MIT © 2026 Leonxlnx.
-     Local change, keep on re-sync: *Sweep 7* and its checklist lines clear the one objection that stops most readers
-     on the page and send the rest to where they act, where upstream answers every objection on the page. The cold
-     read asks what the page wants and why the reader would do it, never what is missing. -->
+     Local changes, keep on re-sync: *Sweep 6* names what staying as they are costs, where upstream says fear of
+     missing out. *Sweep 7* and its checklist lines clear the one objection that stops most readers on the page and
+     send the rest to where they act, where upstream answers every objection on the page. The cold read asks what the
+     page wants and why the reader would do it, never what is missing. -->
 
 # Copy Editing
 
@@ -216,7 +217,7 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 **Emotional dimensions to consider:**
 - Pain of the current state
 - Frustration with alternatives
-- Fear of missing out
+- What staying as they are costs them, with its source
 - Desire for transformation
 - Pride in making smart choices
 - Relief from solving the problem
@@ -268,7 +269,7 @@ For every statement, ask "Okay, so what?" If the copy doesn't answer that questi
 1. Focus on sections near CTAs
 2. List the reasons someone might hesitate, and mark the one that stops most readers from acting at all, if there is one
 3. Clear that one in one short claim, with its proof
-4. Check that the step where each of the others comes up (the form, the checkout, a help page) answers it, and report the ones it doesn't. Suggest cutting a section that only answers them; the owner decides
+4. Check that the step where each of the others comes up (the form, the checkout, a help page) answers it, and report the ones it doesn't. Suggest cutting a section that only answers them, unless visitors came to weigh it (questions about the plans on a pricing page); the owner decides
 
 **After this sweep:** Return through all previous sweeps one final time: Heightened Emotion, Specificity, Prove It, So What, Voice and Tone, Clarity.
 

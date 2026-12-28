@@ -22,7 +22,8 @@ metadata:
      Local change, keep on re-sync: *A condition dropped from a fact* sends a marketing claim's condition to a
      numbered note, where upstream keeps it beside the claim, and *Never ship the CTA disabled* says which limits stay
      next to the CTA. *Page Purpose*, the *Objection Handling* and *Final CTA* rows and *Landing Page* follow `landing-page`: one act,
-     and one worry at most on the page, where upstream answers every objection there. -->
+     and one worry at most on the page, where upstream answers every objection there. So do the menu line, *Final CTA*, *FAQ*
+     and the ends of two templates in `references/copy-frameworks.md`. -->
 
 # Copywriting
 
@@ -329,7 +330,7 @@ Never ship the CTA disabled, or beside copy saying the action is unavailable, be
 ### Landing Page
 - Single message, single CTA
 - Match headline to ad/traffic source
-- The whole argument for that one act; how it works in detail, limits and data handling are told where they act
+- The whole argument for that one act; how it works in detail, limits and data handling are told where they act, unless one of them is what the visitor came for (a private messenger)
 
 ### Pricing Page
 - Help visitors choose the right plan
