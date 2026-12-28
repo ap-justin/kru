@@ -71,7 +71,7 @@ The space is a look, not a correctness setting. Default to `in oklab`, and reach
 
 ## Section grounds change on purpose
 
-Every section after the hero stands on the page ground. A page takes one other ground at most (its opposite ground, or a step of the brand colour), for one run of neighbouring sections; grounds that alternate section by section chop the argument into slides. A short section between two of one ground takes that ground too. Between two grounds close in lightness, blend; between two far apart, cut hard at the section edge with no border rule, since a crossfade between far grounds passes through a muddy middle.
+Every section after the hero stands on the page ground. A page takes one other ground at most (its opposite ground, a neutral close to its own, or a step of the brand colour), for one run of neighbouring sections; grounds that alternate section by section chop the argument into slides. A short section between two of one ground takes that ground too. Between two grounds close in lightness, blend; between two far apart, cut hard at the section edge with no border rule, since a crossfade between far grounds passes through a muddy middle.
 
 The brand colour at full strength is a ground spent small: one section of about a screen, whose content fills it, and only where the brand colour is muted; a saturated accent stays on buttons, links and one figure. Never put it under a form or under prices, where it drowns the one accent and makes fields and figures harder to read. The ink on it is a recorded pair like any other.
 
