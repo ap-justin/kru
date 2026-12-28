@@ -18,7 +18,9 @@ metadata:
      Local additions, keep on re-sync: superlatives from others, real-only urgency and caveats, the hero
      budget, section headings, the close row, the about page, the humour budget and the voice pairs are
      adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/copy.md`,
-     `references/copy-moves.md`, `references/copy-voice.md` and `references/copy-tells.md`, MIT © 2026 Leonxlnx. -->
+     `references/copy-moves.md`, `references/copy-voice.md` and `references/copy-tells.md`, MIT © 2026 Leonxlnx.
+     Local change, keep on re-sync: *A condition dropped from a fact* sends a marketing claim's condition to a
+     numbered note, where upstream keeps it beside the claim. -->
 
 # Copywriting
 
@@ -124,7 +126,7 @@ without one it's a dead end.
 
 Four ways an unsupported claim gets back into the copy:
 
-- **A condition dropped from a fact.** "Up to 40% off annual plans" can't become "Up to 40% off" in the headline with the condition in a footnote. The headline is read alone. Cutting hedges ("almost," "very") never means cutting a fact's own condition.
+- **A condition dropped from a fact.** "Up to 40% off annual plans" can't become a bare "Up to 40% off". On a marketing page the short claim carries a numbered mark, and its note gives the condition (`landing-page` → *4. Show it before you say it*). Cutting hedges ("almost," "very") never means cutting a fact's own condition.
 - **An implication stated as a fact.** "Syncs every hour" doesn't supply "always up to date." "SOC 2 Type II" doesn't supply "bank-grade security." Write what the source states. The same goes for absolutes ("every," "always," "zero"), which need a source that states them.
 - **A softer version of a declined claim.** A review count you can't cite doesn't return as "trusted by many," or a guarantee as "usually there fast." If a line only works because the reader infers the declined claim, it is the declined claim.
 - **A credential nobody supplied.** "Licensed," "certified," "expert," and "trained" are claims about the people. With no credential in the source, describe what the service does and leave out who does it.
@@ -247,7 +249,7 @@ Puns and wit make copy memorable when they fit the brand and don't cost clarity.
 - Action-oriented button text
 - Communicate what they get: "Start Free Trial" > "Sign Up"
 
-**Hero budget (working default, not a gate):** a headline of about 2-7 words (past about 11 it is a paragraph), a subheadline of about 18 words, and the whole hero, terms included, around 32 words. It carries one hard fact from the brief: a number, a place, a price or a date. A stranger should know what is sold, and to whom, in about five seconds.
+**Hero budget (working default, not a gate):** a headline of about 2-7 words (past about 11 it is a paragraph), a subheadline of about 18 words, and the whole hero, notes aside, around 32 words. It carries one hard fact from the brief: a number, a place, a price or a date. A stranger should know what is sold, and to whom, in about five seconds.
 
 ### Core Sections
 
