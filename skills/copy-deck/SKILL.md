@@ -27,7 +27,7 @@ For a page that is already live, also hand over its sections in order with their
 Spawn the **`conversion-copywriter`** agent with: the page and its route, the audience and what the page is meant to get someone to do, the owner's own words for how it should feel, the facts above, and the repo's `design/conventions.md` if one exists.
 
 Relay the return unedited, then:
-- **Return the gap list as questions for the PM.** Each gap is a fact someone has; the deck stays unfinished until the next task answers or the claim is cut. A missing picture is the exception: pass it on where someone has it, and hand the deck on without it, since the designer asks for it with its size.
+- **Return the gap list as questions for the PM.** Each gap is a fact someone has; the deck stays unfinished until the next task answers or the claim is cut. Two gaps don't hold the deck. A missing picture: pass it on where someone has it; otherwise the designer asks for it with its size. Which conditions the law wants in sight: the owner answers before the page goes live.
 - **Return each structure change the seat lists as its own question,** and wait for the answers before the deck goes on. A change the owner accepts goes back to the seat.
 - **Lead with the placement.** The deck derives from an awareness stage. A stage the seat guessed is a one-line correction now and a rewritten page later.
 - **The voice is the user's.** The alternatives in the return exist for them to pick from; don't settle a headline on their behalf.

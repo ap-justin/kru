@@ -20,7 +20,8 @@ metadata:
      adapted from `Leonxlnx/taste-skill` (main, sha bada7b7) → upstream `references/copy.md`,
      `references/copy-moves.md`, `references/copy-voice.md` and `references/copy-tells.md`, MIT © 2026 Leonxlnx.
      Local change, keep on re-sync: *A condition dropped from a fact* sends a marketing claim's condition to a
-     numbered note, where upstream keeps it beside the claim. -->
+     numbered note, where upstream keeps it beside the claim, and *Never ship the CTA disabled* says which limits stay
+     next to the CTA. -->
 
 # Copywriting
 
@@ -313,7 +314,7 @@ With no destination supplied:
 - Keep a form's fields, submit button, and `method="post"`, and don't script a fake success state
 - Tell the owner which link or form `action` to swap, in a code comment or the hand-off note, where the visitor won't read it
 
-Never ship the CTA disabled, or beside copy saying the action is unavailable, because you lack a URL. A limit the brief states (a date, a region, a waitlist) is a fact and stays next to the CTA. A missing URL is a note for the owner, and never a reason to invent one.
+Never ship the CTA disabled, or beside copy saying the action is unavailable, because you lack a URL. A limit on the action itself that the brief states (a date, a region, a waitlist) is what the visitor can't act without, so it stays next to the CTA. A missing URL is a note for the owner, and never a reason to invent one.
 
 ---
 
