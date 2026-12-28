@@ -32,6 +32,8 @@ For a new system, `oklch()` is the best default, because its numbers behave the 
 
 One neutral ramp, one accent ramp and only the status ramps the product actually renders. A `warning` ramp nothing imports is maintenance for zero pixels. A second accent hue earns its place only when two things must be distinguishable at a glance. Otherwise use more steps of the one accent ramp.
 
+A page spends the same ramps in everything drawn on it: grounds, panels, numbered dots, illustrations. By default that is the brand color in its shades, and the neutrals. Any other hue needs a reason you can name. "Warmer" isn't one, "a coin is gold" isn't one in a drawing, and a status color that marks no status isn't one either. In one hue, lightness does the telling apart: what the drawing is about takes the dark and middle steps, never a pale step on a pale panel. Real things keep their own colors: a logo or payment mark, a photo, another company's site inside a screen, a status. A brand whose written system has more colors keeps them, each in the role the system gives it.
+
 ## Every step has a job
 
 A ramp is not a gradient to pick from by eye. Each step exists because a role needs it: page background, component hover, border, solid fill, body text. Do not generate a step no role consumes. Both the Tailwind `50`–`950` and Radix `1`–`12` conventions map to those roles ([color/palette-structure.md](color/palette-structure.md)).
@@ -68,9 +70,9 @@ The space is a look, not a correctness setting. Default to `in oklab`, and reach
 
 ## Section grounds change on purpose
 
-Every section after the hero stands on the page ground. A page takes one other ground at most (its opposite ground or the brand colour), for one run of neighbouring sections; grounds that alternate section by section chop the argument into slides. A short section between two of one ground takes that ground too. Between two grounds close in lightness, blend; between two far apart, cut hard at the section edge with no border rule, since a crossfade between far grounds passes through a muddy middle.
+Every section after the hero stands on the page ground. A page takes one other ground at most (its opposite ground, or a step of the brand colour), for one run of neighbouring sections; grounds that alternate section by section chop the argument into slides. A short section between two of one ground takes that ground too. Between two grounds close in lightness, blend; between two far apart, cut hard at the section edge with no border rule, since a crossfade between far grounds passes through a muddy middle.
 
-The brand colour as a ground is spent small: one section of about a screen, whose content fills it, and only where the brand colour is muted; a saturated accent stays on buttons, links and one figure. Never put it under a form or under prices, where it drowns the one accent and makes fields and figures harder to read. The ink on it is a recorded pair like any other.
+The brand colour at full strength is a ground spent small: one section of about a screen, whose content fills it, and only where the brand colour is muted; a saturated accent stays on buttons, links and one figure. Never put it under a form or under prices, where it drowns the one accent and makes fields and figures harder to read. The ink on it is a recorded pair like any other.
 
 ## Before you finish
 
