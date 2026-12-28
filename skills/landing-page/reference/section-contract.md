@@ -34,7 +34,7 @@ position:                       # reference/positioning.md
   differentiator: <what this has that it doesn't>
   core: <the whole job, first step to last, then the parts it can't be done without, each by what it does; none on an about page>
   connections: <the products visitors already use that it links to, or none>
-  platforms: <where the visitor can run it; also when that is one place; left out when any browser will do>
+  platforms: <the platforms `positioning.md` says to name; left out when there are none>
 tone: <how the page should feel, in the owner's words, else the brand's, and whose they are; with neither, `serious` where people trust it with money, health or legal matters, else `gap`>
 budget: <section count and the price/risk/temperature that set it, or `the live page's` with each structure change the owner accepted; visible words, beside the live page's where there is one>
 gaps: [...]

@@ -28,7 +28,7 @@
 
 **Two kinds at once** (a lock with an app, dinner ordered on a phone, a service that posts real letters): each picture takes the kind its own claim is about. So does a picture of something real beside the product: the problem as it looks today, the customer who is quoted, the card that comes in the post.
 **Software is drawn clean:** crisp edges, flat fills, thin even lines, the interface's own type, real words and figures. Drawing it adds no paper, leather, wood or metal that its real screen lacks, and no object stands for it or for one of its parts. A real document it reads, or makes to be printed or sent (a scanned receipt, an invoice, a CV), is shown as it is.
-**Check:** cover the page's words and shrink all its pictures together until no word in them reads. Someone who hasn't seen the page still names the right kind of product (for software, they name its screens, its code or its system); the pictures that suggest another kind are made again. A product with nothing to see skips this.
+**Check:** cover the page's words and shrink all its pictures together until no word in them reads. Someone who hasn't seen the page still names the right kind of product (for software, they name its screens, its code or its system); the pictures that suggest another kind are made again. An about page and a product with nothing to see skip this.
 
 ## The system behind a screen
 
