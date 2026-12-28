@@ -110,7 +110,7 @@ A menu, for these sections and the templates below: a page takes one only where 
 **Hero (Above the Fold)**
 - Headline + subheadline
 - Primary CTA
-- Supporting visual: the product doing its whole job
+- Supporting visual: the product doing its whole job; the problem on a page that opens on it, the people on an about page
 - Optional: Social proof bar
 
 **Social Proof Bar**

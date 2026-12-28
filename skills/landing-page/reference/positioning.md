@@ -45,13 +45,13 @@ Three styles: **head-to-head** (take the leader in an existing category; needs c
 
 The unique attributes say what the alternatives lack, never what the product is. A page built from them alone leaves out the parts every visitor expects, or lines them up as logos, and nobody can tell that the product does the whole job.
 
-So write the job this product does, as it is sold, in one line, from the visitor's first step to their last, including each step it does that they need another tool for today. (On a page about one feature or one offer, it is the job that feature or offer does. For goods, it is what the thing does for its owner: the thing itself is the core, whole and in use, and paying for it or having it delivered is no part of the job.) Then ask of each part: **take it away, and does this product still do that whole job?**
+So write the job this product does, as it is sold, in one line, from the visitor's first step to their last, including each step it does that they need another tool for today. (On a page about one feature or one offer, it is the job that feature or offer does. An about page argues for the people behind it, so its hero shows them and nothing is sorted. For goods, it is what the thing does for its owner: the thing itself is the core, whole and in use, and paying for it or having it delivered is no part of the job. For work that people do, such as a repair or a check-up, it is that work, and booking or paying for it is no part either.) Then ask of each part: **take it away, and does this product still do that whole job?**
 
 | without it | the part is | where it goes |
 |---|---|---|
-| the job stops, or the visitor finishes it by hand or in another tool | **core**, whoever makes it and whichever account it runs on | at work in the hero (`SKILL.md` step 4). A page that opens on the problem shows it in the first section that brings in the product |
+| the job stops, or the visitor finishes it by hand or in another tool | **core**, whoever makes it and whichever account it runs on | at work in the hero (`SKILL.md` step 4). A page that opens on the problem shows it in the first section below the hero that brings in the product, even when a line in the hero names the product |
 | the job still gets done, and a link to another product the visitor already uses is gone | a **connection** | a line, or an Integrations section (below) |
-| the job still gets done, only less well or on worse terms | a **difference** | the headline (*Cutting the headline*), and the section that claims it |
+| the job still gets done, only less well or on worse terms | a **difference** if the alternatives lack it; if not, a plain feature, which gets a place only by the act test (`SKILL.md` step 3) | the headline (*Cutting the headline*), and the section that claims it |
 
 When a link could be either, ask where its step gets done: inside this product, it is core; in the other product, it is a connection. A part can be core and a difference at once, when the alternatives send the visitor elsewhere for it: then the words may say it and the hero still shows it.
 
@@ -59,7 +59,7 @@ When a link could be either, ask where its step gets done: inside this product, 
 - **Four core parts at most.** More than that is a list of features: join the ones that do one step of the job together.
 - **A core part never stands under a heading for extras** ("Integrations", "Add-ons", "Works with"). There it says that the product needs help to do its job.
 - **Integrations holds connections and nothing else.** One or two take a line in the section they serve. More earn a section only when finding their own tool there makes visitors readier to act (`SKILL.md` step 3).
-- **Where the job is itself to connect other products, or to work inside one,** that is the core, and those products are what it works on. They keep their own names. The hero shows something passing between two of them, or the product at work inside its host. The full list is something visitors look their own tools up in, so it gets a section and stays in sight.
+- **Where the job is itself to connect other products, to work inside one, or to work on records the visitor already keeps in one** (a bank's transactions, a shop's orders), that is the core, and those products are what it works on. They keep their own names. The hero shows something passing between two of them, the product at work inside its host, or those records at work here. The full list of them isn't a core part: visitors look their own bank or tool up in it, so with three or more it gets a section, stays in sight, and may be headed "Integrations" or "Works with".
 
 A part nobody can place from the facts at hand is a named gap.
 
@@ -79,7 +79,7 @@ The step the source stops short of. Each component has a place on the page:
 | **best-fit customer** | the qualifier, *for <who>*, used when the category alone doesn't qualify the reader |
 | **competitive alternative** | what the headline has to beat. Named explicitly in the subhead or a comparison section; rarely in the headline itself |
 
-**The headline carries one component as its subject and at most one as a modifier. The subhead carries the rest.** Whichever leads, the two together name the job the product does, because the picture beside them shows that job (`SKILL.md` step 4); on a page that opens on the problem (unaware or problem-aware, `selector.md`), they name the problem instead. A difference the job doesn't show (it's yours, it's free) stays in these words, or gets a section of its own. Which one leads is set by the sophistication level from `selector.md`, not by taste:
+**The headline carries one component as its subject and at most one as a modifier. The subhead carries the rest.** Whichever leads, the two together name the job the product does, because the picture beside them shows that job (`SKILL.md` step 4); on a page that opens on the problem (unaware or problem-aware, `selector.md`), they name the problem instead, and on an about page, who is behind it. A difference the job doesn't show (it's yours, it's free) stays in these words, or gets a section of its own. Which one leads is set by the sophistication level from `selector.md`, not by taste:
 
 - **level 1–2** → value leads. The outcome is the news.
 - **level 3–4** → the unique attribute leads. The mechanism is what makes a worn-out claim credible again.
