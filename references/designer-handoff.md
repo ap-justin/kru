@@ -128,7 +128,7 @@ Where the repo names a library, the workflow above runs with these changes; the 
 
 For each change asked for, in the brief, a message or a comment:
 
-1. **Say what it is for,** in one line that keeps the thing it is about (orders, a guest's time) and leaves out the screen it was asked on, unless the ask is for that screen only. That screen is only where somebody noticed. "Show the guest's own time", asked on a booking page, is for every time a guest reads, so the reminder email takes it too.
+1. **Say what it is for,** in one line that keeps the thing it is about (orders, a guest's time) and leaves out the screen it was asked on, which is only where somebody noticed, unless the ask is for that screen only. "Show the guest's own time", asked on a booking page, is for every time a guest reads, so the reminder email takes it too.
 2. **List every frame that line is true of,** from what each frame shows and not from its name: every tab and state, both widths, each audience's view, and shared parts such as headers, cards and borders. A frame on the `Directions` page stays as drawn, unless the change was asked on it since the last pick. A picture of today's screen, or a frame you only name to the PM, always stays as drawn.
 3. **Change all of them in this round.** A frame a person has signed off takes only what this round asks for; an earlier change it missed is named to the PM. Any other frame on that list that keeps the old form has its reason in the design notes.
 
