@@ -305,7 +305,8 @@ sheet_shadow kru:react-router-builder "Align with kru v0.290.0 testing rules and
 sheet_shadow kru:react-router-builder "In strings never use what the database calls it, say instead what each fundraiser says." paraphrase 1
 sheet_shadow kru:react-router-builder "Fix the loader so the donation total reads the settled amount from the order row." paraphrase 0
 sheet_shadow kru:express-builder "Read .claude/CLAUDE.md (your line: the Node server, route modules, server domain logic)." paraphrase 0
-sheet_shadow kru:express-builder "Read .claude/CLAUDE.md (sheet line: the Node server; route modules; server domain logic)." paraphrase 0
+sheet_shadow kru:express-builder "Read .claude/CLAUDE.md (sheet line: the Node server, route modules, server domain logic)." paraphrase 0
+sheet_shadow kru:express-builder "Read .claude/CLAUDE.md (sheet line: setup; the Node server, route modules, server domain logic)." paraphrase 0
 
 # .agents/rules/kru.md is read for both sheet-lane grouping and always-loaded canon scans
 mkdir -p "$sandbox/agents-sheet/.agents/rules" "$sandbox/agents-sheet/.claude"
