@@ -63,11 +63,15 @@ coords=$(printf '%s' "$asserted" | grep -oE '\.(tsx?|jsx?|mjs|cjs|svelte|vue|ast
 # the approximate coordinates scan 1's pattern misses: a file named then "~N",
 # "lines ~N", and the extensions and extensionless files outside its list.
 coords2=""
-[ -z "$coords" ] && coords2=$(printf '%s' "$asserted" | grep -oE '[A-Za-z0-9_-]+\.[A-Za-z]+ ~[0-9]+|\blines? ~[0-9]+|\b(Dockerfile|Makefile|Justfile)~?:[0-9]+|\.(zig|java|kt|swift|rb|c|h|cpp|env[A-Za-z.]*):~?[0-9]+' |
+[ -z "$coords" ] && coords2=$(printf '%s' "$asserted" |
+  grep -oE '[A-Za-z0-9_-]+\.[A-Za-z]+ ~[0-9]+(\.[0-9]+)?[A-Za-z%]*|\blines? ~[0-9]+(\.[0-9]+)?[A-Za-z%]*|\b(Dockerfile|Makefile|Justfile)~?:[0-9]+|\.(zig|java|kt|swift|rb|c|h|cpp|env[A-Za-z.]*):~?[0-9]+' |
+  grep -viE '(px|r?em|ch|pt|vh|vw|ms|%|[kmg]?b|s)$|~[0-9]+\.[0-9]|^(next|node|vue|nuxt|react|solid|three|alpine|chart|express)\.js ' |
   head -3 | sed 's/.*/"&"/' | tr '\n' ' ')
 [ -n "$coords2" ] && reasons="${reasons}coordinates-approx: ${coords2}— re-anchor each to its function/const/section (item 2, scan 1). "
-# the official-sources rule rides in every stack seat's prompt.
-official=$(printf '%s' "$prompt" | tr '\n' ' ' | grep -oiE '\b(not|never|rather than|instead of) (from )?(your )?(training data|memory)\b|\b(via|through|with|use) context7\b' | head -1)
+# the official-sources rule rides in every stack seat's prompt. require "from"
+# or "your" before "memory" so storage/RAM specs ("Redis instead of memory")
+# do not false-refuse.
+official=$(printf '%s' "$asserted" | tr '\n' ' ' | grep -oiE '\b(not|never|rather than|instead of) ((from )?(your )?training data|(from (your )?|your )memory)\b|\b(via|through|with|use) context7\b' | head -1)
 [ -n "$official" ] && reasons="${reasons}official-sources: \"${official}\" — the seat prompt pins its official source; cut that clause (scan 2). "
 # the learnings channel is the same literal path on every brief, so the hook
 # supplies it rather than refusing over its absence — a refusal costs a whole
@@ -140,8 +144,9 @@ CRULE="\\bcomments?\\b[^.?!]{0,80}\\b${CVOICE}|\\b${CVOICE}[^.?!]{0,80}\\bcommen
 # the comment that carried the reason.
 CKEEP='\b(preserve|keep|retain|never drop|do not drop|don.t drop)\b[^.;?!]{0,60}\bcomments?\b|\bcomments?\b[^.;?!]{0,60}\b(preserved|retained|survive|kept)\b'
 # strip diff-summary "comment-only" annotations so they don't pair with a
-# nearby word like "lowercased" in the same summary line.
-cprompt=$(printf '%s' "$prompt" | sed -E 's/\bcomment-only\b/ /gi')
+# nearby word like "lowercased" in the same summary line. POSIX ERE (no /i or
+# \b) so BSD sed on macOS runs the same expression.
+cprompt=$(printf '%s' "$prompt" | sed -E 's/(^|[^[:alnum:]_])[Cc][Oo][Mm][Mm][Ee][Nn][Tt]-[Oo][Nn][Ll][Yy]([^[:alnum:]_]|$)/\1 \2/g')
 ckind=""
 cctx=$(printf '%s' "$cprompt" | grep -oiE "[^.?!]{0,40}(${CRULE})[^.?!]{0,40}" | head -1)
 [ -n "$cctx" ] && ckind="rule"
@@ -238,7 +243,7 @@ done
 BARRIER=' zzpointerzz '
 point() { sed -E -e "s/\`[^\`]*\`/${BARRIER}/g" \
   -e "s/\"[^\"]{1,200}\"/${BARRIER}/g" -e "s/“[^”]{1,200}”/${BARRIER}/g" \
-  -e "s/\((your|sheet) line:[^)]*\)/${BARRIER}/gi" \
+  -e "s/\(([Yy][Oo][Uu][Rr]|[Ss][Hh][Ee][Ee][Tt]) [Ll][Ii][Nn][Ee]:[^)]*\)/${BARRIER}/g" \
   -e "s#[A-Za-z0-9_@~.-]*/[A-Za-z0-9_@~./-]*\{[^}[:space:]]+\}[A-Za-z0-9_@~./-]*#${BARRIER}#g" \
   -e "s#(@[A-Za-z0-9._-]+[+/])?[A-Za-z0-9._-]+@[0-9][A-Za-z0-9._-]*#${BARRIER}#g" \
   -e "s#[A-Za-z0-9_@~.-]*/[A-Za-z0-9_@~./-]*#${BARRIER}#g" \
@@ -314,7 +319,7 @@ if [ -n "$lanes" ] && ! $readonly_seat && printf '%s' "$lanes" | awk -v s="$seat
 /g' | grep -viE "\banother (seat|lane|builder)|\bone seat is (still )?editing\b|\bseat owns\b|\bowns (that|this|the) file\b|\bout(side)?[- ]of[- ](the |your |its )?lane\b|\bother seats?.?s? (own|lanes?)\b|\bbelongs? to\b|\bare the [a-z-]+ seat.s\b|\bnot yours\b|\bstay out of\b|\btouch nothing\b|\buntouched\b|\bdo(n.?t| not) (touch|edit|revert)\b|\bleave [^ ]+ alone\b|\btouch only\b|\bmounted( later)? by\b|\bmount\b|\bleave it\b|\bimports?\b|\bread(s|ing)?\b|\bgrep\b|\bfor (context|reference)\b|\bcontext (only|you)\b|\bonly to (check|verify|answer|judge)\b|\bin parallel\b|\bat the same time\b|\bconcurrently\b" |
     grep -oE '(^|[^@A-Za-z0-9_.-])[A-Za-z0-9_.-]+(/[][A-Za-z0-9_.@()+$-]+)+' | sed -E 's#^[^A-Za-z0-9_.-]##; s#[).,;:]+$##' | sort -u | head -40 |
     awk -v s="$seat" 'NR == FNR { if (NF == 2) { dir[++n] = $1; own[n] = $2 }; next }
-      { if (s == "toolchain-engineer" && $0 ~ /(^|\/)(tsconfig[^\/]*\.json|package\.json|biome\.json|vite\.config\.[^\/]+)$/) next
+      { if (s == "toolchain-engineer" && $0 ~ /(^|\/)(tsconfig[^\/]*\.json|package\.json|biome\.jsonc?|vite\.config\.[^\/]+)$/) next
         best = ""; bl = 0; bare = 0
         for (i = 1; i <= n; i++) if (($0 == dir[i] || index($0, dir[i] "/") == 1) && length(dir[i]) > bl) {
           best = own[i]; bl = length(dir[i]); bare = ($0 == dir[i])
@@ -330,10 +335,12 @@ fi
 # scan 2's paraphrase half, which the verbatim run can't see: a brief sentence
 # whose content words sit, most of them, in one line of an always-loaded file.
 STOP=' the and for with are not you your its this that from into than then when what which who any every each was were has have had but all can will must use only one also via per out them they their there here such '
-para=$(printf '%s\n' "$prompt" | sed 's/\([.;!?]\) /\1\
+para=$(printf '%s\n' "$prompt" |
+  sed -E 's/\(([Yy][Oo][Uu][Rr]|[Ss][Hh][Ee][Ee][Tt]) [Ll][Ii][Nn][Ee]:[^)]*\)/ /g' |
+  sed 's/\([.;!?]\) /\1\
 /g' | awk -v files="$repo_canon $USER_CANON" -v stop="$STOP" '
   function words(s, out,   n, w, i, k, seen) {
-    s = tolower(s); gsub(/\((your|sheet) line:[^)]*\)/, " ", s); gsub(/`[^`]*`|[^ ]*\/[^ ]*/, " ", s); gsub(/[^a-z0-9]+/, " ", s)
+    s = tolower(s); gsub(/`[^`]*`|[^ ]*\/[^ ]*/, " ", s); gsub(/[^a-z0-9]+/, " ", s)
     n = split(s, w, " "); k = 0; split("", seen)
     for (i = 1; i <= n; i++) if (length(w[i]) > 2 && w[i] !~ /^[0-9]+$/ && !index(stop, " " w[i] " ") && !seen[w[i]]++) out[++k] = w[i]
     return k }
@@ -378,7 +385,7 @@ opencall2=""
 fix=""
 if ! $readonly_seat; then
   fix=$(printf '%s' "$prompt" | tr '\n' ' ' | tr '.?!' '\n' |
-    grep -viE '\b(whether|where|if|when|say plainly if)\b[^.?!]{0,30}\bthe fix (is|:)' |
+    grep -viE '\b(whether|where|if|when)\b[^.?!]{0,30}\bthe fix (is|:)' |
     grep -oiE '\bthe fix (is|:)[^.?!]{0,50}|\bfix it by [^.?!]{0,50}' | head -1)
 fi
 [ -n "$fix" ] && ! printf '%s' "$prompt" | grep -qiE 'depart|disagree|if the code (shows|says)|otherwise' &&
@@ -397,7 +404,7 @@ fi
 case "$seat" in
   react-ui-builder|svelte-ui-builder|hono-ui-builder|web-components-builder)
     ! $readonly_seat &&
-      ! printf '%s' "$desc" | grep -qiE '^\s*fix\b|\b(fixes|bug|copy|wording|regression|tests?)\b' &&
+      ! printf '%s' "$desc" | grep -qiE '^[[:space:]]*fix\b|\b(fixes|bug|copy|wording|regression|tests?)\b' &&
       ! printf '%s' "$prompt" | grep -qiE 'look-?back|mockup|build spec|design spec|design plan|doop|/c/[A-Za-z0-9]|frame|\b(bug|copy|wording|behavior|behaviour|test) fix\b|\bfix(ing)? (the )?(bug|crash|regression|copy|wording|defect|label|message|focus|keyboard|test|spec)\b|\bregression test\b|\bfailing test\b' &&
       shadow="${shadow}no-design-pointer: the UI brief names no approved mockup or build spec (item 6). " ;;
 esac

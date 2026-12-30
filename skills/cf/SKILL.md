@@ -117,7 +117,8 @@ Build settings live in `vite.config.ts` for a Vite project (`resolve.alias`, `bu
 ### Wrangler-to-cf migration traps
 
 - **`keep_vars` has no `cf` equivalent:** `cf deploy` preserves secrets but drops dashboard-only `plain_text` and `json` vars. Declare non-secret vars in `cloudflare.config.ts` or move them to secrets.
-- **No `--var K:V` on `cf deploy`:** compute per-deploy values (such as a release SHA) through `bindings.text()` in `cloudflare.config.ts` at build time. `cf build` leaves `.map` files out of the partial manifest; `cf deploy` scans them in from Build Output.
+- **No `--var K:V` on `cf deploy`:** compute per-deploy values (such as a release SHA) through `bindings.text()` in `cloudflare.config.ts` at build time.
+- **Source maps and `cf build`:** `cf build` leaves `.map` files out of the partial manifest; `cf deploy` scans them in from Build Output.
 - **`@cloudflare/vite-plugin` 2.x overrides `build.outDir`:** in a `cloudflare.config.ts` project, each Vite environment writes to `.cloudflare/output/v1/workers/<w>/{assets,bundle}`. Read the Vite environment's `build.outDir` rather than hardcoding `build/client` or `build/server`.
 - **Disabling `observability.traces` does not keep path credentials out of Workers Logs:** `logs.invocationLogs` defaults to `true` and records `request.url` and `path` on every fetch, redacted only by the Tail ID heuristic (which a 32-byte base64url token can miss). Keep credentials out of request paths.
 
