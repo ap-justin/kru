@@ -220,7 +220,7 @@ kru hook — learnings channel: a durable, cross-project preference you hit mid-
 # a look-back brief to a stack seat gets the report path
 check supply kru:react-ui-builder "Look-back over the card lane against the build spec; findings only." "kru-review"
 
-# promoted from shadow to refusing after clean sweeps across repos
+# official-sources and coordinates-approx — refused
 check refuse $ui "Build the card per the build spec. Use the official docs via context7." "official-sources"
 check refuse $ui "Build the card per the build spec. Check docs, not training data." "official-sources"
 check refuse $ui "Build the card per the build spec. Read the API instead of your memory." "official-sources"
@@ -278,7 +278,7 @@ shadow_check $ui "Adjust the card padding." "no-design-pointer" 0 "Fix: card spa
 shadow_check $ui "Update the donor message copy on the receipt panel." "no-design-pointer" 0 "Donor where-it-goes copy"
 shadow_check $ui "Apply the bug fix for the collapsed menu trigger." "no-design-pointer" 0 "t"
 
-# grouping narrowings: parallel fence phrasing and toolchain-engineer config files
+# grouping: parallel fence phrasing and toolchain-engineer config files
 printf 'node       kru:node-developer       ← `packages/ops`\ntools      kru:toolchain-engineer   ← `packages/tooling`\n' >> "$sandbox/sheet/.claude/CLAUDE.md"
 sheet_check kru:react-ui-builder "Build the card in \`packages/ui/card.tsx\`. One seat is still editing apps/console/src/api/client.ts." 0
 sheet_check kru:react-ui-builder "Build the card in \`packages/ui/card.tsx\`. One seat is editing apps/console/src/api/client.ts." 0
