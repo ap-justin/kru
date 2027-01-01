@@ -54,9 +54,9 @@ Follow **`local-browser`** — dev server must already be running; use **`emulat
 4. **Trace breakage** to `file:line` when the issue is implementation, not spec ambiguity.
 
 ## Scenario axes — states nobody opened
-Run matching axes and name skips in coverage.
+Run each axis whose cue matches the component. Explain each skip in the coverage line.
 
-- **Content length, shape and quantity** (data, translations or lists): run `${CLAUDE_PLUGIN_ROOT}/skills/break-ui/SKILL.md` on the real page. Reuse its evidence and include its findings once.
+- **Content length, shape and quantity** (data, translations or lists): read `${CLAUDE_PLUGIN_ROOT}/skills/break-ui/SKILL.md` and follow it on the real page. Reuse its evidence and include its findings once.
 - **Page content** (cue: a part of the page is optional, its layout follows its content, or parts that grow with their data sit side by side): each layout with the least content that still selects it, with the most, and with a short column beside a long one.
 - **Container** (cue: always): 320px, an upright tablet (768 to 820px, which a desktop-and-phone sweep never sees), squeezed by a flex or grid sibling, very wide. Then both ends of each breakpoint band the project uses: the breakpoint and 1px below it, with `rem`/`em` media queries read at 16px, plus the two widths around each container-query crossing, on one representative page per layout family (*Scope the sweep*). Load the route fresh at each width, since code that reads the width at mount runs only on load. At every width record `document.documentElement.scrollWidth - clientWidth` and name the element that forces any excess; a clean number still needs the screenshot.
 - **State** (cue: the state arrives as a prop or data): loading, error, disabled. Focus and hover are driven as the interaction model allows.
