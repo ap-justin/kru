@@ -1,6 +1,6 @@
 ---
 name: turso-cloud
-description: "Connect to managed Turso Cloud databases, provision replicas and scope tokens using SDKs, JWT, JWKS or Vercel integration."
+description: "Provision and connect Turso Cloud databases, sync replicas and scope tokens. Covers SDKs, JWT, JWKS and Vercel integration."
 user-invocable: false
 ---
 

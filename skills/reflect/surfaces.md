@@ -1,5 +1,5 @@
 <!-- the UI seats' removed-side, consumer and status reads in *Look back* step 3 are technique adapted from `jakubkrehel/skills` (main, sha 0a657eaee0c43cbc6ec32ccb92abe9a946c972a6) → `skills/interface-review/`, MIT © 2026 Jakub Krehel.
-     Left out: its target resolution (step 1 here has its own), its severity scale and hand-off, and its worktree rendering. -->
+     Left out: its target resolution (Reflect resolves targets in step 1), its severity scale and hand-off, and its worktree rendering. -->
 
 # Screens and email
 

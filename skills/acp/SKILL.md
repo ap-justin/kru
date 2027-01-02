@@ -1,6 +1,6 @@
 ---
 name: acp
-description: "Implement or review Agent Client Protocol agents over stdio. Covers initialization, capabilities, auth, registry checks, MCP sessions, prompts, permissions and cancellation. v1 and v2 Preview."
+description: "Implement or review Agent Client Protocol agents over stdio. Covers initialization, capabilities, auth, registry checks, session/new, mcpServers, prompts, permissions and cancellation. v1 and v2 Preview."
 user-invocable: false
 ---
 

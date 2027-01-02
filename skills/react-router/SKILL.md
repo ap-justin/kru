@@ -1,6 +1,6 @@
 ---
 name: react-router
-description: "Build React Router apps in Framework, Data or Declarative mode, including routes, loaders, actions, fetchers, navigation, URL params, RSC and Remix upgrades."
+description: "Build or upgrade React Router apps in Framework, Data or Declarative mode. Covers routes, loaders, actions, fetchers, navigation, URL params and RSC."
 license: MIT
 user-invocable: false
 ---
