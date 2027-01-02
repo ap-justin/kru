@@ -1,6 +1,6 @@
 ---
 name: tigris
-description: "Use @aws-sdk/client-s3 with Tigris for keys, multipart uploads, presigned URLs, caching and access. Recognize t3.storage.dev, fly.storage.tigris.dev or AWS_ENDPOINT_URL_S3 with BUCKET_NAME. Fly handles provisioning."
+description: "Use @aws-sdk/client-s3 for Tigris uploads, presigning, caching and access at t3.storage.dev, fly.storage.tigris.dev or JS/TS Fly storage’s AWS_ENDPOINT_URL_S3 and BUCKET_NAME. Fly handles provisioning."
 user-invocable: false
 ---
 

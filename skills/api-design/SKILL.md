@@ -1,6 +1,6 @@
 ---
 name: api-design
-description: "Design versioned public APIs for external callers, including keys, pagination, idempotency and outgoing webhooks. Provider integrations handle incoming hooks."
+description: "Design or review versioned public or API-key endpoints, key issuance, pagination, incremental sync, idempotency and outgoing webhooks. Exclude incoming webhooks."
 user-invocable: false
 ---
 
