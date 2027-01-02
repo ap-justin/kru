@@ -1,6 +1,6 @@
 ---
 name: find-animation-opportunities
-description: "Inspect an interface read-only for missing motion and suggest where animation would help. Existing animations belong to improve-animations."
+description: "Inspect an interface read-only for missing motion. Use improve-animations for motion roadmaps and review-animations for individual code changes."
 user-invocable: false
 ---
 
