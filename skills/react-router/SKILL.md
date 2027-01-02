@@ -1,12 +1,12 @@
 ---
 name: react-router
-description: Build applications with React Router in Framework, Data, Declarative, and unstable RSC modes. Use when configuring routes, route modules, loaders, actions, forms, fetchers, navigation, pending UI, SSR/SPA/pre-rendering, middleware, URL params/search params, or React Router upgrades.
+description: "Build React Router apps in Framework, Data or Declarative mode, including routes, loaders, actions, fetchers, navigation, URL params, RSC and Remix upgrades."
 license: MIT
 user-invocable: false
 ---
 
 <!-- vendored from `remix-run/react-router` main:.agents/skills/react-router @ 8f364c8 (MIT; upstream unchanged since 2026-06-16 and has no v8 coverage on 2026-12-12). Re-download SKILL.md + references/*.md from https://raw.githubusercontent.com/remix-run/react-router/main/.agents/skills/react-router/.
-     deviations, re-applied on re-sync: (1) `user-invocable: false` added to the frontmatter; (2) the `references/v8.md` row in *Skill References*; `references/v8.md` itself is Kru-authored and is kept as is. -->
+     deviations, re-applied on re-sync: (1) the local description and `user-invocable: false` added to the frontmatter; (2) the `references/v8.md` row in *Skill References*; `references/v8.md` itself is Kru-authored and is kept as is. -->
 
 # React Router
 

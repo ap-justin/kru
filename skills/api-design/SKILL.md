@@ -1,6 +1,6 @@
 ---
 name: api-design
-description: API design for a surface code you don't own calls — a versioned public or API-key surface, key minting and auth, the webhooks your app sends, pagination and incremental sync, idempotent writes. Use when building or reviewing one. Sending webhooks only; receiving a provider's is that provider's seat.
+description: "Design versioned public APIs for external callers, including keys, pagination, idempotency and outgoing webhooks. Provider integrations handle incoming hooks."
 user-invocable: false
 ---
 
